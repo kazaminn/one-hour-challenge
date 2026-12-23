@@ -11,7 +11,10 @@ SRC = Path("art-src/no-chimney")
 OUT = Path("public/no-chimney/art")
 PAGE = Path("public/no-chimney/index.html")
 # A 3:2 picture loses its top and bottom. These keep the top, where something matters.
-KEEP_TOP = {"camera", "camera-crawl", "camera-wave", "okihai-fold"}
+KEEP_TOP = {
+    "camera", "camera-cake", "camera-crawl", "camera-dog", "camera-wave",
+    "chimney-climb", "chimney-door", "chimney-door-wired", "okihai-fold", "okihai-photo",
+}
 KNOWN = set(re.findall(r"\*\*`([\w-]+)`\*\*", (SRC / "ORDER.md").read_text()))
 
 for path in sorted([*SRC.glob("*.png"), *SRC.glob("*.webp")]):
