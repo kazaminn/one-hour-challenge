@@ -10,6 +10,8 @@ from PIL import Image, ImageOps
 SRC = Path("art-src/no-chimney")
 OUT = Path("public/no-chimney/art")
 PAGE = Path("public/no-chimney/index.html")
+# A 3:2 picture loses its top and bottom. These keep the top, where something matters.
+KEEP_TOP = {"camera", "camera-crawl", "camera-wave", "okihai-fold"}
 KNOWN = set(re.findall(r"\*\*`([\w-]+)`\*\*", (SRC / "ORDER.md").read_text()))
 
 for path in sorted([*SRC.glob("*.png"), *SRC.glob("*.webp")]):
@@ -27,7 +29,7 @@ for path in sorted([*SRC.glob("*.png"), *SRC.glob("*.webp")]):
         image = image.convert("RGBA").resize((512, 512), Image.LANCZOS)
     else:
         size = (1536, 1024) if name == "title" else (1200, 630)
-        image = ImageOps.fit(image.convert("RGB"), size, Image.LANCZOS)
+        image = ImageOps.fit(image.convert("RGB"), size, Image.LANCZOS, centering=(0.5, 0 if name in KEEP_TOP else 0.5))
     image.save(target, quality=82, method=6)
     print("入れた:", name)
 

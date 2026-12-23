@@ -289,6 +289,9 @@ const paper=(x,y,lines,cls="",size=14)=>{const w=Math.max(...lines.map(l=>l.leng
 const bubble=(x,y,t,{side="right",size=22}={})=>{const w=[...t].length*size+34,h=size+28,bx=side==="right"?-30:30-w;return at(x,y,`<rect x="${bx}" y="${-h-18}" width="${w}" height="${h}" rx="16" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-8-20L0 0L12-20z" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-7-23h18v6h-18z" fill="#fff"/><text x="${bx+w/2}" y="${-h/2-18+size*.36}" font-size="${size}" text-anchor="middle" fill="${INK}" font-weight="700">${t}</text>`,{cls:"pop word"})};
 // For a speaker near the top of the picture: the tail points up at (x, y).
 const bubbleUp=(x,y,t,{size=26,left=30}={})=>{const w=[...t].length*size+36,h=size+28,bx=-left;return at(x,y,`<rect x="${bx}" y="18" width="${w}" height="${h}" rx="18" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-10 20L0 0L10 20z" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-8 17h16v6h-16z" fill="#fff"/><text x="${bx+w/2}" y="${18+h/2+size*.36}" font-size="${size}" text-anchor="middle" fill="${INK}" font-weight="800">${t}</text>`,{cls:"pop word"})};
+// Handwriting for a sheet the picture leaves blank, centred on (x, y).
+const note=(x,y,lines,size=14)=>at(x,y,lines.map((t,i)=>`<text y="${(i-(lines.length-1)/2)*(size+6)+size*.36}" font-size="${size}" text-anchor="middle" fill="#3b2a1a" font-weight="800">${t}</text>`).join(""),{cls:"word"});
+const nameCard=(x,y,name,job,r)=>at(x,y,`<rect x="-62" y="-36" width="124" height="72" fill="#fffdf6" stroke="${INK}" stroke-width="3"/><text y="0" font-size="24" text-anchor="middle" font-weight="800" fill="${INK}">${name}</text><text y="24" font-size="17" text-anchor="middle" fill="${INK}">${job}</text>`,{r,cls:"pop word"});
 const phone=(x,y,rows,{w=190,h=240,cls="pop word"}={})=>at(x,y,`<rect width="${w}" height="${h}" rx="20" fill="#15181f" stroke="#fff" stroke-width="3"/><rect x="10" y="16" width="${w-20}" height="${h-32}" rx="8" fill="#f5f8ff"/>${rows}`,{cls});
 const rays=(cx,cy,r1,r2,n=12,color="#ffe66b",w=8)=>`<g class="flash">${Array.from({length:n},(_,i)=>{const a=i*Math.PI*2/n;return`<path d="M${(cx+Math.cos(a)*r1).toFixed(1)} ${(cy+Math.sin(a)*r1*.8).toFixed(1)}L${(cx+Math.cos(a)*r2).toFixed(1)} ${(cy+Math.sin(a)*r2*.8).toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`}).join("")}</g>`;
 
@@ -395,7 +398,15 @@ const INDOOR=["camera","dad","phantom","veteran"];
 // Finished pictures, by file name without ".webp". Anything missing here is drawn above instead.
 const ART=new Set([
   "bag",
+  "camera",
+  "camera-crawl",
+  "camera-wave",
+  "chimney",
   "dad",
+  "dad-card",
+  "dad-gift",
+  "dad-real",
+  "dad-tree",
   "item-battery",
   "item-card",
   "item-chimney",
@@ -404,12 +415,17 @@ const ART=new Set([
   "item-powder",
   "item-sweets",
   "item-vest",
+  "lamp",
+  "lamp-ring",
   "mansion",
   "mansion-box",
   "mansion-follow",
   "mansion-gift",
   "mansion-name",
   "mansion-sleigh",
+  "okihai",
+  "okihai-fold",
+  "okihai-sign",
   "smart",
   "smart-code",
   "smart-fold",
@@ -421,7 +437,7 @@ const ART=new Set([
 ]);
 const artUrl=name=>`/no-chimney/art/${name}.webp`;
 // Where the words go once a picture is finished, if the drawing's own places do not suit it.
-// A pair of numbers moves the drawing's words as they are.
+// A pair of numbers moves the drawing's words as they are; a function looks at what happened earlier.
 const WORDS={
   "mansion-name":bubbleUp(576,262,"間に合ってます"),
   "mansion-box":paper(580,205,["すべて使用中"],"pop",22),
@@ -430,6 +446,13 @@ const WORDS={
   "smart-talk":bubble(416,150,"すみません、よくわかりません"),
   "smart-code":bubble(416,150,"1225",{size:28}),
   "smart-member":[-32,0],
+  "okihai":note(604,171,["サンタさんへ","置き配で","おねがい","します"],12.5),
+  "okihai-sign":note(604,168,["サンタさんへ","置き配で","おねがい","します"],12.5)+bubble(385,165,"サインお願いしまーす",{side:"left"}),
+  "okihai-fold":note(604,265,["サンタさんへ","置き配で","おねがい","します"],12.5),
+  "dad-card":f=>nameCard(436,f.own?128:146,"お父さん","総務部",5)+(f.own?nameCard(436,44,"サンタ","世界担当",-6):""),
+  "dad-tree":bubble(604,82,"こんなの買ったかな",{side:"left"}),
+  "dad-real":bubble(290,78,"本物です",{side:"left"})+bubble(556,82,"私もです"),
+  "dad-gift":bubble(300,78,"つまらないものですが",{side:"left",size:20})+bubble(576,88,"いえいえ",{size:20}),
 };
 let drawn=0;
 // Every drawing needs ids of its own: hidden scenes stay in the page.
@@ -446,7 +469,7 @@ const render=(el,key,label,{act,min=0,flags={}}={})=>{
   const alt=said.length?`${label}。書いてある文字：${said.join("、")}`:label,snow=INDOOR.includes(key)||key==="title"&&ART.has(name)?"":SNOW;
   const draw=()=>{el.innerHTML=`<svg viewBox="${view}" role="img">${inner}${friends}</svg>${snow}`;el.firstChild.setAttribute("aria-label",alt)};
   if(!ART.has(name)){draw();return}
-  const placed=WORDS[name]??[0,0],text=typeof placed==="string"?placed:`<g transform="translate(${placed})">${words.map(w=>w.outerHTML).join("")}</g>`;
+  const entry=WORDS[name]??[0,0],placed=typeof entry==="function"?entry(flags):entry,text=typeof placed==="string"?placed:`<g transform="translate(${placed})">${words.map(w=>w.outerHTML).join("")}</g>`;
   el.innerHTML=`<img src="${artUrl(name)}"><svg class="over" viewBox="${view}" aria-hidden="true">${friends}${text}</svg>${snow}`;
   const img=el.querySelector("img");img.alt=alt;
   img.onerror=()=>{ART.delete(name);if(img.isConnected)render(el,key,label,{act,min,flags})};
