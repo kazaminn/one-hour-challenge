@@ -13,6 +13,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   transpilePackages: ['@kazamitte/kazamitte-ui'],
   poweredByHeader: false,
+  // A single static file, served without /index.html in its address.
+  async rewrites() {
+    return [{ source: '/no-chimney', destination: '/no-chimney/index.html' }];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
