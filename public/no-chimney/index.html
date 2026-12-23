@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>煙突のない家</title>
+<meta name="description" content="オートロック、スマートロック、置き配。煙突のない時代に、サンタがプレゼントを届けるゲーム">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+<style>
+:root{--bg:#101a38;--panel:#1b2850;--line:#5a6da6;--text:#fffaf0;--muted:#cdd8f2;--accent:#ffcf5c;--ink:#2b1a06;
+  --font:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);font-family:var(--font);font-size:18px;line-height:1.75}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+main{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:clamp(34px,9vw,64px);line-height:1.2;margin:18px 0 8px;text-align:center;letter-spacing:.04em}
+#title p{text-align:center;color:var(--muted);margin:14px 0 22px}
+.btn{display:block;width:100%;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 16px;min-height:52px;font-weight:700;line-height:1.5;text-align:left;cursor:pointer}
+.btn:hover{background:#28386b}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.main{background:var(--accent);border-color:#fff3d6;color:var(--ink);text-align:center}
+.btn.main:hover{background:#ffdb82}
+.btn:disabled{cursor:default;opacity:1;background:transparent;border-style:dashed;color:var(--muted);font-weight:400}
+#title .btn{max-width:320px;margin:0 auto;font-size:22px}
+#status{display:flex;gap:8px;margin:0 0 10px;padding:0;list-style:none;font-size:16px}
+#status li{flex:1;background:var(--panel);border-radius:10px;padding:6px 8px;text-align:center;line-height:1.4}
+#status b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+#status li.hot{background:#7c1f2c}
+.scene{border-radius:16px;overflow:hidden;border:2px solid var(--line);background:#16244c}
+.scene svg{display:block;width:100%;height:auto}
+h2{font-size:clamp(21px,5vw,28px);line-height:1.4;margin:16px 0 4px}
+h2:focus,#outcome:focus{outline:none}
+#lead{margin:0 0 14px}
+#outcome{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#fff8e8;color:#2b2113}
+#outcome p{margin:0}
+#outcome .cost{margin-top:6px;font-size:16px;font-weight:700;color:#6b3f0a}
+#choices{display:grid;gap:10px}
+#log{padding:0;margin:14px 0;list-style:none;border-top:1px solid var(--line)}
+#log li{padding:10px 4px;border-bottom:1px solid var(--line);line-height:1.5}
+#log b{display:block;font-size:16px;color:var(--accent)}
+.row{display:grid;gap:10px}
+@media (min-width:560px){.row{grid-template-columns:1fr 1fr}}
+/* Parts of a scene that wait for a choice. */
+.fx{visibility:hidden}
+.fx.on{visibility:visible}
+.off,.hero.off .fx{visibility:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .santa{animation:bob 2.4s ease-in-out infinite}
+  .flake{animation:fall linear infinite}
+  .wag{animation:wag .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 100%}
+  .smoke{animation:smoke 3s ease-in-out infinite alternate}
+}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(440px)}}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
+@keyframes smoke{from{transform:translate(0,4px)}to{transform:translate(8px,-6px)}}
+</style>
+</head>
+<body>
+<main>
+  <section id="title">
+    <h1>煙突のない家</h1>
+    <div class="scene" id="titleScene"></div>
+    <p>クリスマスイブの深夜0時。<br>サンタは気づいてしまいました。<br>今どきの家には、煙突がない。</p>
+    <button class="btn main" id="go">配達に出る</button>
+    <p>夜が明ける前に、7軒回りましょう。<br>あやしさが7になると通報されます。音は出ません。</p>
+  </section>
+
+  <section id="game" hidden>
+    <ul id="status" aria-label="今のようす">
+      <li>時刻<b id="time"></b></li>
+      <li id="susBox">あやしさ<b id="sus"></b></li>
+      <li>届けた家<b id="done"></b></li>
+    </ul>
+    <div class="scene" id="scene"></div>
+    <h2 id="house" tabindex="-1"></h2>
+    <p id="lead"></p>
+    <div id="outcome" tabindex="-1" hidden></div>
+    <div id="choices"></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="scene" id="endScene"></div>
+    <h2 id="endTitle" tabindex="-1"></h2>
+    <p id="endText"></p>
+    <p id="endScore"></p>
+    <h3>今夜の配達記録</h3>
+    <ol id="log"></ol>
+    <div class="row">
+      <button class="btn main" id="again">来年もやる</button>
+      <button class="btn main" id="copy">結果をコピー</button>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SUS_MAX=7,DAWN=330,TRAVEL=10;
+
+// ============ Drawing ============
+const flakes=Array.from({length:26},(_,i)=>`<circle class="flake" cx="${(i*83+17)%800}" cy="${(i*59)%420}" r="${1.6+i%3}" fill="#fff" opacity=".8" style="animation-duration:${9+i%7}s;animation-delay:-${i*1.3}s"/>`).join("");
+const present=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-24" y="-38" width="48" height="38" rx="3" fill="#2f9e63" stroke="#14502f" stroke-width="3"/><path d="M0-38V0M-24-20H24" stroke="#ffd84d" stroke-width="7"/><path d="M0-38c-20-20-26 0 0 0c26 0 20-20 0 0" fill="none" stroke="#ffd84d" stroke-width="6"/></g>`;
+const santa=(x,y,{s=1,flip=1,sack=true}={})=>`<g transform="translate(${x} ${y}) scale(${s*flip} ${s})"><g class="santa">
+  ${sack?'<path d="M-30-104c-54-6-76 52-52 88c14 16 48 14 58 0z" fill="#b98a55" stroke="#6b4520" stroke-width="4"/>':""}
+  <path d="M-24-12h20V6h-30c0-10 4-14 10-18zM8-12h20c6 4 12 8 12 18H8z" fill="#2a2530"/>
+  <path d="M-34-14c-8-60 6-88 36-88s44 28 36 88z" fill="#d5333b" stroke="#7d1620" stroke-width="4"/>
+  <path d="M-36-22h76v12h-76z" fill="#fff"/><path d="M-37-50h78v11h-78z" fill="#2a2530"/><rect x="-7" y="-53" width="18" height="17" fill="none" stroke="#ffd84d" stroke-width="4"/>
+  <circle cx="2" cy="-118" r="26" fill="#ffd9bd"/>
+  <path d="M-26-116c-4 46 12 60 28 60s34-14 28-60c-10 12-18 6-28 6s-18 6-28-6z" fill="#fff" stroke="#c9d2e4" stroke-width="2"/>
+  <circle cx="-7" cy="-122" r="3.4" fill="#2a2530"/><circle cx="13" cy="-122" r="3.4" fill="#2a2530"/><circle cx="3" cy="-113" r="5.5" fill="#f08f7e"/>
+  <path d="M-26-134c4-34 40-44 68-14l-10 8c-6-6-10-6-12-4l10 12z" fill="#d5333b" stroke="#7d1620" stroke-width="3"/><path d="M-30-140h62v14h-62z" fill="#fff" stroke="#c9d2e4" stroke-width="2"/><circle cx="40" cy="-142" r="9" fill="#fff" stroke="#c9d2e4" stroke-width="2"/>
+  <g class="fx fx-ng"><path d="M46-128c10 14 8 20 0 20s-10-6 0-20z" fill="#8fd0ff" stroke="#3b7fb5" stroke-width="2"/></g>
+</g></g>`;
+const outside=inner=>`<rect width="800" height="420" fill="#1c2f63"/><circle cx="90" cy="76" r="34" fill="#fff3c9"/><g fill="#fff"><circle cx="190" cy="50" r="2"/><circle cx="260" cy="110" r="2"/><circle cx="330" cy="40" r="2.5"/><circle cx="420" cy="86" r="2"/><circle cx="160" cy="140" r="2"/></g>
+  <path d="M0 300q200-60 420-10t380-20v150H0z" fill="#8ea4d2"/><path d="M0 344q400-36 800 0v76H0z" fill="#f1f6ff"/>${inner}${flakes}`;
+const room=inner=>`<rect width="800" height="420" fill="#6d5a7c"/><path d="M0 330h800v90H0z" fill="#a9764a"/><path d="M0 330h800" stroke="#5a3a22" stroke-width="6"/>
+  <g><rect x="60" y="60" width="130" height="120" fill="#1c2f63" stroke="#f0e2cc" stroke-width="10"/><path d="M125 60v120M60 120h130" stroke="#f0e2cc" stroke-width="6"/><circle cx="96" cy="90" r="11" fill="#fff3c9"/></g>${inner}`;
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10-22h20V0h-20z" fill="#6b4520"/><path d="M0-190l46 66H-46zM0-150l60 76H-60zM0-104l74 84H-74z" fill="#2c7a4b" stroke="#164a2b" stroke-width="3"/><path d="M0-214l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffd84d"/><g fill="#ff6b6b"><circle cx="-18" cy="-112" r="7"/><circle cx="34" cy="-46" r="7"/></g><g fill="#7cc4ff"><circle cx="20" cy="-92" r="7"/><circle cx="-36" cy="-42" r="7"/></g></g>`;
+const paper=(x,y,lines)=>`<g transform="translate(${x} ${y})"><rect width="104" height="${20+lines.length*19}" fill="#fffdf2" stroke="#9c8f70" stroke-width="2"/>${lines.map((t,i)=>`<text x="52" y="${23+i*19}" font-size="14" text-anchor="middle" fill="#2b2113" font-weight="700">${t}</text>`).join("")}</g>`;
+const bubble=(x,y,w,t)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="44" rx="14" fill="#fff" stroke="#2a2530" stroke-width="3"/><path d="M26 42l-6 20 26-20z" fill="#fff" stroke="#2a2530" stroke-width="3"/><path d="M27 40h18v5H27z" fill="#fff"/><text x="${w/2}" y="29" font-size="18" text-anchor="middle" fill="#2a2530" font-weight="700">${t}</text></g>`;
+const ok=(x,y,s)=>`<g class="fx fx-ok">${present(x,y,s)}</g>`;
+
+const windows=Array.from({length:15},(_,i)=>`<rect x="${470+(i%5)*56}" y="${40+Math.floor(i/5)*56}" width="34" height="34" fill="${[3,6,12].includes(i)?"#ffd36b":"#33466f"}"/><path d="M${464+(i%5)*56} ${80+Math.floor(i/5)*56}h46" stroke="#e8edf7" stroke-width="5"/>`).join("");
+const SCENES={
+  mansion:outside(`<rect x="446" y="14" width="310" height="340" fill="#7c8db5" stroke="#33466f" stroke-width="5"/>${windows}
+    <rect x="530" y="222" width="140" height="132" fill="#cfe4f5" stroke="#33466f" stroke-width="6"/><path d="M600 222v132" stroke="#33466f" stroke-width="5"/>
+    <rect x="484" y="258" width="30" height="50" rx="4" fill="#2a2530"/><rect x="489" y="264" width="20" height="13" fill="#8fe3b0"/><g fill="#cfd8ea"><circle cx="493" cy="286" r="2.6"/><circle cx="499" cy="286" r="2.6"/><circle cx="505" cy="286" r="2.6"/><circle cx="493" cy="295" r="2.6"/><circle cx="499" cy="295" r="2.6"/><circle cx="505" cy="295" r="2.6"/></g>
+    ${santa(340,360)}${ok(655,98,.7)}<g class="fx fx-no">${bubble(440,176,190,"間に合ってます")}</g>`),
+  smart:outside(`<rect x="430" y="150" width="320" height="206" fill="#e9e4da" stroke="#5c5647" stroke-width="5"/><path d="M414 128h352v28H414z" fill="#454b5c"/><rect x="600" y="190" width="116" height="78" fill="#ffd36b" stroke="#5c5647" stroke-width="5"/>
+    <rect x="476" y="206" width="84" height="150" fill="#5b4334" stroke="#33251c" stroke-width="5"/><rect x="536" y="262" width="16" height="42" rx="5" fill="#15181f"/><circle cx="544" cy="272" r="4" fill="#ff5a5a"/><circle class="fx fx-ok" cx="544" cy="272" r="5" fill="#5dff9b"/>
+    <circle cx="455" cy="186" r="13" fill="#454b5c" stroke="#8fd0ff" stroke-width="4"/><circle cx="650" cy="318" r="20" fill="none" stroke="#5c5647" stroke-width="5"/><path d="M636 311h28M634 319h32M637 327h26" stroke="#5c5647" stroke-width="3"/>
+    ${santa(330,366)}${ok(518,358,.8)}<g class="fx fx-ask">${bubble(424,74,250,"すみません、よくわかりません")}</g>`),
+  okihai:outside(`<path d="M450 200h280v156H450z" fill="#f2d9b1" stroke="#6b4520" stroke-width="5"/><path d="M420 206L590 92l170 114z" fill="#b5483a" stroke="#6b2018" stroke-width="5"/>
+    <rect x="474" y="236" width="80" height="120" fill="#7a4d2c" stroke="#3d2414" stroke-width="5"/><circle cx="541" cy="300" r="5" fill="#ffd84d"/><rect x="628" y="234" width="76" height="62" fill="#33466f" stroke="#6b4520" stroke-width="5"/>
+    ${paper(462,216,["サンタさんへ","置き配で","おねがいします"])}<path d="M560 356h66" stroke="#6b4520" stroke-width="9"/>
+    ${santa(330,366)}${ok(594,352,1)}<g class="fx fx-ok"><path d="M604 270l10-20M622 280l20-10M584 266v-22" stroke="#fff6c8" stroke-width="6" stroke-linecap="round"/></g>`),
+  camera:room(`${tree(690,344,1.15)}<rect x="250" y="206" width="180" height="70" rx="16" fill="#4f7d8c"/><rect x="236" y="250" width="208" height="70" rx="12" fill="#6399aa"/>
+    <g transform="translate(470 78)"><path d="M-70 30H70" stroke="#5a3a22" stroke-width="9"/><circle cy="8" r="17" fill="#fff" stroke="#454b5c" stroke-width="4"/><circle cy="6" r="8" fill="#15181f"/><circle cx="9" cy="-4" r="3" fill="#ff5a5a"/></g>
+    <g transform="translate(545 356)"><path class="wag" d="M44-34q26-14 20-34" fill="none" stroke="#c98a4b" stroke-width="11" stroke-linecap="round"/><ellipse cx="14" cy="-28" rx="38" ry="24" fill="#c98a4b"/><path d="M-10-14V2M8-10V2M34-12V2" stroke="#c98a4b" stroke-width="11" stroke-linecap="round"/><circle cx="-24" cy="-54" r="23" fill="#d99b5b"/><path d="M-40-70l-8 26 14-6zM-10-72l8 26-14-8z" fill="#8a5a2c"/><circle cx="-31" cy="-57" r="3.3" fill="#15181f"/><circle cx="-17" cy="-57" r="3.3" fill="#15181f"/><ellipse cx="-26" cy="-47" rx="5" ry="3.6" fill="#15181f"/></g>
+    ${santa(160,372)}${ok(628,366,.8)}
+    <g class="fx fx-cake"><ellipse cx="466" cy="360" rx="42" ry="9" fill="#fff"/><rect x="436" y="338" width="60" height="9" rx="4" fill="#e0a64c"/><rect x="438" y="348" width="58" height="9" rx="4" fill="#d1913a"/></g>
+    <g class="fx fx-wave">${bubble(486,16,230,"（パパが手を振っている）")}</g>`),
+  dad:room(`${tree(650,350,1.25)}${santa(440,372,{flip:-1,sack:false})}<path d="M392 262q-26 20-54 6" fill="none" stroke="#7d1620" stroke-width="0"/>
+    <g transform="translate(440 372)"><path d="M-14-126h12M2-126h12M-2-126h4" stroke="#2a2530" stroke-width="3"/><circle cx="-8" cy="-122" r="8" fill="none" stroke="#2a2530" stroke-width="3"/><circle cx="8" cy="-122" r="8" fill="none" stroke="#2a2530" stroke-width="3"/><path d="M-34-4h66" stroke="#5b8bd0" stroke-width="18" stroke-linecap="round"/></g>
+    ${present(520,376,.7)}${santa(220,372)}${ok(590,384,.9)}
+    <g class="fx fx-card"><rect x="300" y="282" width="40" height="25" fill="#fff" stroke="#2a2530" stroke-width="2.5"/><rect x="346" y="292" width="40" height="25" fill="#fff" stroke="#2a2530" stroke-width="2.5"/></g>`),
+  lamp:outside(`<path d="M430 190h310v166H430z" fill="#d7e3d0" stroke="#3f5a45" stroke-width="5"/><path d="M404 196L585 84l181 112z" fill="#3f5a78" stroke="#22344a" stroke-width="5"/>
+    <rect x="456" y="236" width="76" height="120" fill="#7a4d2c" stroke="#3d2414" stroke-width="5"/><rect x="436" y="272" width="14" height="24" rx="3" fill="#fff" stroke="#3f5a45" stroke-width="3"/>
+    <rect x="580" y="226" width="124" height="84" fill="#33466f" stroke="#3f5a45" stroke-width="6"/>
+    <g class="fx fx-flash"><rect x="583" y="229" width="118" height="78" fill="#fff3a6"/><path d="M642 206v-26M560 216l-22-16M724 216l22-16M560 312l-20 12M726 312l20 12" stroke="#ffe66b" stroke-width="8" stroke-linecap="round"/></g>
+    <g class="fx fx-kid"><rect x="583" y="229" width="118" height="78" fill="#ffdf94"/><circle cx="642" cy="276" r="20" fill="#ffd9bd"/><path d="M621 272q2-26 22-24t20 24q-10-12-42 0z" fill="#3b2a22"/><circle cx="635" cy="278" r="2.8" fill="#2a2530"/><circle cx="649" cy="278" r="2.8" fill="#2a2530"/><path d="M635 286q7 6 14 0" fill="none" stroke="#2a2530" stroke-width="2.5"/><path d="M622 307q20-20 40 0z" fill="#6bb0e8"/><circle cx="612" cy="284" r="8" fill="#ffd9bd"/><circle cx="672" cy="284" r="8" fill="#ffd9bd"/></g>
+    ${santa(330,366)}${ok(556,360,.9)}`),
+  chimney:outside(`<rect x="640" y="52" width="50" height="90" fill="#a4553f" stroke="#5b2519" stroke-width="5"/><path d="M632 46h66v14h-66z" fill="#f4f8ff" stroke="#9fb0cf" stroke-width="3"/><g class="smoke" fill="#dfe7f7" opacity=".75"><circle cx="668" cy="28" r="12"/><circle cx="686" cy="12" r="15"/></g>
+    <path d="M440 206h300v150H440z" fill="#c98f5c" stroke="#6b4520" stroke-width="5"/><path d="M412 212L590 92l178 120z" fill="#f4f8ff" stroke="#9fb0cf" stroke-width="5"/>
+    <rect x="484" y="238" width="80" height="118" fill="#3f7a58" stroke="#1f4631" stroke-width="5"/><circle cx="551" cy="300" r="5" fill="#ffd84d"/><circle cx="524" cy="272" r="17" fill="none" stroke="#2c5a3e" stroke-width="9"/><circle cx="524" cy="289" r="5" fill="#d5333b"/><rect x="620" y="240" width="80" height="64" fill="#ffd36b" stroke="#6b4520" stroke-width="5"/>
+    <g class="fx fx-open"><path d="M484 238h80v118h-80z" fill="#ffe3a3"/><path d="M484 238l-34 14v116l34-12z" fill="#3f7a58" stroke="#1f4631" stroke-width="4"/>${paper(572,176,["げんかん","あいてるよ"])}</g>
+    <g class="hero">${santa(330,366)}</g><g class="fx fx-stuck">${santa(666,96,{s:.62,sack:false})}<rect x="640" y="62" width="50" height="60" fill="#a4553f" stroke="#5b2519" stroke-width="5"/></g>${ok(526,358,.8)}`),
+};
+const svg=(key,label)=>`<svg viewBox="0 0 800 420" role="img" aria-label="${label}">${SCENES[key]}</svg>`;
+
+// ============ Story ============
+// ok: delivered. min: minutes spent. sus: how suspicious it looked. fx: parts of the scene to show.
+const HOUSES=[
+  {key:"mansion",name:"1軒目　オートロックのマンション",label:"大きなマンションの入口の前に立つサンタ",
+   lead:"8階の804号室。入口には、数字のボタンと、動かないガラスのドア。",
+   choices:[
+    {t:"インターホンで「サンタです」と名乗る",r:"「間に合ってます」と言われて切れた。毎年来ているのに。",min:10,sus:1,fx:["no"]},
+    {t:"宅配ボックスに入れる",r:"全部ふさがっていた。中身はどれも、親がネットで頼んだクリスマスプレゼントだった。",min:15,sus:0},
+    {t:"帰ってきた住人のうしろについて入る",r:"入れた。エレベーターで「何階ですか」と聞かれ、「8階です、サンタです」と答えた。それきり誰も話さなかった。",min:15,sus:2,ok:1,log:"住人のうしろについて入った"},
+    {t:"そりで8階のベランダに乗りつける",r:"トナカイ9頭、ベランダに入りきらない。洗濯物をよけながら、物干しざおのとなりに置いた。",min:35,sus:0,ok:1,log:"8階のベランダに、そりで乗りつけた"}]},
+  {key:"smart",name:"2軒目　スマートロックの家",label:"新しい四角い家の前に立つサンタ。ドアに電子錠が付いている",
+   lead:"鍵穴がない。ドアの横で、小さなランプが赤く光っている。",
+   choices:[
+    {t:"ドアに「開けて」と話しかける",r:"「すみません、よくわかりません」。ていねいに断られた。",min:5,sus:1,fx:["ask"]},
+    {t:"ためしに「1225」と押してみる",r:"開いた。開いてしまった。プレゼントに「番号は変えたほうがいいよ」とメモを付けた。",min:5,sus:1,ok:1,log:"暗証番号が1225だった"},
+    {t:"換気口から入る",r:"煙突より細い。おなかで止まり、30分かけて、入ったところから出てきた。",min:35,sus:1},
+    {t:"会員登録して、合鍵を発行してもらう",r:"生年月日の欄で、西暦270年が選べない。いちばん古い1900年にして進んだ。鍵は開いた。広告メールも届くようになった。",min:45,sus:0,ok:1,log:"会員登録をして、正式に入った"}]},
+  {key:"okihai",name:"3軒目　貼り紙のある家",label:"ドアに「サンタさんへ　置き配でおねがいします」と貼り紙がある家",
+   lead:"ドアに貼り紙がある。「サンタさんへ　置き配でおねがいします」。時代である。",
+   choices:[
+    {t:"言われたとおり、置いて写真を撮る",r:"配達完了の写真に、自分のひげが大きく写り込んだ。撮り直した。3回撮り直した。",min:10,sus:0,ok:1,log:"置き配。写真は4枚目を採用"},
+    {t:"やはり枕元に置きたいので、ドアの前で悩む",r:"20分悩んだ。貼り紙の下のほうに、小さい字で「ほんとに置き配でいいです」とあった。",min:20,sus:1},
+    {t:"受け取りのサインをもらう",r:"深夜2時に玄関先で「サインお願いしまーす」と言った。となりの家の電気がついた。",min:10,sus:2}]},
+  {key:"camera",name:"4軒目　見守りカメラのある家",label:"暗いリビングにいるサンタと犬。棚の上にカメラがある",
+   lead:"窓が開いていて、あっさり入れた。そして、犬と目が合った。棚の上のカメラとも目が合った。",
+   choices:[
+    {t:"犬にパンケーキを渡す",r:"犬は味方になった。カメラの向こうの家族には「夜中に知らない人が犬とパンケーキを食べている」と通知が行った。",min:15,sus:2,ok:1,fx:["cake"],log:"犬をパンケーキで味方につけた"},
+    {t:"カメラの死角を、ほふく前進する",r:"犬もとなりで、ほふく前進をはじめた。遊びだと思っている。腰は痛いが、届けた。",min:40,sus:0,ok:1,log:"犬と一緒に、ほふく前進した"},
+    {t:"カメラに手を振る",r:"出張中のパパが、スマホの画面の向こうで手を振り返した。しばらく、2人で手を振っていた。",min:10,sus:0,ok:1,fx:["wave"],log:"出張中のパパと手を振りあった"},
+    {t:"犬のふりをする",r:"犬が、すごく困った顔をした。",min:10,sus:1}]},
+  {key:"dad",name:"5軒目　先客のいる家",label:"リビングで、本物のサンタと、サンタの服を着てめがねをかけたお父さんが向かいあっている",
+   lead:"リビングに入ると、サンタがいた。めがねをかけて、青いスリッパをはいている。この家のお父さんである。",
+   choices:[
+    {t:"「同業の方ですか」と声をかける",r:"名刺を交換した。お父さんの肩書きは「総務部」だった。いそがしい時期は、お互い同じだ。",min:15,sus:0,ok:1,fx:["card"],log:"お父さんと名刺を交換した"},
+    {t:"ツリーの飾りのふりをする",r:"40分立っていた。お父さんは「こんなの買ったかな」と言って、わしに電飾を巻いた。",min:45,sus:0,ok:1,log:"40分、ツリーの飾りになった"},
+    {t:"「本物です」と主張する",r:"「私もです」と返ってきた。いいお父さんだと思った。",min:10,sus:1}]},
+  {key:"lamp",name:"6軒目　光るインターホンの家",label:"インターホンの付いた家の前に立つサンタ。窓は暗い",
+   lead:"耳のきこえない家族の家。インターホンを押すと、音のかわりに部屋のランプが光る。",
+   choices:[
+    {t:"インターホンを押す",r:"家じゅうのランプがいっせいに光った。トナカイの赤い鼻より明るい。こっそり届ける作戦は終わった。",min:10,sus:2,fx:["flash"]},
+    {t:"音がしても平気だと思って、どすどす歩く",r:"床の揺れで全員起きた。音より先に伝わった。",min:15,sus:2},
+    {t:"窓ごしに、手話で「メリークリスマス」",r:"起きていた子どもが、手話で「早く寝ないと来ないと思ってた」と返してきた。窓が閉まっていても話せる。便利だ。「ないしょだよ」と約束した。",min:15,sus:0,ok:1,fx:["kid"],log:"窓ごしに手話で話した"}]},
+  {key:"chimney",name:"7軒目　煙突のある家",label:"雪の積もった屋根に、れんがの煙突がある家",
+   lead:"最後の1軒。あった。煙突が、ある。サンタはちょっと泣いた。",
+   choices:[
+    {t:"もちろん、煙突から入る",r:"下で薪ストーブが元気に燃えていた。おしりが熱い。あわてて出た。",min:30,sus:1,fx:["stuck"],hide:1},
+    {t:"火が消えるまで、屋根の上で待つ",r:"いい夜だった。星も見えた。1時間待っても、火は消えなかった。",min:60,sus:0},
+    {t:"いちおう、玄関のドアを引いてみる",r:"開いた。「サンタさんへ　げんかん あいてるよ」と貼り紙があって、クッキーが置いてあった。",min:10,sus:0,ok:1,fx:["open"],log:"玄関から入った。クッキーがあった"}]},
+];
+
+// ============ Game ============
+let at=0,minutes=0,sus=0,records=[];
+const clockText=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
+const show=id=>{for(const s of["title","game","end"])$(s).hidden=s!==id;scrollTo(0,0)};
+const updateStatus=()=>{
+  $("time").textContent=clockText(minutes);$("sus").textContent=`${Math.min(sus,SUS_MAX)} / ${SUS_MAX}`;
+  $("susBox").className=sus>=SUS_MAX-1?"hot":"";
+  $("done").textContent=`${records.length} / ${HOUSES.length}`;
+};
+const setFx=(names,delivered)=>{
+  for(const el of $("scene").querySelectorAll(".fx"))el.classList.toggle("on",[...names,delivered?"ok":"ng"].some(n=>el.classList.contains(`fx-${n}`)));
+};
+const button=(text,onClick,main)=>{
+  const b=document.createElement("button");b.type="button";b.className=main?"btn main":"btn";b.textContent=text;b.onclick=onClick;return b;
+};
+const enter=()=>{
+  const h=HOUSES[at];
+  $("scene").innerHTML=svg(h.key,h.label);
+  $("house").textContent=h.name;$("lead").textContent=h.lead;$("outcome").hidden=true;
+  $("choices").replaceChildren(...h.choices.map(c=>button(c.t,e=>choose(c,e.currentTarget))));
+  updateStatus();show("game");$("house").focus({preventScroll:true});
+};
+const choose=(c,b)=>{
+  minutes+=c.min;sus+=c.sus;
+  if(c.ok)records.push({house:HOUSES[at].name.split("　")[1],how:c.log});
+  setFx(c.fx??[],c.ok);
+  $("scene").querySelector(".hero")?.classList.toggle("off",Boolean(c.hide));
+  const text=document.createElement("p");text.textContent=c.r;
+  const cost=document.createElement("p");cost.className="cost";
+  cost.textContent=`${c.ok?"お届け完了":"届けられなかった"}・${c.min}分たった${c.sus?`・あやしさ＋${c.sus}`:""}`;
+  $("outcome").replaceChildren(text,cost);$("outcome").hidden=false;
+  updateStatus();
+  const over=sus>=SUS_MAX?"police":minutes>=DAWN?"dawn":undefined;
+  if(over){$("choices").replaceChildren(button(over==="police"?"うしろで、車が止まる音がした":"東の空が、明るくなってきた",()=>end(over),true))}
+  else if(c.ok){
+    const lastOne=at===HOUSES.length-1;
+    $("choices").replaceChildren(button(lastOne?"家に帰る":"次の家へ",()=>{if(lastOne){end("home");return}at++;minutes+=TRAVEL;enter()},true));
+  }else{b.disabled=true;b.textContent=`${c.t}（だめだった）`}
+  $("outcome").focus({preventScroll:true});
+  $("scene").scrollIntoView({block:"nearest"});
+};
+const ending=kind=>{
+  if(kind==="police")return["ご職業は？","お巡りさんに職業を聞かれて「サンタです」と答えた。「みなさんそう言います」と言われた。今夜は、ほんとうにそういう人が多い夜だった。残りは、お巡りさんが自転車で一緒に回ってくれた。"];
+  if(kind==="dawn")return["夜が明けた","新聞配達の人に「お疲れさまです」と言われた。残りの家には「不在票」を入れた。再配達は、来年の12月24日です。"];
+  if(sus===0)return["幻のサンタ","誰にもあやしまれずに、7軒ぜんぶ回った。朝、子どもたちは言う。「煙突もないのに、どうやって？」。それは企業秘密である。"];
+  if(sus<=2)return["ベテラン配達員","7軒ぜんぶ、無事に届けた。煙突がなくても、なんとかなる。来年は宅配ボックスを予約しておこうと思う。"];
+  return["近所でうわさのサンタ","7軒ぜんぶ届けた。ただし翌朝、町内会の回覧板に「赤い服の人物について」という紙がはさまっていた。"];
+};
+const end=kind=>{
+  const[title,text]=ending(kind);
+  $("endScene").innerHTML=svg(HOUSES[at].key,"最後にいた家の前のサンタ");
+  $("endTitle").textContent=title;$("endText").textContent=text;
+  $("endScore").textContent=`届けた家 ${records.length} / ${HOUSES.length}軒・${clockText(minutes)}に終了・あやしさ ${sus}`;
+  $("log").replaceChildren(...records.map(r=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=r.house;li.append(b,r.how);return li}));
+  if(records.length===0){const li=document.createElement("li");li.textContent="記録なし。クッキーだけ食べて帰った。";$("log").append(li)}
+  $("copy").textContent="結果をコピー";
+  show("end");$("endTitle").focus({preventScroll:true});
+};
+const start=()=>{at=0;minutes=0;sus=0;records=[];enter()};
+$("go").onclick=start;$("again").onclick=start;
+$("copy").onclick=async()=>{
+  const best=records[Math.floor(Math.random()*records.length)];
+  const text=`煙突のない家🎅「${$("endTitle").textContent}」\n${$("endScore").textContent}${best?`\n${best.house}：${best.how}`:""}\n${location.origin}/no-chimney`;
+  try{await navigator.clipboard.writeText(text);$("copy").textContent="コピーしました"}
+  catch{$("copy").textContent="コピーできませんでした"}
+};
+$("titleScene").innerHTML=svg("smart","煙突のない四角い家の前に立つサンタ");
+</script>
+</body>
+</html>
