@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>パンケーキツリー</title>
+<meta name="description" content="抹茶パンケーキを積んで、シロップをかけて、クリスマスツリーにするゲーム">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥞</text></svg>">
+<style>
+:root{--panel:rgba(16,28,54,.9);--line:rgba(255,232,190,.4);--text:#fffaf0;--muted:#dfe7f7;--accent:#ffcf5c;--ink:#2b1a06;
+  --font:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#12224a;color:var(--text);font-family:var(--font)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.btn{background:rgba(255,255,255,.12);border:2px solid var(--line);border-radius:12px;padding:8px 16px;font-size:17px;font-weight:700;cursor:pointer;min-height:48px}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn[aria-pressed="true"],.btn.main{background:var(--accent);color:var(--ink);border-color:#fff3d6}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#hud{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+#hud>*{pointer-events:auto}
+#count{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+#drop{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);min-width:220px;min-height:56px;font-size:22px}
+#toast{position:fixed;left:0;right:0;top:86px;pointer-events:none;text-align:center;font-size:clamp(24px,5vw,40px);font-weight:900;color:#fff4d6;text-shadow:0 2px 0 #5b2d0c,0 0 14px #1a1030,0 0 4px #1a1030;opacity:0;transition:opacity .2s;padding:0 16px}
+#toast.show{opacity:1}
+#start{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;background:rgba(10,18,42,.72);text-align:center;padding:24px;z-index:5}
+#start h1{font-size:clamp(34px,9vw,80px);margin:0;letter-spacing:.04em;text-shadow:0 5px 0 #6b3a10}
+#start p{font-size:19px;line-height:1.8;color:var(--muted);margin:16px 0 22px}
+@media (max-width:480px){#start p{font-size:16px}}
+#start .btn{font-size:24px;padding:14px 36px}
+#result{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-align:center;overflow:auto;
+  left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-height:46vh}
+#result h2{margin:0;font-size:clamp(21px,4.6vw,30px);color:var(--accent)}
+#result h2:focus{outline:none}
+#result blockquote{margin:12px 0;font-size:clamp(18px,4vw,23px);line-height:1.6;font-weight:700}
+#result blockquote small{display:block;font-size:.72em;font-weight:400;color:var(--muted)}
+#stats{margin:0 0 14px;font-size:16px;color:var(--muted)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media (min-aspect-ratio:6/5){#result{left:auto;right:4vw;width:min(44vw,480px);bottom:auto;top:50%;transform:translateY(-50%);max-height:92vh}}
+@media (max-height:480px){#toast{top:62px}#drop{left:auto;right:16px;transform:none;min-width:150px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<canvas id="cv" role="img" aria-label="雪の夜の森。切り株の上のお皿に、抹茶パンケーキを積んでいく"></canvas>
+
+<div id="hud" hidden>
+  <p id="count"></p>
+  <button class="btn" id="slow" aria-pressed="false">ゆっくり</button>
+</div>
+<div id="toast" aria-hidden="true"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<button class="btn main" id="drop" hidden>落とす</button>
+
+<section id="result" aria-labelledby="rTitle" hidden>
+  <h2 id="rTitle" tabindex="-1"></h2>
+  <blockquote>「<span id="say"></span>」<small>って、サンタさん言ってた気がするよ！</small></blockquote>
+  <p id="stats"></p>
+  <div class="btns">
+    <button class="btn main" id="again">もう一回焼く</button>
+    <button class="btn" id="save">画像を保存</button>
+    <button class="btn" id="copy">結果をコピー</button>
+  </div>
+</section>
+
+<div id="start">
+  <div>
+    <h1>パンケーキツリー</h1>
+    <p>フライパンが真ん中に来たら、落とす。<br>抹茶パンケーキを8枚積んで、星をのせたら、<br>シロップをかけてできあがり。</p>
+    <button class="btn main" id="go">焼きはじめる</button>
+    <p>画面をタップ、またはスペースキーで落とせます。音は出ません。</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)");
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const ease=t=>t*t*(3-2*t);
+
+// Lengths are in units of the biggest pancake's width, so a resize keeps the tree.
+const TIERS=8,THICK=.082,STAR=TIERS;
+const tierWidth=i=>1-i*.105;
+const PERFECT=.03,GRAVITY=4.5;
+
+const SAYINGS=[
+  "ときどき画面から目を離して、目薬をさそうね",
+  "1枚目がうまく焼けなくても、2枚目がある。5枚目でもだめなら、6枚目がある",
+  "シロップは、かけすぎてから考えればいい",
+  "タスクが0件なのは、いいことだよ",
+  "60分で終わると言った人を、わしは見たことがない",
+  "そのボタン、もう作ってあるよ",
+  "トナカイにも、有給はある",
+  "傾いているツリーのほうが、写真では楽しい",
+  "煙突のない家には、玄関から入っているよ",
+  "プレゼントの仕分けは、だいたいSUMとIFでできる",
+  "保存した？　もう一回だけ保存しておこうか",
+  "いい子かどうかは、パンケーキの枚数では決めないよ",
+  "来年の目標は、来年の自分に聞いてみよう",
+  "バターは、のせた人の勝ち",
+  "作りかけのものがたくさんあるのは、楽しい人の机だよ",
+];
+
+let VW=0,VH=0,DPR=1;
+let mode="start"; // start | swing | fall | finale
+let stack=[],crumbs=[],misses=0,perfects=0,star=null;
+let clock=0,swingT=0,cake=null,panTilt=0,finaleT=0,slow=false,resultShown=false,lastSaying=-1;
+let snow=[],skyStars=[];
+
+const resize=()=>{
+  DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;
+  cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
+};
+addEventListener("resize",resize);resize();
+for(let i=0;i<110;i++)snow.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.02+Math.random()*.04,p:Math.random()*7});
+for(let i=0;i<80;i++)skyStars.push({x:Math.random(),y:Math.random()*.55,r:.6+Math.random()*1.3,p:Math.random()*7});
+
+// ============ Layout ============
+const wide=()=>VW/VH>=1.2;
+const view=()=>{
+  const f=mode==="finale"?ease(clamp(finaleT/1.2,0,1)):0;
+  const playU=Math.max(120,Math.min(VW*.78,(VH*.8-90)/1.22,560));
+  const ground=VH*(VH<480?.88:.8);
+  if(wide()){
+    const endU=Math.min(playU,VW*.42);
+    return{U:playU+(endU-playU)*f,cx:VW*(.5-.23*f),ground};
+  }
+  const endGround=VH*.5,endU=Math.min(playU,(endGround-30)/1.02);
+  return{U:playU+(endU-playU)*f,cx:VW/2,ground:ground+(endGround-ground)*f};
+};
+const topOf=n=>n*THICK;
+const nextIndex=()=>stack.length;
+const swingX=v=>{
+  const reach=Math.min(.62,VW/2/v.U-.16);
+  return Math.sin(swingT)*reach;
+};
+const swingSpeed=()=>(1.75+Math.min(stack.length,STAR)*.14)*(slow?.5:1);
+
+// ============ Game ============
+const say=(text,big=true)=>{
+  $("live").textContent=text;
+  if(!big)return;
+  $("toast").textContent=text;$("toast").classList.add("show");
+  clearTimeout(say.t);say.t=setTimeout(()=>$("toast").classList.remove("show"),1300);
+};
+const updateCount=()=>{
+  const n=nextIndex();
+  $("count").textContent=n<TIERS?`${n+1}枚目 / ${TIERS}枚`:"最後に、星";
+};
+const reset=()=>{
+  stack=[];crumbs=[];misses=0;perfects=0;star=null;cake=null;swingT=-Math.PI/2;finaleT=0;resultShown=false;
+  mode="swing";
+  $("start").hidden=true;$("result").hidden=true;$("hud").hidden=false;$("drop").hidden=false;
+  updateCount();$("drop").focus({preventScroll:true});
+};
+const drop=()=>{
+  if(mode!=="swing")return;
+  const n=nextIndex();
+  cake={i:n,x:swingX(view()),y:topOf(n)+.27,vy:0};
+  panTilt=1;mode="fall";
+};
+const land=()=>{
+  const below=stack[stack.length-1];
+  const target=below?below.x:0;
+  const dx=cake.x-target;
+  const half=below?tierWidth(below.i)/2:.6;
+  const room=cake.i===STAR?half+.05:half;
+  if(Math.abs(dx)>room){
+    misses++;
+    crumbs.push({i:cake.i,x:cake.x,y:cake.y,vx:Math.sign(dx)*.35,vy:.3,a:0,va:Math.sign(dx)*3.2,t:0});
+    say(cake.i===STAR?"星が落ちた！もう一回":"おっと、お皿の外！もう一枚焼こう");
+    mode="swing";cake=null;return;
+  }
+  const exact=Math.abs(dx)<PERFECT;
+  if(exact)perfects++;
+  if(navigator.vibrate&&!REDUCED.matches)navigator.vibrate(exact?[20,30,20]:15);
+  const placed={i:cake.i,x:exact?target:cake.x,t:0,exact};
+  if(cake.i===STAR){star=placed;cake=null;finish();return}
+  stack.push(placed);cake=null;mode="swing";
+  const n=stack.length;
+  const word=exact?"ぴったり！":Math.abs(dx)>room*.6?"あぶない！":"ふわっ";
+  say(n===5?`${word} 5枚目、うまく焼けた`:n===TIERS?`${word} 最後に、星をのせよう`:word);
+  updateCount();
+};
+const finish=()=>{
+  mode="finale";finaleT=0;
+  $("drop").hidden=true;$("hud").hidden=true;
+  say("シロップ、かけます");
+};
+const treeName=()=>{
+  const lean=Math.max(...stack.map(s=>Math.abs(s.x)));
+  if(perfects>=8)return"パンケーキ職人のツリー";
+  if(misses>=5)return"お皿の外のほうが豪華なツリー";
+  if(lean>.3)return"北風に吹かれたツリー";
+  if(misses===0)return"おいしそうなツリー";
+  return"手づくり感のあるツリー";
+};
+const showResult=()=>{
+  resultShown=true;
+  let k;do{k=Math.floor(Math.random()*SAYINGS.length)}while(k===lastSaying);
+  lastSaying=k;
+  $("rTitle").textContent=treeName();$("say").textContent=SAYINGS[k];
+  $("stats").textContent=`ぴったり ${perfects}回・お皿の外 ${misses}枚`;
+  $("copy").textContent="結果をコピー";
+  $("result").hidden=false;$("rTitle").focus({preventScroll:true});
+};
+
+$("go").onclick=reset;$("again").onclick=reset;$("drop").onclick=drop;
+$("slow").onclick=()=>{slow=!slow;$("slow").setAttribute("aria-pressed",String(slow))};
+cv.addEventListener("pointerdown",drop);
+addEventListener("keydown",e=>{
+  if(e.repeat||(e.key!==" "&&e.key!=="Enter"))return;
+  // A focused button already answers these keys by itself.
+  if(e.target instanceof HTMLButtonElement)return;
+  if(mode==="swing"){e.preventDefault();drop()}
+});
+$("copy").onclick=async()=>{
+  const text=`${$("rTitle").textContent}ができました🎄🥞\n「${$("say").textContent}」って、サンタさん言ってた気がするよ！\n${location.origin}/pancake-tree`;
+  try{await navigator.clipboard.writeText(text);$("copy").textContent="コピーしました"}
+  catch{$("copy").textContent="コピーできませんでした"}
+};
+$("save").onclick=()=>{
+  const v=view(),size=Math.round(v.U*1.5*DPR);
+  const out=document.createElement("canvas");out.width=out.height=1080;
+  const g=out.getContext("2d");
+  const sx=v.cx*DPR-size/2,sy=(v.ground+v.U*.22)*DPR-size;
+  g.fillStyle="#12224a";g.fillRect(0,0,1080,1080);
+  g.drawImage(cv,sx,sy,size,size,0,0,1080,1080);
+  g.fillStyle="rgba(16,28,54,.85)";g.fillRect(0,960,1080,120);
+  g.fillStyle="#fffaf0";g.textAlign="center";g.textBaseline="middle";g.font=`700 46px ${getComputedStyle(document.body).fontFamily}`;
+  g.fillText($("rTitle").textContent,540,1020,1040);
+  const a=document.createElement("a");a.download="pancake-tree.png";a.href=out.toDataURL("image/png");a.click();
+};
+
+// ============ Drawing ============
+const rounded=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r)};
+const drawSky=()=>{
+  const g=ctx.createLinearGradient(0,0,0,VH);
+  g.addColorStop(0,"#0c1738");g.addColorStop(.6,"#27427c");g.addColorStop(1,"#6f86b8");
+  ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
+  for(const s of skyStars){
+    ctx.globalAlpha=REDUCED.matches?.8:.55+.4*Math.sin(clock*1.5+s.p);
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(s.x*VW,s.y*VH,s.r,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  const mx=VW*.82,my=VH*.2,mr=Math.min(VW,VH)*.085;
+  const glow=ctx.createRadialGradient(mx,my,mr*.6,mx,my,mr*3);
+  glow.addColorStop(0,"rgba(255,240,190,.45)");glow.addColorStop(1,"rgba(255,240,190,0)");
+  ctx.fillStyle=glow;ctx.fillRect(mx-mr*3,my-mr*3,mr*6,mr*6);
+  ctx.fillStyle="#fff3c9";ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.fill();
+};
+const drawFir=(x,y,h)=>{
+  ctx.fillStyle="#4a3323";ctx.fillRect(x-h*.04,y-h*.12,h*.08,h*.14);
+  for(let k=0;k<3;k++){
+    const w=h*(.34-k*.08),b=y-h*(.1+k*.25),t=b-h*.4;
+    ctx.fillStyle="#1d3f45";ctx.beginPath();ctx.moveTo(x-w,b);ctx.lineTo(x,t);ctx.lineTo(x+w,b);ctx.fill();
+    ctx.fillStyle="#dbe7f7";ctx.beginPath();ctx.moveTo(x-w*.36,t+h*.145);ctx.lineTo(x,t);ctx.lineTo(x+w*.36,t+h*.145);ctx.quadraticCurveTo(x,t+h*.09,x-w*.36,t+h*.145);ctx.fill();
+  }
+};
+const drawLand=v=>{
+  const horizon=v.ground-VH*.05,s=Math.min(VW,VH);
+  ctx.fillStyle="#9fb4da";ctx.beginPath();ctx.moveTo(0,VH);ctx.lineTo(0,horizon-s*.05);
+  ctx.quadraticCurveTo(VW*.28,horizon-s*.2,VW*.6,horizon-s*.03);ctx.quadraticCurveTo(VW*.85,horizon-s*.13,VW,horizon-s*.05);ctx.lineTo(VW,VH);ctx.fill();
+  for(const[x,h,d]of[[.05,.3,0],[.15,.22,.015],[.27,.16,-.01],[.75,.17,-.01],[.95,.29,.01]])drawFir(VW*x,horizon+s*d,s*h);
+  // The pancake house, its window lit.
+  const hx=VW*.86,hw=s*.13,hy=horizon+s*.02;
+  ctx.fillStyle="#6b4327";ctx.fillRect(hx-hw/2,hy-hw*.6,hw,hw*.6);
+  ctx.fillStyle="#f4f8ff";ctx.beginPath();ctx.moveTo(hx-hw*.68,hy-hw*.55);ctx.lineTo(hx,hy-hw*1.15);ctx.lineTo(hx+hw*.68,hy-hw*.55);ctx.fill();
+  ctx.fillStyle="#ffd36b";ctx.fillRect(hx-hw*.32,hy-hw*.42,hw*.26,hw*.24);
+  ctx.fillStyle="#3d2414";ctx.fillRect(hx+hw*.08,hy-hw*.4,hw*.22,hw*.4);
+  const g=ctx.createLinearGradient(0,horizon,0,VH);g.addColorStop(0,"#f3f7ff");g.addColorStop(1,"#b9cae8");
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,VH);ctx.lineTo(0,horizon+s*.02);ctx.quadraticCurveTo(VW*.5,horizon-s*.05,VW,horizon+s*.03);ctx.lineTo(VW,VH);ctx.fill();
+};
+const drawStump=v=>{
+  const{U,cx,ground}=v,w=U*1.12,h=U*.2;
+  ctx.fillStyle="rgba(50,70,120,.28)";ctx.beginPath();ctx.ellipse(cx,ground+h,w*.62,h*.3,0,0,7);ctx.fill();
+  ctx.fillStyle="#7a4d2c";ctx.beginPath();ctx.moveTo(cx-w/2,ground+U*.03);ctx.lineTo(cx-w*.54,ground+h);ctx.quadraticCurveTo(cx,ground+h*1.35,cx+w*.54,ground+h);ctx.lineTo(cx+w/2,ground+U*.03);ctx.fill();
+  ctx.strokeStyle="#5c3719";ctx.lineWidth=U*.007;
+  for(const k of[-.38,-.2,.04,.23,.4]){ctx.beginPath();ctx.moveTo(cx+w*k,ground+h*.45);ctx.lineTo(cx+w*k*1.04,ground+h*.95);ctx.stroke()}
+  ctx.fillStyle="#d9ab73";ctx.beginPath();ctx.ellipse(cx,ground+U*.03,w/2,U*.055,0,0,7);ctx.fill();
+  ctx.fillStyle="#cfd9ea";ctx.beginPath();ctx.ellipse(cx,ground+U*.014,U*.56,U*.04,0,0,7);ctx.fill();
+  ctx.fillStyle="#ffffff";ctx.beginPath();ctx.ellipse(cx,ground+U*.002,U*.56,U*.038,0,0,7);ctx.fill();
+  ctx.strokeStyle="#c8443c";ctx.lineWidth=U*.008;ctx.beginPath();ctx.ellipse(cx,ground+U*.002,U*.52,U*.031,0,0,7);ctx.stroke();
+};
+// Drawn around its own bottom centre.
+const drawPancake=(U,i,squash=0)=>{
+  const w=tierWidth(i)*U*(1+squash*.05),h=THICK*U*(1-squash*.28),r=h*.48;
+  rounded(-w/2,-h,w,h,r);
+  const g=ctx.createLinearGradient(0,-h,0,0);
+  g.addColorStop(0,"#5f8f36");g.addColorStop(.2,"#6fa53f");g.addColorStop(.32,"#c3dd85");g.addColorStop(.7,"#b2d072");g.addColorStop(.84,"#6b9e3c");g.addColorStop(1,"#4b7429");
+  ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle="#36561d";ctx.lineWidth=Math.max(1.2,U*.005);ctx.stroke();
+  ctx.fillStyle="rgba(255,255,255,.35)";
+  for(let k=0;k<6;k++){ctx.beginPath();ctx.ellipse(w*(-.38+k*.15+(i*k%3)*.012),-h*(.42+(k*7+i)%3*.08),h*.07,h*.05,0,0,7);ctx.fill()}
+};
+const starPath=(R)=>{ctx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?R*.48:R;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath()};
+const drawStar=(U,lit)=>{
+  const R=U*.085;ctx.save();ctx.translate(0,-R*.82);
+  if(lit>0){const g=ctx.createRadialGradient(0,0,R*.3,0,0,R*3.4);g.addColorStop(0,`rgba(255,232,130,${.75*lit})`);g.addColorStop(1,"rgba(255,232,130,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R*3.4,0,7);ctx.fill()}
+  ctx.lineJoin="round";starPath(R);ctx.fillStyle="#ffd84d";ctx.fill();ctx.strokeStyle="#a86a08";ctx.lineWidth=U*.007;ctx.stroke();
+  ctx.restore();
+};
+const drawItem=(U,i,squash)=>i===STAR?drawStar(U,0):drawPancake(U,i,squash);
+const drawPan=(v,x,y)=>{
+  const{U}=v,w=(nextIndex()===STAR?.3:tierWidth(nextIndex())+.08)*U;
+  ctx.save();ctx.translate(v.cx+x*U,v.ground-y*U);
+  // It tips away from the handle to let the pancake go.
+  ctx.translate(w/2,0);ctx.rotate(panTilt*.9);ctx.translate(-w/2,0);
+  ctx.fillStyle="#7a4a24";rounded(w/2-U*.02,U*.004,U*.24,U*.028,U*.014);ctx.fill();
+  ctx.fillStyle="#2d3340";ctx.beginPath();ctx.moveTo(-w/2,-U*.022);ctx.lineTo(w/2,-U*.022);ctx.quadraticCurveTo(w/2-U*.01,U*.04,w/2-U*.06,U*.04);ctx.lineTo(-w/2+U*.06,U*.04);ctx.quadraticCurveTo(-w/2+U*.01,U*.04,-w/2,-U*.022);ctx.fill();
+  ctx.strokeStyle="#7d879b";ctx.lineWidth=U*.006;ctx.beginPath();ctx.moveTo(-w/2,-U*.022);ctx.lineTo(w/2,-U*.022);ctx.stroke();
+  if(mode==="swing"&&panTilt<.05){ctx.translate(0,U*.02);drawItem(U,nextIndex(),0)}
+  ctx.restore();
+};
+const drawSyrup=(v,p)=>{
+  const{U,cx,ground}=v;
+  // Pours tier by tier, from the top.
+  for(let n=TIERS-1;n>=0;n--){
+    const q=clamp(p*(TIERS+1)-(TIERS-1-n),0,1);if(q<=0)continue;
+    const s=stack[n],w=tierWidth(n)*U,x=cx+s.x*U,y=ground-topOf(n+1)*U,h=THICK*U;
+    ctx.fillStyle="#c8740f";ctx.beginPath();
+    const reach=w/2*.97*q;ctx.moveTo(x-reach,y+h*.1);ctx.quadraticCurveTo(x,y-h*.14,x+reach,y+h*.1);
+    const drips=9-Math.floor(n*.6);
+    for(let k=drips;k>=0;k--){
+      const px=x-reach+2*reach*k/drips,len=h*(.3+((k*5+n*3)%4)*.19)*q,step=2*reach/drips;
+      ctx.lineTo(px,y+h*.16);
+      if(k>0){const m=px-step/2;ctx.bezierCurveTo(px-step*.12,y+len*1.5,m-step*.3,y+len*1.5,px-step*.72,y+h*.2)}
+    }
+    ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(255,226,150,.8)";ctx.lineWidth=h*.07;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(x-reach*.8,y+h*.13);ctx.lineTo(x-reach*.3,y+h*.06);ctx.stroke();
+  }
+};
+const FRUITS=[["#e5383b","#fff0c4"],["#4361c2","#d8e2ff"],["#ff8fab","#fff"],["#ffd23f","#fff8d8"]];
+const drawFruits=(v,p)=>{
+  const{U,cx,ground}=v;let order=0;
+  for(let n=0;n<TIERS;n++){
+    const s=stack[n],w=tierWidth(n),count=Math.max(2,6-Math.floor(n*.6));
+    for(let k=0;k<count;k++){
+      const q=clamp(p*1.6-order*.02,0,1);order++;if(q<=0)continue;
+      const x=cx+(s.x+w*(-.4+.8*(k+(n%2?.0:.0))/(count-1)))*U,y=ground-(topOf(n)+THICK*.42)*U,R=U*.021*(q<1?q*1.25:1);
+      const[c,l]=FRUITS[(n*2+k)%FRUITS.length];
+      const twinkle=REDUCED.matches?.35:.25+.25*Math.sin(clock*3+n*2+k*1.7);
+      ctx.globalAlpha=twinkle*q;ctx.fillStyle=l;ctx.beginPath();ctx.arc(x,y,R*1.9,0,7);ctx.fill();ctx.globalAlpha=1;
+      ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();
+      ctx.strokeStyle="rgba(50,20,20,.5)";ctx.lineWidth=U*.003;ctx.stroke();
+      ctx.fillStyle=l;ctx.beginPath();ctx.arc(x-R*.3,y-R*.35,R*.28,0,7);ctx.fill();
+    }
+  }
+};
+const drawSleigh=t=>{
+  if(t<=0||t>=1)return;
+  const s=Math.min(VW,VH)*.055,x=-s*8+(VW+s*16)*t,y=VH*.2-Math.sin(t*Math.PI)*VH*.09;
+  ctx.save();ctx.translate(x,y);ctx.rotate(-.12+t*.24);ctx.fillStyle="#0a1026";ctx.strokeStyle="#0a1026";ctx.lineWidth=s*.09;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(-s*1.1,-s*.7);ctx.quadraticCurveTo(-s*1.2,s*.2,-s*.6,s*.25);ctx.lineTo(s*.7,s*.25);ctx.quadraticCurveTo(s*1.1,s*.1,s*1,-s*.35);ctx.lineTo(s*.4,-s*.1);ctx.lineTo(-s*.6,-s*.1);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-s,s*.5);ctx.lineTo(s*.9,s*.5);ctx.quadraticCurveTo(s*1.35,s*.45,s*1.3,s*.1);ctx.stroke();
+  ctx.beginPath();ctx.arc(-s*.6,-s*.45,s*.48,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(s*.25,-s*.35,s*.33,0,7);ctx.arc(s*.25,-s*.85,s*.22,0,7);ctx.fill();
+  ctx.beginPath();ctx.moveTo(s*.03,-s*.93);ctx.lineTo(s*.12,-s*1.4);ctx.lineTo(s*.47,-s*.93);ctx.fill();
+  for(const d of[2.6,4.2]){
+    const lift=REDUCED.matches?0:Math.sin(clock*9+d)*s*.08;
+    ctx.beginPath();ctx.ellipse(s*d,-s*.1+lift,s*.5,s*.2,-.1,0,7);ctx.fill();
+    ctx.beginPath();ctx.moveTo(s*(d+.35),-s*.15+lift);ctx.lineTo(s*(d+.62),-s*.6+lift);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(s*(d+.74),-s*.64+lift,s*.2,s*.11,.3,0,7);ctx.fill();
+    for(const k of[-.35,-.2,.2,.35]){ctx.beginPath();ctx.moveTo(s*(d+k),lift);ctx.lineTo(s*(d+k*1.7),s*.42-lift);ctx.stroke()}
+    ctx.beginPath();ctx.moveTo(s*(d+.6),-s*.7+lift);ctx.lineTo(s*(d+.5),-s*1.1+lift);ctx.moveTo(s*(d+.55),-s*.9+lift);ctx.lineTo(s*(d+.75),-s*1.05+lift);ctx.stroke();
+  }
+  ctx.lineWidth=s*.04;ctx.beginPath();ctx.moveTo(s,-s*.2);ctx.lineTo(s*4.6,-s*.2);ctx.stroke();
+  ctx.fillStyle="#ff4b3a";ctx.beginPath();ctx.arc(s*5.14,-s*.62,s*.09,0,7);ctx.fill();
+  ctx.restore();
+};
+const drawSnow=()=>{
+  ctx.fillStyle="#fff";
+  for(const s of snow){
+    const y=REDUCED.matches?s.y:(s.y+clock*s.v)%1,x=REDUCED.matches?s.x:s.x+Math.sin(clock*.6+s.p)*.012;
+    ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(x*VW,y*VH,s.r,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+};
+
+const draw=()=>{
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  const v=view(),{U,cx,ground}=v;
+  drawSky();
+  if(mode==="finale")drawSleigh((finaleT-2.6)/5);
+  drawLand(v);drawStump(v);
+  for(const s of stack){
+    const squash=REDUCED.matches?0:Math.exp(-s.t*7)*Math.cos(s.t*22);
+    ctx.save();ctx.translate(cx+s.x*U,ground-topOf(s.i)*U);drawPancake(U,s.i,squash);ctx.restore();
+    if(s.exact&&s.t<.7){
+      ctx.globalAlpha=1-s.t/.7;ctx.strokeStyle="#ffe58a";ctx.lineWidth=U*.008;
+      const w=tierWidth(s.i)*U*(1+s.t*.25);rounded(cx+s.x*U-w/2,ground-topOf(s.i+1)*U-U*s.t*.03,w,THICK*U+U*s.t*.06,U*.05);ctx.stroke();ctx.globalAlpha=1;
+    }
+  }
+  if(mode==="finale"){
+    drawSyrup(v,clamp((finaleT-.8)/1.8,0,1));
+    drawFruits(v,clamp((finaleT-2.4)/1.4,0,1));
+  }
+  if(star){ctx.save();ctx.translate(cx+star.x*U,ground-topOf(TIERS)*U);drawStar(U,clamp((finaleT-3.4)/.8,0,1));ctx.restore()}
+  if(mode==="swing"||mode==="fall")drawPan(v,swingX(v),topOf(nextIndex())+.27);
+  if(cake){ctx.save();ctx.translate(cx+cake.x*U,ground-cake.y*U);drawItem(U,cake.i,0);ctx.restore()}
+  for(const c of crumbs){ctx.save();ctx.translate(cx+c.x*U,ground-c.y*U);ctx.rotate(c.a);drawItem(U,c.i,0);ctx.restore()}
+  drawSnow();
+};
+
+const step=dt=>{
+  clock+=dt;
+  if(mode==="swing")swingT+=dt*swingSpeed();
+  panTilt=mode==="fall"?panTilt:Math.max(0,panTilt-dt*4);
+  for(const s of stack)s.t+=dt;
+  for(const c of crumbs){c.t+=dt;c.vy-=GRAVITY*.6*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.a+=c.va*dt}
+  crumbs=crumbs.filter(c=>c.y>-1.5);
+  if(cake){
+    cake.vy+=GRAVITY*dt;cake.y-=cake.vy*dt;
+    if(cake.y<=topOf(cake.i)){cake.y=topOf(cake.i);land()}
+  }
+  if(mode==="finale"){
+    finaleT+=REDUCED.matches?dt*20:dt;
+    if(!resultShown&&finaleT>4.6)showResult();
+  }
+};
+let last=performance.now();
+const frame=now=>{
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  step(dt);draw();requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
