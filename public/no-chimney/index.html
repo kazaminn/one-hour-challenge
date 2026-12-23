@@ -288,7 +288,7 @@ const paper=(x,y,lines,cls="",size=14)=>{const w=Math.max(...lines.map(l=>l.leng
 // (x, y) is where the tail points.
 const bubble=(x,y,t,{side="right",size=22}={})=>{const w=[...t].length*size+34,h=size+28,bx=side==="right"?-30:30-w;return at(x,y,`<rect x="${bx}" y="${-h-18}" width="${w}" height="${h}" rx="16" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-8-20L0 0L12-20z" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-7-23h18v6h-18z" fill="#fff"/><text x="${bx+w/2}" y="${-h/2-18+size*.36}" font-size="${size}" text-anchor="middle" fill="${INK}" font-weight="700">${t}</text>`,{cls:"pop word"})};
 // For a speaker near the top of the picture: the tail points up at (x, y).
-const bubbleUp=(x,y,t,{size=26}={})=>{const w=[...t].length*size+36,h=size+28,bx=40-w;return at(x,y,`<rect x="${bx}" y="18" width="${w}" height="${h}" rx="18" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-10 20L0 0L10 20z" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-8 17h16v6h-16z" fill="#fff"/><text x="${bx+w/2}" y="${18+h/2+size*.36}" font-size="${size}" text-anchor="middle" fill="${INK}" font-weight="800">${t}</text>`,{cls:"pop word"})};
+const bubbleUp=(x,y,t,{size=26,left=30}={})=>{const w=[...t].length*size+36,h=size+28,bx=-left;return at(x,y,`<rect x="${bx}" y="18" width="${w}" height="${h}" rx="18" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-10 20L0 0L10 20z" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-8 17h16v6h-16z" fill="#fff"/><text x="${bx+w/2}" y="${18+h/2+size*.36}" font-size="${size}" text-anchor="middle" fill="${INK}" font-weight="800">${t}</text>`,{cls:"pop word"})};
 const phone=(x,y,rows,{w=190,h=240,cls="pop word"}={})=>at(x,y,`<rect width="${w}" height="${h}" rx="20" fill="#15181f" stroke="#fff" stroke-width="3"/><rect x="10" y="16" width="${w-20}" height="${h-32}" rx="8" fill="#f5f8ff"/>${rows}`,{cls});
 const rays=(cx,cy,r1,r2,n=12,color="#ffe66b",w=8)=>`<g class="flash">${Array.from({length:n},(_,i)=>{const a=i*Math.PI*2/n;return`<path d="M${(cx+Math.cos(a)*r1).toFixed(1)} ${(cy+Math.sin(a)*r1*.8).toFixed(1)}L${(cx+Math.cos(a)*r2).toFixed(1)} ${(cy+Math.sin(a)*r2*.8).toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`}).join("")}</g>`;
 
@@ -310,11 +310,12 @@ const SNOW=`<svg class="snow" viewBox="0 0 800 420" aria-hidden="true">${flakes}
 const FOLDED=(x,y)=>at(x,y,`<path d="M-26 0V-78H26V0z" fill="#b8644c" stroke="#5b2519" stroke-width="5"/><path d="M-26-20l52-10M-26-40l52-10M-26-60l52-10M-26-20l52 0M-26-40l52 0M-26-60l52 0" stroke="#5b2519" stroke-width="3"/><path d="M-34-90h68v14h-68z" fill="#8f97a8" stroke="#454b5c" stroke-width="3"/><path d="M-26 0l-14 8M26 0l14 8" stroke="#454b5c" stroke-width="5" stroke-linecap="round"/>`,{cls:"pop"});
 const LAUNDRY='<path d="M-26-80h44l-6 28h-32z" fill="#7cc4ff" stroke="#33669b" stroke-width="3"/><path d="M42-128h36l-3 14H44z" fill="#fff" stroke="#8fa3cc" stroke-width="3"/>';
 // Whoever joined earlier stands in the corner. Nobody mentions it.
+// A drawn animal would look pasted onto a painted scene, so there it waits for its own picture.
 const OUTDOOR_PALS=["smart","okihai","lamp","chimney","police","dawn"],DOG_PALS=["dad","lamp","chimney","police","dawn"];
 const NO_ROOM=["smart-member","okihai-sign","chimney-wait"];
-const pals=(key,act,f)=>{
+const pals=(key,act,f,painted)=>{
   if(NO_ROOM.includes(`${key}-${act}`))return"";
-  const cut=(name,x,y,w,drawing)=>ART.has(name)?`<image href="${artUrl(name)}" x="${x-w/2}" y="${y-w}" width="${w}" height="${w}"/>`:drawing;
+  const cut=(name,x,y,w,drawing)=>ART.has(name)?`<image href="${artUrl(name)}" x="${x-w/2}" y="${y-w}" width="${w}" height="${w}"/>`:painted?"":drawing;
   return`<g class="walkin">${f.laundry&&OUTDOOR_PALS.includes(key)?cut("pal-laundry",70,388,130,reindeer(64,380,{s:.74,wear:LAUNDRY,cls:""})):""}${f.dog&&DOG_PALS.includes(key)?cut("pal-dog",key==="dad"?80:180,400,90,dog(key==="dad"?90:186,402,{s:.72,flip:-1,mood:"happy"})):""}</g>`;
 };
 // Each takes the choice just made (or undefined), the time, and what earlier choices left behind.
@@ -403,14 +404,31 @@ const ART=new Set([
   "item-sweets",
   "item-vest",
   "mansion",
+  "mansion-box",
+  "mansion-follow",
+  "mansion-gift",
   "mansion-name",
+  "mansion-sleigh",
+  "smart",
+  "smart-code",
+  "smart-fold",
+  "smart-member",
+  "smart-talk",
+  "smart-vent",
   "title",
   "veteran",
 ]);
 const artUrl=name=>`/no-chimney/art/${name}.webp`;
 // Where the words go once a picture is finished, if the drawing's own places do not suit it.
+// A pair of numbers moves the drawing's words as they are.
 const WORDS={
-  "mansion-name":bubbleUp(744,312,"間に合ってます"),
+  "mansion-name":bubbleUp(576,262,"間に合ってます"),
+  "mansion-box":paper(580,205,["すべて使用中"],"pop",22),
+  "mansion-follow":"",
+  "mansion-gift":bubble(532,100,"お歳暮ですか",{side:"left",size:26}),
+  "smart-talk":bubble(416,150,"すみません、よくわかりません"),
+  "smart-code":bubble(416,150,"1225",{size:28}),
+  "smart-member":[-32,0],
 };
 let drawn=0;
 // Every drawing needs ids of its own: hidden scenes stay in the page.
@@ -422,12 +440,13 @@ const wordsOf=inner=>{
 const render=(el,key,label,{act,min=0,flags={}}={})=>{
   const base=act?`${key}-${act}`:key,extra=[flags.wired&&`${base}-wired`,flags.card&&`${base}-card`].find(n=>n&&ART.has(n));
   const name=extra??base,hero=key==="title",view=hero?"0 -113 800 533":"0 0 800 420";
-  const inner=unique(SCENES[key](act,min,flags)),words=wordsOf(inner),friends=pals(key,act,flags);
+  const inner=unique(SCENES[key](act,min,flags)),words=wordsOf(inner),friends=pals(key,act,flags,ART.has(name));
   const said=words.map(w=>[...w.querySelectorAll("text")].map(t=>t.textContent).join("")).filter(t=>!/^満?$/.test(t));
   const alt=said.length?`${label}。書いてある文字：${said.join("、")}`:label,snow=INDOOR.includes(key)||key==="title"&&ART.has(name)?"":SNOW;
   const draw=()=>{el.innerHTML=`<svg viewBox="${view}" role="img">${inner}${friends}</svg>${snow}`;el.firstChild.setAttribute("aria-label",alt)};
   if(!ART.has(name)){draw();return}
-  el.innerHTML=`<img src="${artUrl(name)}"><svg class="over" viewBox="${view}" aria-hidden="true">${friends}${WORDS[name]??words.map(w=>w.outerHTML).join("")}</svg>${snow}`;
+  const placed=WORDS[name]??[0,0],text=typeof placed==="string"?placed:`<g transform="translate(${placed})">${words.map(w=>w.outerHTML).join("")}</g>`;
+  el.innerHTML=`<img src="${artUrl(name)}"><svg class="over" viewBox="${view}" aria-hidden="true">${friends}${text}</svg>${snow}`;
   const img=el.querySelector("img");img.alt=alt;
   img.onerror=()=>{ART.delete(name);if(img.isConnected)render(el,key,label,{act,min,flags})};
 };
