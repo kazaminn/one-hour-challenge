@@ -605,7 +605,10 @@ const openBook=()=>{
   $("bookLead").replaceChildren(para(seen.size>=total?"全部見つけた。あなたはもう、どんな家にも入れる。やめておこう。":foundLine()));
   if(!canSave)$("bookLead").append(para("このブラウザでは保存できないので、閉じると記録が消えます。"));
   $("bookList").replaceChildren(
-    ...HOUSES.map(h=>bookItem(houseName(h),h.choices.map(c=>{const got=seen.has(`${h.key}.${c.id}`);return[got,got?c.t:c.needs?"まだ試していない（持ち物がいる）":"まだ試していない"]}))),
+    // A house nobody has tried yet stays a secret, and so does what a way needs.
+    ...HOUSES.map((h,i)=>h.choices.some(c=>seen.has(`${h.key}.${c.id}`))
+      ?bookItem(houseName(h),h.choices.map(c=>{const got=seen.has(`${h.key}.${c.id}`);return[got,got?c.t:"まだ試していない"]}))
+      :bookItem(`${i+1}軒目`,[[false,"まだ行っていない"]])),
     bookItem("エンディング",Object.entries(ENDINGS).map(([id,t])=>{const got=seen.has(`end.${id}`);return[got,got?t:"まだ見ていない"]})),
     bookItem("実績",Object.entries(FEATS).map(([id,f])=>{const got=seen.has(`feat.${id}`);return[got,got?`${f.name}：${f.text}`:"？？？"]})));
   show("book");$("bookTitle").focus({preventScroll:true});
@@ -625,8 +628,9 @@ if(ART.has("bag"))$("bagArt").innerHTML=`<img src="${artUrl("bag")}" alt="作業
 $("bagList").onchange=countBag;
 const pack=()=>{countBag();show("bag");$("bagTitle").focus({preventScroll:true})};
 const home=()=>{$("bookOpen").hidden=seen.size===0;show("title")};
-$("go").onclick=pack;$("again").onclick=pack;$("depart").onclick=()=>{game=G.newGame(picked());enter()};
-$("bookOpen").onclick=openBook;$("bookOpen2").onclick=openBook;$("bookClose").onclick=()=>{home();$("go").focus({preventScroll:true})};
+const toTitle=()=>{home();$("go").focus({preventScroll:true})};
+$("go").onclick=pack;$("again").onclick=toTitle;$("depart").onclick=()=>{game=G.newGame(picked());enter()};
+$("bookOpen").onclick=openBook;$("bookOpen2").onclick=openBook;$("bookClose").onclick=toTitle;
 $("powder").onclick=()=>{
   game=G.powder(game);updateStatus();$("powder").hidden=true;
   $("outcome").className="good";$("outcome").replaceChildren(para("粉をまいた。町の人は、さっき見たものを少し忘れた。"),costs(["あやしさ−2"]));$("outcome").hidden=false;$("outcome").focus({preventScroll:true});
