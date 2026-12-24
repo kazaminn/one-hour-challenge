@@ -134,7 +134,7 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
 /* Wide screens: put the picture beside the words. */
 @media (min-width:1000px){
   #game{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:26px}
-  #status,#night{grid-column:1/-1}
+  #status,#journey{grid-column:1/-1}
   #game .scene{grid-column:1;grid-row:3/-1;align-self:start}
   #house,#lead,#outcome,#choices,#powder,#carry{grid-column:2}
   #house{margin-top:0;font-size:26px}
@@ -268,6 +268,56 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
   #outcome{font-size:18px;padding:12px}
   #bag .leave{padding-bottom:max(14px,env(safe-area-inset-bottom))}
 }
+#route{display:flex;list-style:none;justify-content:space-between;max-width:680px;margin:0 auto 14px;padding:0 6px;background:repeating-linear-gradient(90deg,#7597be 0 4px,transparent 4px 10px) center/90% 2px no-repeat}
+#route li{position:relative;width:32px;height:34px;display:grid;place-items:end center;background:#254369;color:#fff;clip-path:polygon(50% 0,100% 35%,92% 35%,92% 100%,8% 100%,8% 35%,0 35%);font-weight:800;font-size:15px;line-height:24px}
+#route .sent{background:#ffe3a1;color:#15304e}
+#route [aria-current]{background:#b82e46;box-shadow:inset 0 -3px #fff;transform:scale(1.14)}
+#carry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0;border:0}
+#carry li{display:flex;align-items:center;flex-direction:column;justify-content:center;border:1px solid #547397;background:#102d50;border-radius:12px;text-align:center;font-size:14px;line-height:1.35;padding:6px}
+#carry img{width:48px;height:48px;mix-blend-mode:lighten}
+#carry .empty{border-style:dashed;min-height:64px;background:transparent}
+#carry strong{color:#ffda80}
+#report{background:repeating-linear-gradient(135deg,#a33338 0 10px,#fff4dc 10px 20px,#27466c 20px 30px,#fff4dc 30px 40px);padding:6px;margin:20px auto;border-radius:10px;color:#172b45;box-shadow:0 10px 24px #0005}
+#report article{background:var(--paper);padding:clamp(12px,3vw,30px);border-radius:5px;font-size:16px}
+#report header{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:4px double;padding-bottom:12px}
+#report h3{font:800 clamp(21px,4vw,32px)/1.4 serif;letter-spacing:.06em;margin:4px 0}
+#stamp{flex:none;transform:rotate(-9deg);font-weight:800;color:#a1272e;border:4px double;border-radius:50%;width:4.2em;aspect-ratio:1;display:grid;place-items:center}
+#report p{margin:10px 0}
+#report #endScore{color:inherit;margin:14px 0;gap:4px}
+#report #endScore li{border:1px solid #b9a989;background:#f2e5c9;border-radius:4px;font-size:14px}
+#report #endScore b,#report #log b{color:#183759}
+#report #endScore b{font-size:20px}
+#report #log li{border-bottom:1px dashed #ad9f83}
+#report h4{margin:14px 0 0;border-bottom:2px solid}
+#remarks{border-left:4px solid #a1272e;padding-left:10px}
+.award{display:block;background:#50360d;color:#ffedb4;border:1px solid #edbd60;padding:8px 12px;margin:12px 0;border-radius:12px;font-size:16px;text-align:center;font-weight:800}
+@media (prefers-reduced-motion:no-preference){
+  .award{animation:unlock .45s ease-out}
+  @keyframes unlock{from{opacity:0;transform:translateY(8px)}}
+}
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-bottom:24px}
+.photo{background:#fff4dc;color:var(--ink);border:none;border-radius:6px;padding:7px;cursor:zoom-in;font-weight:800;font-size:16px;line-height:1.5;align-self:start}
+.photo:hover{background:#ffdc76}
+.photo:focus-visible{outline:4px solid var(--accent);outline-offset:4px}
+.photo .scene,#viewer .scene{margin:0;border-radius:3px;box-shadow:none}
+.photo .scene{margin-bottom:8px}
+#viewer{width:min(1200px,96vw);background:var(--bg);color:white;border:1px solid #7290b1;border-radius:16px;padding:12px}
+#viewer::backdrop{background:#030a18eb}
+body:has(dialog[open]){overflow:hidden}
+#viewer header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+#viewer h2{margin:0;font-size:18px}
+#viewer .btn{min-height:44px;width:auto;flex:none;padding:6px 12px;font-size:16px}
+#viewer footer{display:flex;justify-content:space-between;margin-top:12px}
+#viewer .scene{width:min(100%,max(280px,calc((100dvh - 160px)*1.9)));margin:auto}
+#zoomArea{overflow:auto}
+#zoomArea.large .scene{width:max(1200px,150%)}
+@media(max-width:640px){
+  #night{margin-bottom:6px}
+  #route{margin-bottom:10px}
+  #route li{width:28px;height:30px;line-height:21px}
+}
+#album summary{color:var(--accent);cursor:pointer;font-weight:800;padding:14px;border:1px solid #749fcb;border-radius:12px;margin:16px 0}
+#book .photo{width:100%;margin:0;max-width:none}
 </style>
 </head>
 <body>
@@ -310,27 +360,35 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
       <li id="susBox"><img src="/no-chimney/art/icon-sus.webp" alt=""><span class="label">あやしさ</span><span class="pips" id="susPips" aria-hidden="true"></span><b id="sus"></b></li>
       <li><img src="/no-chimney/art/icon-gift.webp" alt=""><span class="label">配達</span><span class="pips" id="donePips" aria-hidden="true"></span><b id="done"></b></li>
     </ul>
-    <p id="night"><span aria-hidden="true"><i></i></span><b id="remaining"></b>5:30</p>
+    <div id="journey"><p id="night"><span aria-hidden="true"><i></i></span><b id="remaining"></b>5:30</p><ol id="route" aria-label="配達ルート"></ol></div>
     <div class="scene" id="scene"></div>
     <h2 id="house" tabindex="-1"></h2>
     <div id="lead"></div>
     <div id="outcome" tabindex="-1" hidden></div>
     <div id="choices"></div>
     <button class="btn" id="powder" hidden>魔法の粉をまく（あやしさ−2、一度だけ）</button>
-    <p id="carry"></p>
+    <ul id="carry" aria-label="持ち物"></ul>
   </section>
 
   <section id="end" hidden>
     <div class="scene" id="endScene"></div>
     <h2 id="endTitle" tabindex="-1"></h2>
     <div id="endText"></div>
+    <section id="report" aria-labelledby="reportTitle">
+      <article>
+        <header><div><small>北極地方プレゼント配送センター</small><h3 id="reportTitle">夜間配送業務報告書</h3></div><strong id="stamp"></strong></header>
+        <p>担当　サンタクロース<br>同行　トナカイ</p>
+        <ul id="endScore"></ul>
+        <h4>配達明細</h4>
+        <ol id="log"></ol>
+        <p id="remarks"></p>
+        <p id="afterWork" hidden>追記　そりの入庫後、いただいたビールを開栓。</p>
+      </article>
+    </section>
     <div id="beer" hidden>
       <button class="btn" id="beerOpen"><span aria-hidden="true">🍺</span>もらったビールを開ける</button>
       <div id="beerText" tabindex="-1" hidden></div>
     </div>
-    <ul id="endScore"></ul>
-    <h3>今夜の配達記録</h3>
-    <ol id="log"></ol>
     <p id="bookLine"></p>
     <div class="row">
       <button class="btn main" id="again">来年もやる</button>
@@ -342,10 +400,16 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
   <section id="book" hidden>
     <h2 id="bookTitle" tabindex="-1">入り方図鑑</h2>
     <div id="bookLead"></div>
+    <details id="album"><summary>イラストギャラリー　<span id="photoCount"></span></summary><div id="gallery"></div></details>
     <ul id="bookList"></ul>
     <button class="btn main" id="bookClose">はじめに戻る</button>
   </section>
 </main>
+<dialog id="viewer" aria-labelledby="caption">
+  <header><h2 id="caption" aria-live="polite"></h2><button class="btn" id="closePhoto" autofocus>閉じる</button></header>
+  <div id="zoomArea"><div id="picture" class="scene"></div></div>
+  <footer><button class="btn" id="prev">前へ</button><button class="btn" id="zoom">拡大</button><button class="btn" id="next">次へ</button></footer>
+</dialog>
 
 <script src="/no-chimney/logic.js"></script>
 <script>
@@ -640,17 +704,20 @@ const houseName=h=>h.name.split("　")[1];
 const ALL=HOUSES.flatMap(h=>h.choices.map(c=>`${h.key}.${c.id}`));
 let canSave=true;
 const store={
-  read(){
-    try{const v=JSON.parse(localStorage.getItem("no-chimney")??"[]");return new Set(Array.isArray(v)?v:[])}
+  read(key="no-chimney"){
+    try{const v=JSON.parse(localStorage.getItem(key)??"[]");return new Set(Array.isArray(v)?v:[])}
     catch(error){console.warn("図鑑を読めませんでした",error);canSave=false;return new Set()}
   },
-  add(key){
-    seen.add(key);
-    try{localStorage.setItem("no-chimney",JSON.stringify([...seen]))}
+  add(key,collection=seen,name="no-chimney"){
+    if(collection.has(key))return;
+    collection.add(key);
+    try{localStorage.setItem(name,JSON.stringify([...collection]))}
     catch(error){if(canSave)console.warn("図鑑を保存できませんでした",error);canSave=false}
   },
 };
 const seen=store.read();
+const albumKey="no-chimney-photos";
+const snapshots=store.read(albumKey);
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)");
 let game=G.newGame(),endCopy="",timer=0;
 const clockText=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
@@ -666,6 +733,102 @@ const button=(text,onClick,main)=>{
 const para=(text,cls)=>{const p=document.createElement("p");p.textContent=text;if(cls)p.className=cls;return p};
 const costs=marks=>{const p=para("","cost");p.append(...marks.map(m=>{const x=document.createElement("span");x.textContent=m;return x}));return p};
 const pips=(id,on,all)=>$(id).replaceChildren(...Array.from({length:all},(_,i)=>{const x=document.createElement("i");if(i<on)x.className="on";return x}));
+const route=()=>HOUSES.map((_,i)=>{
+  const li=document.createElement("li");
+  const sent=i<game.records.length,current=!sent&&i===game.stop;
+  li.className=sent?"sent":"";
+  if(current)li.setAttribute("aria-current","step");
+  li.textContent=sent?"✓":i+1;
+  li.setAttribute("aria-label",`${i+1}軒目、${sent?"配達済み":current?"現在地":"未配達"}`);
+  return li;
+});
+const slot=(_,i)=>{
+  const li=document.createElement("li"),item=ITEMS.find(x=>x.id===game.items[i]);
+  if(!item){li.className="empty";li.textContent="空き";return li}
+  const img=new Image();
+  img.alt="";img.onerror=()=>img.replaceWith(item.icon);img.src=artUrl("item-"+item.id);
+  li.append(img,item.name);
+  if(game.used.includes(item.id)){
+    const mark=document.createElement("strong");mark.textContent="使用済み";li.append(mark);
+  }
+  return li;
+};
+const unlock=(target,ids)=>{
+  const fresh=ids.filter(id=>!seen.has("feat."+id));
+  if(!fresh.length)return;
+  for(const id of fresh)store.add("feat."+id);
+  const badge=document.createElement("span");
+  badge.className="award";badge.setAttribute("role","status");target.append(badge);
+  badge.textContent="★ 実績解除　"+fresh.map(id=>FEATS[id].name).join(" ／ ");
+};
+const report=over=>{
+  const {flags,records}=game;
+  $("stamp").textContent={home:"完了",police:"通報",dawn:"未完"}[over];
+  const notes=[{home:"全戸への配達を確認。そりは車庫へ。",police:"所轄署から職業について照会あり。",dawn:`未配達の${HOUSES.length-records.length}軒は朝礼で要相談。`}[over]];
+  if(flags.fold)notes.push("煙突を1基施工。通行不可。");
+  if(flags.member)notes.push("スマートロックの会員登録を解除すること。");
+  if(flags.wired)notes.push("電飾は本人から取り外して返却すること。");
+  $("remarks").textContent="申し送り　"+notes.join(" ");
+  $("afterWork").hidden=true;
+};
+let photos=[],photoIndex=0;
+const zoom=large=>{
+  $("zoomArea").classList.toggle("large",large);
+  $("zoomArea").scrollLeft=0;
+  $("zoom").textContent=large?"全体表示":"拡大";
+};
+const viewPhoto=index=>{
+  photoIndex=(index+photos.length)%photos.length;
+  const {key,act,title,flags}=photos[photoIndex];
+  $("caption").textContent=`${photoIndex+1} / ${photos.length}　${title}`;
+  zoom(false);
+  render($("picture"),key,title,{act,flags});
+  if(!$("viewer").open)$("viewer").showModal();
+  $("viewer").scrollTop=0;
+};
+$("prev").onclick=()=>viewPhoto(photoIndex-1);
+$("next").onclick=()=>viewPhoto(photoIndex+1);
+$("zoom").onclick=()=>zoom(!$("zoomArea").classList.contains("large"));
+$("closePhoto").onclick=()=>$("viewer").close();
+$("viewer").onkeydown=e=>{
+  if($("zoomArea").classList.contains("large"))return;
+  if(e.key==="ArrowLeft")viewPhoto(photoIndex-1);
+  if(e.key==="ArrowRight")viewPhoto(photoIndex+1);
+};
+const gallery=()=>{
+  photos=[];
+  const labels={wired:"電飾",card:"名刺",own:"名刺交換",dog:"犬",laundry:"洗濯物"};
+  const add=(key,title,act)=>{
+    const base=act?key+"-"+act:key;
+    const matches=[...snapshots].filter(x=>typeof x==="string"&&x.startsWith(base+":"));
+    for(const shot of matches.length?matches:[base+":"]){
+      const tags=shot.slice(base.length+1).split(",").filter(t=>Object.hasOwn(labels,t));
+      const flags=Object.fromEntries(tags.map(t=>[t,true]));
+      const suffix=tags.length?"　("+tags.map(t=>labels[t]).join("・")+")":"";
+      const name=flags.wired?base+"-wired":flags.card?base+"-card":base;
+      photos.push({key,act,flags,title:title+suffix,name});
+    }
+  };
+  if(snapshots.has("travel:"))add("travel","そりで移動中");
+  for(const h of HOUSES){
+    const choices=h.choices.filter(c=>seen.has(h.key+"."+c.id));
+    if(!choices.length)continue;
+    add(h.key,houseName(h)+"に到着");
+    for(const c of choices)add(h.key,c.t,c.id);
+  }
+  for(const [key,title] of Object.entries(ENDINGS))if(seen.has("end."+key))add(key,title);
+  $("album").hidden=!photos.length;
+  $("photoCount").textContent=photos.length+"枚";
+  $("gallery").replaceChildren(...photos.map(({key,act,title,flags,name},i)=>{
+    const card=document.createElement("button"),scene=document.createElement("div"),img=new Image();
+    card.className="photo";card.onclick=()=>viewPhoto(i);
+    scene.className="scene";scene.setAttribute("aria-hidden","true");
+    img.loading="lazy";img.alt="";
+    img.onerror=()=>render(scene,key,title,{act,flags});
+    img.src=artUrl(name);
+    scene.append(img);card.append(scene,title);return card;
+  }));
+};
 const updateStatus=()=>{
   $("time").textContent=clockText(game.minutes);$("sus").textContent=`${Math.min(game.sus,SUS_MAX)} / ${SUS_MAX}`;
   const left=DAWN-game.minutes;
@@ -677,9 +840,23 @@ const updateStatus=()=>{
   pips("susPips",Math.min(game.sus,SUS_MAX),SUS_MAX);pips("donePips",game.records.length,HOUSES.length);
   $("susBox").className=game.sus>=SUS_MAX-2?"hot":"";
   $("done").textContent=`${game.records.length} / ${HOUSES.length}`;
-  $("carry").textContent=game.items.length?`持ち物：${game.items.map(id=>ITEMS.find(i=>i.id===id).name+(game.used.includes(id)?"（使った）":"")).join("、")}`:"持ち物：なし";
+  $("route").replaceChildren(...route());
+  $("carry").replaceChildren(...Array.from({length:G.CARRY},slot));
 };
-const view=(act)=>({act,min:game.minutes,flags:game.flags});
+const view=(key,act)=>{
+  const base=act?key+"-"+act:key;
+  const flags=game.flags;
+  const tags=[];
+  if(flags.wired&&ART.has(base+"-wired"))tags.push("wired");
+  if(flags.card&&key==="police")tags.push("card");
+  if(flags.own&&base==="dad-card")tags.push("own");
+  if(!NO_ROOM.includes(base)){
+    if(flags.dog&&DOG_PALS.includes(key))tags.push("dog");
+    if(flags.laundry&&OUTDOOR_PALS.includes(key))tags.push("laundry");
+  }
+  store.add(base+":"+tags.join(","),snapshots,albumKey);
+  return {act,min:game.minutes,flags};
+};
 const offer=()=>{
   $("outcome").hidden=true;
   $("choices").replaceChildren(...G.choices(game).map(c=>button(c.t,()=>choose(c))));
@@ -688,7 +865,7 @@ const offer=()=>{
 const enter=()=>{
   clearTimeout(timer);
   const h=HOUSES[game.stop];
-  render($("scene"),h.key,h.label,view());
+  render($("scene"),h.key,h.label,view(h.key));
   {const[no,name]=h.name.split("　"),chip=document.createElement("span");chip.className="no";chip.textContent=no;$("house").replaceChildren(chip,name)}$("lead").replaceChildren(...G.lead(game).map(t=>para(t)));
   offer();show("game");$("house").focus({preventScroll:true});
   for(const c of h.choices)if(ART.has(`${h.key}-${c.id}`))new Image().src=artUrl(`${h.key}-${c.id}`);
@@ -697,7 +874,7 @@ const travel=()=>{
   const t=G.travel(game);game=t.state;
   if(t.over){end(t.over);return}
   if(REDUCED.matches){enter();return}
-  render($("scene"),"travel","町の上を、そりで飛んでいくサンタ",view());
+  render($("scene"),"travel","町の上を、そりで飛んでいくサンタ",view("travel"));
   $("house").textContent="移動中";$("lead").replaceChildren(para("町の上を、そりで飛んでいる。"));$("outcome").hidden=true;$("powder").hidden=true;
   $("choices").replaceChildren(button("着いた",enter,true));updateStatus();scrollTo(0,0);
   timer=setTimeout(enter,1900);
@@ -705,13 +882,15 @@ const travel=()=>{
 const choose=c=>{
   const h=HOUSES[game.stop],r=G.choose(game,c.id),fresh=!seen.has(r.key);
   game=r.state;store.add(r.key);
-  render($("scene"),h.key,`${h.label}。${c.t}`,view(c.id));
+  render($("scene"),h.key,`${h.label}。${c.t}`,view(h.key,c.id));
   const marks=[r.ok?"お届け完了":"届けられなかった",`${r.min}分たった`];
   if(r.sus)marks.push(`あやしさ${r.sus>0?"＋":"−"}${Math.abs(r.sus)}`);
   if(fresh)marks.push(`図鑑 ${found("",ALL)} / ${ALL.length}`);
-  if(c.id==="fold"){marks.push("実績「施工完了」");store.add("feat.fold")}
+
   $("outcome").className=r.ok?"good":"bad";
   $("outcome").replaceChildren(...r.lines.map(t=>para(t)),costs(marks));$("outcome").hidden=false;
+  if(c.id==="fold")unlock($("outcome"),["fold"]);
+  if(r.key==="smart.member")unlock($("outcome"),["member"]);
   const next={home:["家に帰る",()=>end("home")],police:["うしろで、自転車が止まる音がした",()=>end("police")],dawn:["東の空が、明るくなってきた",()=>end("dawn")]}[r.over]
     ??(r.ok?["次の家へ",travel]:["別の方法を試す",enter]);
   $("choices").replaceChildren(button(...next,true));$("powder").hidden=true;updateStatus();
@@ -719,9 +898,11 @@ const choose=c=>{
   scrollTo(0,0);
 };
 const end=over=>{
-  const e=G.ending(game,over),{records,minutes,sus}=game;store.add(`end.${e.id}`);for(const f of e.feats)store.add(`feat.${f}`);
-  render($("endScene"),e.id,`エンディング「${e.title}」の絵`,view());
+  const e=G.ending(game,over),{records,minutes,sus}=game;store.add(`end.${e.id}`);
+  render($("endScene"),e.id,`エンディング「${e.title}」の絵`,view(e.id));
   $("endTitle").textContent=e.title;$("endText").replaceChildren(...e.lines.map(t=>para(t)));
+  report(over);
+  unlock($("endText"),e.feats);
   const score=`届けた家 ${records.length} / ${HOUSES.length}軒・${clockText(minutes)}に終了・あやしさ ${sus}`;
   $("endScore").replaceChildren(...[["届けた家",`${records.length} / ${HOUSES.length}`],["終わった時刻",clockText(minutes)],["あやしさ",sus]].map(([k,v])=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=v;li.append(k,b);return li}));
   $("log").replaceChildren(...records.map(r=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=r.house;li.append(b,r.how);return li}));
@@ -741,8 +922,8 @@ const bookItem=(title,rows)=>{
   li.append(b,ul);return li;
 };
 const openBook=()=>{
-  const total=ALL.length+Object.keys(ENDINGS).length+Object.keys(FEATS).length;
-  $("bookLead").replaceChildren(para(seen.size>=total?"全部見つけた。あなたはもう、どんな家にも入れる。やめておこう。":foundLine()));
+  const complete=ALL.every(id=>seen.has(id))&&Object.keys(ENDINGS).every(id=>seen.has("end."+id))&&Object.keys(FEATS).every(id=>seen.has("feat."+id));
+  $("bookLead").replaceChildren(para(complete?"全部見つけた。あなたはもう、どんな家にも入れる。やめておこう。":foundLine()));
   if(!canSave)$("bookLead").append(para("このブラウザでは保存できないので、閉じると記録が消えます。"));
   $("bookList").replaceChildren(
     // A house nobody has tried yet stays a secret, and so does what a way needs.
@@ -751,6 +932,7 @@ const openBook=()=>{
       :bookItem(`${i+1}軒目`,[[false,"まだ行っていない"]])),
     bookItem("エンディング",Object.entries(ENDINGS).map(([id,t])=>{const got=seen.has(`end.${id}`);return[got,got?t:undefined]})),
     bookItem("実績",Object.entries(FEATS).map(([id,f])=>{const got=seen.has(`feat.${id}`);return[got,got?`${f.name}：${f.text}`:undefined]})));
+  gallery();
   show("book");$("bookTitle").focus({preventScroll:true});
 };
 $("bagHint").textContent=`好きなものを${G.CARRY}つまで。手ぶらでも出発できます。`;
@@ -777,11 +959,12 @@ $("powder").onclick=()=>{
   $("outcome").className="good";$("outcome").replaceChildren(para("粉をまいた。町の人は、さっき見たものを少し忘れた。"),costs(["あやしさ−2"]));$("outcome").hidden=false;$("outcome").focus();
 };
 $("beerOpen").onclick=()=>{
-  store.add("feat.beer");
+  $("afterWork").hidden=false;
   const mug=para("🍺","mug");mug.setAttribute("aria-hidden","true");
-  $("beerText").replaceChildren(mug,...G.beer(game).map(t=>para(t)),costs([`実績「${FEATS.beer.name}」`]));
+  $("beerText").replaceChildren(mug,...G.beer(game).map(t=>para(t)));
+  unlock($("beerText"),["beer"]);
   $("beerOpen").hidden=true;$("beerText").hidden=false;$("beerText").focus({preventScroll:true});$("beerText").scrollIntoView({block:"nearest"});
-  $("bookLine").textContent=$("bookLine").textContent.replace(/入り方.*$/s,foundLine());endCopy=endCopy.replace("\n","🍺\n");$("copy").textContent="結果をコピー";
+  $("bookLine").textContent=$("bookLine").textContent.replace(/入り方.*$/s,`実績「${FEATS.beer.name}」。`+foundLine());endCopy=endCopy.replace("\n","🍺\n");$("copy").textContent="結果をコピー";
 };
 $("copy").onclick=async()=>{
   try{await navigator.clipboard.writeText(endCopy);$("copy").textContent="コピーしました"}
