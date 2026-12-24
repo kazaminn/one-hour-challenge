@@ -34,12 +34,12 @@ h2:focus,#outcome:focus{outline:none}
 /* Break lines between words, never inside one. */
 h2,p,.btn,small,#log li,#bookList li{word-break:auto-phrase;text-wrap:pretty}
 .btn,.intro p,.rules p,#outcome p,#endScore{text-wrap:balance}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 18px;background:var(--button);border:3px solid var(--line);border-radius:16px;font-weight:800;font-size:18px;line-height:1.45;text-align:center;cursor:pointer;box-shadow:0 4px 0 #071428;transition:background .15s,transform .08s,box-shadow .08s}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 18px;background:var(--button);border:3px solid var(--line);border-radius:16px;font-weight:800;font-size:18px;line-height:1.45;text-align:center;cursor:pointer;box-shadow:0 4px 0 #071428;transition:background-color .15s,transform .08s,box-shadow .08s}
 .btn:hover{background:#2a5288}
 .btn:active,.btn.main:active{transform:translateY(4px);box-shadow:0 0 0 #0000}
 .btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
-.btn.main{background:linear-gradient(#ffe877,#ffd23e);border-color:#fff0b0;color:var(--ink);font-size:22px;box-shadow:0 4px 0 #b8860b}
-.btn.main:hover{background:#ffee9a}
+.btn.main{background:#ffd23e linear-gradient(#ffe877,transparent);border-color:#fff0b0;color:var(--ink);font-size:22px;box-shadow:0 4px 0 #b8860b}
+.btn.main:hover{background-color:#ffee9a}
 #choices,.row{display:grid;gap:12px}
 @media (min-width:640px){#choices:not(:has(.main)),.row{grid-template-columns:1fr 1fr}#choices:not(:has(.main)) .btn:last-child:nth-child(odd){grid-column:1/-1}}
 
