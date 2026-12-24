@@ -235,7 +235,7 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
 .rules li{padding:12px;background:#102a49;border:1px solid #365578;border-radius:16px}
 .hint{margin:0 0 16px;color:var(--muted)}
 #bag label{border-width:2px}
-#bag input{scroll-margin-bottom:160px}
+
 #bag label:has(:checked){background:#32394a;box-shadow:inset 4px 0 var(--accent)}
 #status{padding-block:14px 10px}
 #night{margin-bottom:18px}
@@ -308,8 +308,31 @@ body:has(dialog[open]){overflow:hidden}
 #viewer h2{margin:0;font-size:18px}
 #viewer .btn{min-height:44px;width:auto;flex:none;padding:6px 12px;font-size:16px}
 #viewer footer{display:flex;justify-content:space-between;margin-top:12px}
-#viewer .scene{width:min(100%,max(280px,calc((100dvh - 160px)*1.9)));margin:auto}
-#zoomArea{overflow:auto}
+#viewer .scene{width:min(100%,max(180px,calc((100dvh - 170px)*1.9)));margin:auto}
+#viewer[open]{display:flex;flex-direction:column;max-height:94dvh}
+#viewer header,#viewer footer{flex:none}
+#zoomArea{overflow:auto;min-height:0;overscroll-behavior:contain}
+#zoomArea:focus-visible{outline:2px solid var(--accent)}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;flex-wrap:wrap}
+.tools h2,.tools .count{margin:0}
+.minor{min-height:44px;padding:5px 12px;font-size:16px;border-radius:10px;border:1px solid #81a4cb;background:#143456;cursor:pointer}
+.minor:enabled:hover{background:#28578a}
+.minor:disabled{color:#adc1da;cursor:default;border-color:#465e79}
+.minor:focus-visible,#album summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#book .tools{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid #365578;margin-bottom:12px}
+#book :is(button,summary){scroll-margin-top:86px}
+#bag input{scroll-margin-bottom:200px}
+@media(max-height:540px){
+  #bag .leave,#book .tools{position:static}
+  #bag input{scroll-margin-bottom:12px}
+  #viewer header{margin-bottom:4px}
+  #viewer footer{margin-top:4px}
+  #viewer h2{font-size:16px}
+}
+@media(max-width:370px){
+  #viewer .btn{font-size:14px;padding:4px 8px}
+  .tools .count{font-size:15px}
+}
 #zoomArea.large .scene{width:max(1200px,150%)}
 @media(max-width:640px){
   #night{margin-bottom:6px}
@@ -343,11 +366,15 @@ body:has(dialog[open]){overflow:hidden}
     <div class="cols">
     <div id="bagArt"></div>
     <div>
-    <h2 id="bagTitle" tabindex="-1">持ち物を選ぶ</h2>
+    <div class="tools">
+      <h2 id="bagTitle" tabindex="-1">持ち物を選ぶ</h2>
+      <button class="minor" id="bagBack">表紙へ</button>
+    </div>
     <p class="hint" id="bagHint"></p>
     <ul id="bagList"></ul>
     <div class="leave">
-    <p class="count" id="bagCount" aria-live="polite"></p>
+    <div class="tools"><p class="count" id="bagCount" aria-live="polite"></p>
+      <button class="minor" id="clearBag">全部外す</button></div>
     <button class="btn main" id="depart">この持ち物で出発する</button>
     </div>
     </div>
@@ -365,7 +392,7 @@ body:has(dialog[open]){overflow:hidden}
     <h2 id="house" tabindex="-1"></h2>
     <div id="lead"></div>
     <div id="outcome" tabindex="-1" hidden></div>
-    <div id="choices"></div>
+    <div id="choices" role="group" aria-label="行動を選ぶ"></div>
     <button class="btn" id="powder" hidden>魔法の粉をまく（あやしさ−2、一度だけ）</button>
     <ul id="carry" aria-label="持ち物"></ul>
   </section>
@@ -398,7 +425,10 @@ body:has(dialog[open]){overflow:hidden}
   </section>
 
   <section id="book" hidden>
-    <h2 id="bookTitle" tabindex="-1">入り方図鑑</h2>
+    <div class="tools">
+      <h2 id="bookTitle" tabindex="-1">入り方図鑑</h2>
+      <button class="minor" id="bookBack">戻る</button>
+    </div>
     <div id="bookLead"></div>
     <details id="album"><summary>イラストギャラリー　<span id="photoCount"></span></summary><div id="gallery"></div></details>
     <ul id="bookList"></ul>
@@ -407,7 +437,7 @@ body:has(dialog[open]){overflow:hidden}
 </main>
 <dialog id="viewer" aria-labelledby="caption">
   <header><h2 id="caption" aria-live="polite"></h2><button class="btn" id="closePhoto" autofocus>閉じる</button></header>
-  <div id="zoomArea"><div id="picture" class="scene"></div></div>
+  <div id="zoomArea" role="region" aria-label="イラスト" tabindex="0"><div id="picture" class="scene"></div></div>
   <footer><button class="btn" id="prev">前へ</button><button class="btn" id="zoom">拡大</button><button class="btn" id="next">次へ</button></footer>
 </dialog>
 
@@ -728,7 +758,7 @@ const foundLine=()=>[["入り方",found("",ALL),ALL],["エンディング",found
 const button=(text,onClick,main)=>{
   const b=document.createElement("button"),born=performance.now();b.type="button";b.className=main?"btn main":"btn";b.textContent=text;
   // A double tap on the last button must not answer this one.
-  b.onclick=()=>{if(performance.now()-born>350)onClick()};return b;
+  b.onclick=e=>{if(e.detail===0||performance.now()-born>350)onClick()};return b;
 };
 const para=(text,cls)=>{const p=document.createElement("p");p.textContent=text;if(cls)p.className=cls;return p};
 const costs=marks=>{const p=para("","cost");p.append(...marks.map(m=>{const x=document.createElement("span");x.textContent=m;return x}));return p};
@@ -774,7 +804,9 @@ const report=over=>{
 let photos=[],photoIndex=0;
 const zoom=large=>{
   $("zoomArea").classList.toggle("large",large);
-  $("zoomArea").scrollLeft=0;
+  const area=$("zoomArea");
+  area.scrollTo((area.scrollWidth-area.clientWidth)/2,(area.scrollHeight-area.clientHeight)/2);
+  if(large)area.focus({preventScroll:true});
   $("zoom").textContent=large?"全体表示":"拡大";
 };
 const viewPhoto=index=>{
@@ -791,7 +823,7 @@ $("next").onclick=()=>viewPhoto(photoIndex+1);
 $("zoom").onclick=()=>zoom(!$("zoomArea").classList.contains("large"));
 $("closePhoto").onclick=()=>$("viewer").close();
 $("viewer").onkeydown=e=>{
-  if($("zoomArea").classList.contains("large"))return;
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||$("zoomArea").classList.contains("large"))return;
   if(e.key==="ArrowLeft")viewPhoto(photoIndex-1);
   if(e.key==="ArrowRight")viewPhoto(photoIndex+1);
 };
@@ -857,6 +889,17 @@ const view=(key,act)=>{
   store.add(base+":"+tags.join(","),snapshots,albumKey);
   return {act,min:game.minutes,flags};
 };
+$("choices").onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing)return;
+  const keys=["ArrowDown","ArrowUp","ArrowLeft","ArrowRight","Home","End"];
+  const buttons=[...$("choices").children];
+  if(buttons.length<2||!keys.includes(e.key))return;
+  e.preventDefault();
+  const cols=getComputedStyle($("choices")).gridTemplateColumns.split(" ").length;
+  const i=buttons.indexOf(e.target),last=buttons.length-1;
+  const target={Home:0,End:last,ArrowDown:i+cols,ArrowUp:i-cols,ArrowLeft:i-1,ArrowRight:i+1};
+  buttons[Math.min(last,Math.max(0,target[e.key]))].focus();
+};
 const offer=()=>{
   $("outcome").hidden=true;
   $("choices").replaceChildren(...G.choices(game).map(c=>button(c.t,()=>choose(c))));
@@ -921,7 +964,18 @@ const bookItem=(title,rows)=>{
   if(left.length)ul.append(line(left[0][1]??`あと${left.length}つ`,"yet"));
   li.append(b,ul);return li;
 };
-const openBook=()=>{
+const openBook=event=>{
+  const opener=event.currentTarget,position=scrollY;
+  const origin=opener.closest("section").id;
+  const back=()=>{
+    show(origin);
+    scrollTo(0,position);
+    opener.focus({preventScroll:true});
+  };
+  for(const id of ["bookBack","bookClose"]){
+    $(id).textContent=origin==="end"?"結果に戻る":"表紙に戻る";
+    $(id).onclick=back;
+  }
   const complete=ALL.every(id=>seen.has(id))&&Object.keys(ENDINGS).every(id=>seen.has("end."+id))&&Object.keys(FEATS).every(id=>seen.has("feat."+id));
   $("bookLead").replaceChildren(para(complete?"全部見つけた。あなたはもう、どんな家にも入れる。やめておこう。":foundLine()));
   if(!canSave)$("bookLead").append(para("このブラウザでは保存できないので、閉じると記録が消えます。"));
@@ -939,6 +993,7 @@ $("bagHint").textContent=`好きなものを${G.CARRY}つまで。手ぶらで�
 const picked=()=>[...$("bagList").querySelectorAll(":checked")].map(i=>i.value);
 const countBag=()=>{
   const n=picked().length;
+  $("clearBag").disabled=n===0;
   for(const i of $("bagList").querySelectorAll("input"))i.disabled=!i.checked&&n>=G.CARRY;
   $("bagCount").textContent=`袋の中　${n} / ${G.CARRY}　${n===G.CARRY?"満杯です":`あと${G.CARRY-n}つ`}`;
 };
@@ -949,11 +1004,24 @@ $("bagList").replaceChildren(...ITEMS.map(i=>{
 }));
 if(ART.has("bag"))$("bagArt").innerHTML=`<img src="${artUrl("bag")}" alt="作業部屋で、本物の煙突を袋に押しこもうとしているサンタ。トナカイが冷めた目で見ている">`;
 $("bagList").onchange=countBag;
+$("clearBag").onclick=()=>{
+  for(const item of $("bagList").querySelectorAll(":checked"))item.checked=false;
+  countBag();
+  $("bagList").querySelector("input").focus();
+};
 const pack=()=>{countBag();show("bag");$("bagTitle").focus({preventScroll:true})};
 const home=()=>{$("bookOpen").hidden=seen.size===0;show("title")};
 const toTitle=()=>{document.body.style.removeProperty("--dawn");home();$("go").focus({preventScroll:true})};
 $("go").onclick=pack;$("again").onclick=toTitle;$("depart").onclick=()=>{game=G.newGame(picked());enter()};
-$("bookOpen").onclick=openBook;$("bookOpen2").onclick=openBook;$("bookClose").onclick=toTitle;
+$("bookOpen").onclick=openBook;$("bookOpen2").onclick=openBook;
+$("bagBack").onclick=toTitle;
+document.addEventListener("keydown",e=>{
+  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||$("viewer").open)return;
+  if(e.key==="Escape"){
+    if(!$("book").hidden)$("bookBack").click();
+    else if(!$("bag").hidden)toTitle();
+  }
+});
 $("powder").onclick=()=>{
   game=G.powder(game);updateStatus();$("powder").hidden=true;
   $("outcome").className="good";$("outcome").replaceChildren(para("粉をまいた。町の人は、さっき見たものを少し忘れた。"),costs(["あやしさ−2"]));$("outcome").hidden=false;$("outcome").focus();
