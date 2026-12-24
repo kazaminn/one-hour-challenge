@@ -139,6 +139,12 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
 #endTitle{font-size:clamp(30px,8vw,48px);text-align:center;color:var(--accent);line-height:1.25}
 #endText p{margin:0 0 10px}
 #endText{max-width:36em;margin:0 auto}
+#beer{margin:16px 0}
+#beerOpen span{font-size:28px;line-height:1;margin-right:10px}
+#beerText{padding:16px 20px;border-radius:14px;background:var(--paper);color:#0b1a33;text-align:center;font-weight:800}
+#beerText:focus{outline:none}
+#beerText p{margin:0 0 6px;text-wrap:balance}
+#beerText .mug{font-size:56px;line-height:1.1}
 #endScore{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0;padding:0;list-style:none;text-align:center;font-size:15px;color:var(--muted);line-height:1.4}
 #endScore li{background:var(--panel);border-radius:14px;padding:10px 4px}
 #endScore b{display:block;font-size:24px;color:var(--text);font-variant-numeric:tabular-nums}
@@ -162,6 +168,8 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
 :where(.scene g){transform-box:view-box}
 @media (prefers-reduced-motion:no-preference){
   .scene>img{animation:appear .35s ease-out both}
+  #beerText{animation:rise .32s cubic-bezier(.2,1.4,.5,1) both}
+  #beerText .mug{animation:cheers .7s ease-in-out .3s both}
   #outcome{animation:rise .32s cubic-bezier(.2,1.4,.5,1) both}
   #outcome.good .cost span:first-child,#outcome.bad .cost span:first-child{animation:stamp .3s ease-out .22s both}
   #endTitle{animation:rise .5s cubic-bezier(.2,1.4,.5,1) .15s both}
@@ -192,6 +200,7 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
   .flake{animation:fall linear infinite}
 }
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes cheers{40%{transform:rotate(-16deg) translateY(-6px)}70%{transform:rotate(8deg)}}
 @keyframes stamp{from{opacity:0;transform:scale(1.7) rotate(-8deg)}}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @keyframes pop{from{transform:scale(0)}}
@@ -266,6 +275,10 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
     <div class="scene" id="endScene"></div>
     <h2 id="endTitle" tabindex="-1"></h2>
     <div id="endText"></div>
+    <div id="beer" hidden>
+      <button class="btn" id="beerOpen"><span aria-hidden="true">🍺</span>もらったビールを開ける</button>
+      <div id="beerText" tabindex="-1" hidden></div>
+    </div>
     <ul id="endScore"></ul>
     <h3>今夜の配達記録</h3>
     <ol id="log"></ol>
@@ -664,6 +677,7 @@ const end=over=>{
   const best=records[Math.floor(Math.random()*records.length)];
   endCopy=`煙突のない家🎅「${e.title}」\n${score}${best?`\n${best.house}：${best.how}`:""}\n${location.origin}/no-chimney`;
   $("copy").textContent="結果をコピー";
+  $("beer").hidden=over!=="home";$("beerOpen").hidden=false;$("beerText").hidden=true;
   show("end");$("endTitle").focus({preventScroll:true});
 };
 const bookItem=(title,rows)=>{
@@ -707,6 +721,13 @@ $("bookOpen").onclick=openBook;$("bookOpen2").onclick=openBook;$("bookClose").on
 $("powder").onclick=()=>{
   game=G.powder(game);updateStatus();$("powder").hidden=true;
   $("outcome").className="good";$("outcome").replaceChildren(para("粉をまいた。町の人は、さっき見たものを少し忘れた。"),costs(["あやしさ−2"]));$("outcome").hidden=false;$("outcome").focus({preventScroll:true});
+};
+$("beerOpen").onclick=()=>{
+  store.add("feat.beer");
+  const mug=para("🍺","mug");mug.setAttribute("aria-hidden","true");
+  $("beerText").replaceChildren(mug,...G.beer(game).map(t=>para(t)),costs([`実績「${FEATS.beer.name}」`]));
+  $("beerOpen").hidden=true;$("beerText").hidden=false;$("beerText").focus({preventScroll:true});$("beerText").scrollIntoView({block:"nearest"});
+  $("bookLine").textContent=$("bookLine").textContent.replace(/入り方.*$/s,foundLine());endCopy=endCopy.replace("\n","🍺\n");$("copy").textContent="結果をコピー";
 };
 $("copy").onclick=async()=>{
   try{await navigator.clipboard.writeText(endCopy);$("copy").textContent="コピーしました"}

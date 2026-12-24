@@ -74,7 +74,7 @@ const HOUSES=[
    choices:[
     {id:"climb",t:"もちろん、煙突から入る",r:"下で薪ストーブが元気に燃えていた。おしりが熱い。あわてて出た。",min:30,sus:1},
     {id:"wait",t:"火が消えるまで、屋根の上で待つ",r:"いい夜だった。星も見えた。1時間待っても、火は消えなかった。",min:60,sus:0},
-    {id:"door",t:"いちおう、玄関のドアを引いてみる",r:"開いた。「サンタさんへ　げんかん あいてるよ」と貼り紙があって、クッキーが置いてあった。",min:10,sus:0,ok:true,log:"玄関から入った。クッキーがあった"},
+    {id:"door",t:"いちおう、玄関のドアを引いてみる",r:"開いた。「サンタさんへ　げんかん あいてるよ」と貼り紙があって、クッキーとビールが置いてあった。ビールには「かえってから のんでね」と付せんが付いている。そりがあるので、持って帰る。",min:10,sus:0,ok:true,log:"玄関から入った。クッキーとビールがあった"},
     {...FOLD,r:["煙突のとなりに、煙突を設置した。","煙突の下には屋根があった。","使える煙突は、増えていない。"]}]},
 ];
 
@@ -87,6 +87,7 @@ const FEATS={
   office:{name:"総務部の人",text:"お巡りさんに、お父さんの名刺を出した。"},
   wired:{name:"光るサンタ",text:"電飾を巻かれたまま、7軒回りきった。"},
   parade:{name:"にぎやかな帰り道",text:"犬と、洗濯物を着たトナカイを連れて帰った。"},
+  beer:{name:"仕事のあとの一杯",text:"そりを車庫に入れてから、ビールを開けた。"},
   battery:{name:"満タンのまま",text:"充電するものがないのに、バッテリーを運んだ。"},
 };
 
@@ -175,5 +176,14 @@ const ending=(s,over)=>{
   return{id,title:ENDINGS[id],lines,feats};
 };
 
-return{SUS_MAX,DAWN,TRAVEL,CARRY,ITEMS,HOUSES,ENDINGS,FEATS,newGame,has,canUse,choices,choose,travel,canPowder,powder,lead,ending};
+// The beer from the last house. He drives a sleigh, so it waits until he is home.
+const beer=s=>{
+  const lines=["そりを車庫に入れて、トナカイに毛布をかけて、手を洗った。プシュッ。","夜じゅう外を運んだので、よく冷えていた。"];
+  if(s.minutes>=DAWN)lines.push("もう朝だが、サンタにとっては夜である。");
+  if(s.flags.card)lines.push("5軒目のお父さんも、今ごろ飲んでいる気がする。総務部、おつかれさま。");
+  lines.push("トナカイは、にんじんジュースで付き合ってくれた。乾杯のとき、目は合わなかった。");
+  return lines;
+};
+
+return{beer,SUS_MAX,DAWN,TRAVEL,CARRY,ITEMS,HOUSES,ENDINGS,FEATS,newGame,has,canUse,choices,choose,travel,canPowder,powder,lead,ending};
 })();
