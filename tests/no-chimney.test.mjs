@@ -110,3 +110,12 @@ test("the hour in the text follows the clock", () => {
   const r = G.choose({ ...G.newGame(), stop: 2, minutes: 115 }, "sign");
   assert.match(r.lines[0], /夜中の2時/);
 });
+
+test("the beer waits until the sleigh is parked", () => {
+  const door = G.choose({ ...G.newGame(), stop: 6 }, "door");
+  assert.equal(door.over, "home");
+  assert.match(door.lines[0], /かえってから のんでね/);
+  assert.match(G.beer(door.state)[0], /^そりを車庫に入れて/);
+  assert.match(G.beer({ ...door.state, minutes: 335 }).join(""), /もう朝だが/);
+  assert.match(G.beer({ ...door.state, flags: { card: true } }).join(""), /総務部/);
+});
