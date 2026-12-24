@@ -18,17 +18,24 @@
 :root{--bg:#051835;--panel:#0f2745;--button:#1b3a63;--line:#8cc4f5;--text:#fff;--muted:#d3e1f5;--accent:#ffdc52;--ink:#0c1a33;--paper:#fbf0d9;
   --font:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);font-family:var(--font);font-weight:500;font-size:18px;line-height:1.7}
+@property --dawn{syntax:"<percentage>";inherits:true;initial-value:0%}
+body{margin:0;min-height:100dvh;position:relative;transition:--dawn 1.2s;background:
+  radial-gradient(1.6px 1.6px at 12% 18%,#fff9,#0000),radial-gradient(1.2px 1.2px at 27% 62%,#fff7,#0000),radial-gradient(1.8px 1.8px at 41% 9%,#fff8,#0000),radial-gradient(1.2px 1.2px at 58% 41%,#fff6,#0000),radial-gradient(1.6px 1.6px at 73% 22%,#fff9,#0000),radial-gradient(1.2px 1.2px at 86% 71%,#fff7,#0000),radial-gradient(1.4px 1.4px at 94% 7%,#fff8,#0000),
+  linear-gradient(#0000 45%,color-mix(in srgb,#7a3350 var(--dawn),#0000)) fixed,var(--bg);background-size:340px 340px,340px 340px,340px 340px,340px 340px,340px 340px,340px 340px,340px 340px,auto,auto;color:var(--text);font-family:var(--font);font-weight:500;font-size:18px;line-height:1.7}
 button{font:inherit;color:inherit}
 b,h1,h2,h3{font-weight:800}
 [hidden]{display:none!important}
 section{max-width:920px;margin:0 auto;padding:0 14px 40px}
 /* Picture, text and choices should fit one screen. */
-#game,#end{max-width:clamp(640px,98vh,920px)}
+#game,#end{max-width:clamp(620px,84vh,920px);padding-bottom:24px}
 h2{font-size:clamp(21px,5vw,30px);line-height:1.4;margin:14px 0 4px}
 h2:focus,#outcome:focus{outline:none}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 18px;background:var(--button);border:3px solid var(--line);border-radius:16px;font-weight:800;font-size:18px;line-height:1.45;text-align:center;cursor:pointer}
+/* Break lines between words, never inside one. */
+h2,p,.btn,small,#log li,#bookList li{word-break:auto-phrase;text-wrap:pretty}
+.btn,.intro p,.rules p,#outcome p,#endScore{text-wrap:balance}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 18px;background:var(--button);border:3px solid var(--line);border-radius:16px;font-weight:800;font-size:18px;line-height:1.45;text-align:center;cursor:pointer;box-shadow:0 4px 0 #071428;transition:background .15s,transform .08s,box-shadow .08s}
 .btn:hover{background:#2a5288}
+.btn:active,.btn.main:active{transform:translateY(4px);box-shadow:0 0 0 #0000}
 .btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .btn.main{background:linear-gradient(#ffe877,#ffd23e);border-color:#fff0b0;color:var(--ink);font-size:22px;box-shadow:0 4px 0 #b8860b}
 .btn.main:hover{background:#ffee9a}
@@ -38,31 +45,41 @@ h2:focus,#outcome:focus{outline:none}
 .scene{position:relative;overflow:hidden;background:#16244c;margin:0 -14px}
 .scene>svg,.scene>img{display:block;width:100%;height:auto;aspect-ratio:800/420;object-fit:cover}
 .scene .snow,.scene .over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-@media (min-width:948px){.scene{border-radius:0 0 18px 18px}}
+@media (min-width:700px){.scene{margin-inline:0;border-radius:18px;box-shadow:0 10px 30px #0007}}
 
 /* Title: beside the picture's dark sky on wide screens, above and below Santa on narrow ones. */
 #title{position:relative;display:grid;padding-inline:0}
-#title .scene{margin:0;border-radius:0}
+#title .scene{margin:0;border-radius:0;box-shadow:none;background:none}
 #titleScene>svg,#titleScene>img{aspect-ratio:3/2}
 h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02em;text-align:center;color:#fff7e6;text-shadow:0 4px 0 #0a1a3a,0 0 22px #051835}
 .intro{padding:18px 16px 16px}
 .intro p{margin:12px 0 18px;text-align:center}
 .intro .btn+.btn{margin-top:14px}
-.rules{padding:18px 18px 0;color:var(--muted);text-align:center}
-.rules p{margin:0}
+.rules{padding:14px 16px 0;margin:0;list-style:none;display:grid;gap:10px}
+.rules li{display:flex;align-items:center;gap:10px;line-height:1.5;word-break:auto-phrase}
+.rules img{flex:none;width:40px;height:32px;object-fit:cover;mix-blend-mode:lighten}
+@media (min-width:760px){.rules{grid-template-columns:repeat(3,1fr);gap:20px;font-size:16.5px}}
 @media (max-width:759px){#title .scene{order:1}#titleScene>img{aspect-ratio:1/1;object-position:82% 50%}.intro{order:0}.rules{order:2}}
 @media (min-width:760px){
   .intro{position:absolute;left:3.5%;top:0;width:43%;aspect-ratio:.72;padding:4.5% 0 0;z-index:1;text-shadow:0 2px 6px #051835}
   .intro p{text-align:left;margin:16px 0 20px;font-size:19px}
   .intro .btn{text-shadow:none}
   h1{font-size:62px;text-align:left}
+  #title .scene{-webkit-mask:linear-gradient(90deg,#0000,#000 7% 93%,#0000),linear-gradient(#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 7% 93%,#0000),linear-gradient(#000 88%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
 }
+@media (min-width:1000px) and (min-height:680px){#title{max-width:min(1120px,122vh)}.intro{left:6%}h1{font-size:68px;white-space:nowrap}.intro p{font-size:21px}}
+@media (min-width:760px) and (max-height:720px){#title{max-width:800px}h1{font-size:54px}.intro{padding-top:3%}.intro p{font-size:18px;margin:10px 0 14px}.rules{padding-top:6px;font-size:15.5px}}
 
 #bag .cols{display:grid;gap:18px}
 #bagArt{display:none}
 #bag ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
 #bag label{display:grid;grid-template-columns:24px 76px 1fr;gap:10px;align-items:center;height:100%;background:#0f2745;border:3px solid var(--line);border-radius:14px;padding:8px 12px;line-height:1.45;cursor:pointer}
-#bag label:has(:checked){border-color:var(--accent)}
+#bag label{transition:background .15s,border-color .15s}
+#bag label:hover{background:#17345c}
+#bag label:has(:checked){border-color:var(--accent);background:#2b3a4e}
+#bag .icon img{mix-blend-mode:lighten}
+#bag label:has(:disabled) .icon,#bag label:has(:disabled) input{opacity:.45}
+#bag .leave{position:sticky;bottom:0;padding:10px 0 14px;background:linear-gradient(#0000,var(--bg) 22%)}
 #bag label:has(:focus-visible){outline:4px solid #fff;outline-offset:3px}
 #bag label:has(:disabled){cursor:default;border-style:dashed}
 #bag input{width:24px;height:24px;margin:0;accent-color:var(--accent)}
@@ -70,45 +87,84 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
 #bag .icon img{display:block;width:76px;height:76px}
 #bag b{display:block;font-size:18px}
 #bag small{font-size:15px;color:var(--muted)}
-.count{font-weight:800;color:var(--accent);margin:0 0 12px}
+.count{font-weight:800;color:var(--accent);margin:0 0 8px;text-align:center}
 @media (min-width:620px){#bag ul{grid-template-columns:1fr 1fr}}
-@media (min-width:860px){#bag .cols:has(#bagArt img){grid-template-columns:240px 1fr}#bagArt{display:block}#bagArt img{width:100%;height:100%;object-fit:cover;border-radius:0 0 18px 18px}#bag b{font-size:16.5px}#bag label{grid-template-columns:24px 64px 1fr;gap:8px;padding:8px}#bag .icon img{width:64px;height:64px}}
+@media (min-width:860px){#bag .cols:has(#bagArt img){grid-template-columns:240px 1fr}#bagArt{display:block}#bagArt img{width:100%;height:100%;object-fit:cover;border-radius:18px}#bag b{font-size:16.5px}#bag label{grid-template-columns:24px 64px 1fr;gap:8px;padding:8px}#bag .icon img{width:64px;height:64px}}
 
 #status{display:flex;justify-content:space-around;gap:6px;margin:0;padding:6px 0;list-style:none;font-size:16px;font-weight:800}
 #status li{display:flex;align-items:center;gap:6px;padding:2px 6px;border-radius:10px;white-space:nowrap}
-#status img{width:34px;height:34px;object-fit:cover}
+#status img{width:34px;height:34px;object-fit:cover;mix-blend-mode:lighten}
+#status #susBox img{width:54px;height:28px;filter:grayscale(1) contrast(1.6)}
+.pips{display:inline-flex;gap:3px;margin-right:4px}
+.pips i{width:9px;height:18px;border-radius:3px;background:#0000;border:2px solid #7f9cc4}
+.pips i.on{background:var(--accent);border-color:var(--accent)}
+#susBox .pips i.on{background:#ff8e7a;border-color:#ff8e7a}
+#status li.hot .pips i.on{background:#fff;border-color:#fff}
+#night{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:14px;color:var(--muted);line-height:1.2}
+#night span{flex:1;height:8px;border-radius:8px;background:#1b3a63;overflow:hidden}
+#night i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#8cc4f5,#ffb27a);transition:width .8s}
+#night.late{color:#ffc9a0}
 #status b{font-size:20px;font-variant-numeric:tabular-nums}
 #status li.hot{background:#8f1f2d}
 #status li.hot img{mix-blend-mode:screen}
-@media (max-width:480px){#status{gap:0;font-size:14px}#status li{gap:3px;padding:2px 3px}#status img{width:26px;height:26px}#status b{font-size:18px}}
-@media (max-width:350px){#status{font-size:13px}#status li{gap:2px;padding:2px 0}#status img{width:20px;height:20px}#status b{font-size:16px}}
+@media (max-width:640px){.pips{display:none}}
+@media (max-width:480px){#status #susBox img{width:34px;height:20px}#status{gap:0;font-size:14px}#status li{gap:3px;padding:2px 3px}#status img{width:26px;height:26px}#status b{font-size:18px}}
+@media (max-width:350px){#status #susBox img{width:26px;height:16px}#status{font-size:13px}#status li{gap:2px;padding:2px 0}#status img{width:20px;height:20px}#status b{font-size:16px}}
 .no{display:inline-block;background:var(--accent);color:var(--ink);border-radius:8px;font-size:.66em;padding:2px 12px;margin-right:12px;vertical-align:.16em}
 #lead{margin:0 0 16px}
 #lead p{margin:0 0 6px}
 #outcome{margin:0 0 16px;padding:16px 20px;border-radius:14px;background:var(--paper);color:#0b1a33;text-align:center;font-weight:800;font-size:20px}
 #outcome p{margin:0}
 #outcome p+p{margin-top:8px}
-#outcome .cost{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;padding-top:8px;border-top:2px dashed #b99f6b;font-size:16px}
-#outcome.good .cost span:first-child{color:#0d6637}
-#outcome.bad .cost span:first-child{color:#a3202b}
+#outcome .cost{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:12px;margin-top:12px;border-top:2px dashed #b99f6b;font-size:15px;line-height:1.4}
+#outcome .cost span{padding:4px 12px;border-radius:99px;background:#eedfbd}
+#outcome .cost:only-child{border:0;margin:0;padding:0}
+#outcome.good .cost span:first-child{background:#0d6637;color:#fff}
+#outcome.bad .cost span:first-child{background:#a3202b;color:#fff}
 #powder{margin-top:12px}
 #carry{margin:12px 0 0;font-size:16px;color:var(--muted)}
 
+/* A laptop is wide but not tall: put the picture beside the words. */
+@media (min-width:1000px) and (max-height:900px){
+  #game{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:26px}
+  #status,#night{grid-column:1/-1}
+  #game .scene{grid-column:1;grid-row:3/-1;align-self:start}
+  #house,#lead,#outcome,#choices,#powder,#carry{grid-column:2}
+  #house{margin-top:0;font-size:26px}
+  #game #choices{grid-template-columns:1fr;align-content:start;gap:10px}
+  #game .btn{min-height:56px;padding-block:8px}
+  #lead{margin-bottom:12px}
+}
+
 #endTitle{font-size:clamp(30px,8vw,48px);text-align:center;color:var(--accent);line-height:1.25}
 #endText p{margin:0 0 10px}
-#endScore{text-align:center;font-weight:800;font-size:19px;border-block:1px solid #40608c;padding:10px 0}
+#endText{max-width:36em;margin:0 auto}
+#endScore{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0;padding:0;list-style:none;text-align:center;font-size:15px;color:var(--muted);line-height:1.4}
+#endScore li{background:var(--panel);border-radius:14px;padding:10px 4px}
+#endScore b{display:block;font-size:24px;color:var(--text);font-variant-numeric:tabular-nums}
+#end h3{margin:20px 0 4px}
+#bookLine{color:var(--muted)}
+@media (min-width:640px){#log{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}#end .row{grid-template-columns:1fr 1fr}#end .row .main{grid-column:1/-1}}
 #log{padding:0;margin:0 0 14px;list-style:none}
 #log li{padding:8px 4px;border-bottom:1px solid #40608c;line-height:1.5}
 #log b{display:block;font-size:16px;color:var(--accent)}
 #bookList,#bookList ul{list-style:none;padding:0;margin:0}
+#bookLead{margin-bottom:14px}
+#book .btn{max-width:480px;margin:18px auto 0}
+@media (min-width:640px){#bookList{columns:2;column-gap:12px}#bookList>li{break-inside:avoid}}
 #bookList>li{background:var(--panel);border-radius:14px;padding:12px 16px;margin:0 0 10px}
 #bookList b{color:var(--accent)}
 #bookList ul li{padding:4px 0 4px 1.4em;text-indent:-1.4em}
 #bookList ul li::before{content:"✓ ";color:#8fe3b0}
 #bookList .yet{color:var(--muted)}
-#bookList .yet::before{content:"・ ";color:var(--muted)}
+#bookList .yet{padding-left:0;text-indent:0}
+#bookList .yet::before{content:none}
 :where(.scene g){transform-box:view-box}
 @media (prefers-reduced-motion:no-preference){
+  .scene>img{animation:appear .35s ease-out both}
+  #outcome{animation:rise .32s cubic-bezier(.2,1.4,.5,1) both}
+  #outcome.good .cost span:first-child,#outcome.bad .cost span:first-child{animation:stamp .3s ease-out .22s both}
+  #endTitle{animation:rise .5s cubic-bezier(.2,1.4,.5,1) .15s both}
   .bob{animation:bob 2.6s ease-in-out infinite}
   .pop{animation:pop .45s cubic-bezier(.2,1.7,.4,1) .25s both;transform-box:fill-box;transform-origin:50% 100%}
   .fly{animation:fly 1.6s ease-in-out infinite alternate}
@@ -135,6 +191,8 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
   .smoke{animation:smoke 3s ease-in-out infinite alternate}
   .flake{animation:fall linear infinite}
 }
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes stamp{from{opacity:0;transform:scale(1.7) rotate(-8deg)}}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @keyframes pop{from{transform:scale(0)}}
 @keyframes fly{from{transform:translateY(-7px)}to{transform:translateY(8px)}}
@@ -167,7 +225,11 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
       <button class="btn" id="bookOpen" hidden>入り方図鑑</button>
     </div>
     <div class="scene" id="titleScene"></div>
-    <div class="rules"><p>夜が明ける前に、7軒回りましょう。あやしさが7になると通報されます。<br>最後の家は、届けているあいだに夜が明けてもセーフです。音は出ません。</p></div>
+    <ul class="rules">
+      <li><img src="/no-chimney/art/icon-gift.webp" alt="">夜が明ける前に、7軒回りましょう。</li>
+      <li><img src="/no-chimney/art/icon-sus.webp" alt="">あやしさが7になると通報されます。音は出ません。</li>
+      <li><img src="/no-chimney/art/icon-time.webp" alt="">最後の家は、届けているあいだに夜が明けてもセーフです。</li>
+    </ul>
   </section>
 
   <section id="bag" hidden>
@@ -176,8 +238,10 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
     <div>
     <h2 id="bagTitle" tabindex="-1">持ち物を選ぶ</h2>
     <ul id="bagList"></ul>
+    <div class="leave">
     <p class="count" id="bagCount" aria-live="polite"></p>
     <button class="btn main" id="depart">この持ち物で出発する</button>
+    </div>
     </div>
     </div>
   </section>
@@ -185,9 +249,10 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
   <section id="game" hidden>
     <ul id="status" aria-label="今のようす">
       <li><img src="/no-chimney/art/icon-time.webp" alt="時刻"><b id="time"></b></li>
-      <li id="susBox"><img src="/no-chimney/art/icon-sus.webp" alt="">あやしさ<b id="sus"></b></li>
-      <li><img src="/no-chimney/art/icon-gift.webp" alt="">配達<b id="done"></b></li>
+      <li id="susBox"><img src="/no-chimney/art/icon-sus.webp" alt=""><span class="label">あやしさ</span><span class="pips" id="susPips" aria-hidden="true"></span><b id="sus"></b></li>
+      <li><img src="/no-chimney/art/icon-gift.webp" alt=""><span class="label">配達</span><span class="pips" id="donePips" aria-hidden="true"></span><b id="done"></b></li>
     </ul>
+    <p id="night"><span aria-hidden="true"><i></i></span>夜明け 5:30</p>
     <div class="scene" id="scene"></div>
     <h2 id="house" tabindex="-1"></h2>
     <div id="lead"></div>
@@ -201,7 +266,7 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
     <div class="scene" id="endScene"></div>
     <h2 id="endTitle" tabindex="-1"></h2>
     <div id="endText"></div>
-    <p id="endScore"></p>
+    <ul id="endScore"></ul>
     <h3>今夜の配達記録</h3>
     <ol id="log"></ol>
     <p id="bookLine"></p>
@@ -529,7 +594,8 @@ let game=G.newGame(),endCopy="",timer=0;
 const clockText=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
 const show=id=>{for(const s of["title","bag","game","end","book"])$(s).hidden=s!==id;scrollTo(0,0)};
 const found=(prefix,ids)=>ids.filter(id=>seen.has(prefix+id)).length;
-const foundLine=()=>`入り方 ${found("",ALL)} / ${ALL.length}・エンディング ${found("end.",Object.keys(ENDINGS))} / ${Object.keys(ENDINGS).length}・実績 ${found("feat.",Object.keys(FEATS))} / ${Object.keys(FEATS).length}`;
+const foundLine=()=>[["入り方",found("",ALL),ALL],["エンディング",found("end.",Object.keys(ENDINGS)),Object.keys(ENDINGS)],["実績",found("feat.",Object.keys(FEATS)),Object.keys(FEATS)]]
+  .map(([name,n,all])=>`${name}\u00a0${n}\u00a0/\u00a0${all.length}`).join("　");
 const button=(text,onClick,main)=>{
   const b=document.createElement("button"),born=performance.now();b.type="button";b.className=main?"btn main":"btn";b.textContent=text;
   // A double tap on the last button must not answer this one.
@@ -537,8 +603,12 @@ const button=(text,onClick,main)=>{
 };
 const para=(text,cls)=>{const p=document.createElement("p");p.textContent=text;if(cls)p.className=cls;return p};
 const costs=marks=>{const p=para("","cost");p.append(...marks.map(m=>{const x=document.createElement("span");x.textContent=m;return x}));return p};
+const pips=(id,on,all)=>$(id).replaceChildren(...Array.from({length:all},(_,i)=>{const x=document.createElement("i");if(i<on)x.className="on";return x}));
 const updateStatus=()=>{
   $("time").textContent=clockText(game.minutes);$("sus").textContent=`${Math.min(game.sus,SUS_MAX)} / ${SUS_MAX}`;
+  const late=Math.min(1,game.minutes/DAWN);$("night").firstElementChild.firstElementChild.style.width=`${late*100}%`;$("night").className=late>.75?"late":"";
+  document.body.style.setProperty("--dawn",`${Math.max(0,late-.4)*100}%`);
+  pips("susPips",Math.min(game.sus,SUS_MAX),SUS_MAX);pips("donePips",game.records.length,HOUSES.length);
   $("susBox").className=game.sus>=SUS_MAX-2?"hot":"";
   $("done").textContent=`${game.records.length} / ${HOUSES.length}`;
   $("carry").textContent=game.items.length?`持ち物：${game.items.map(id=>ITEMS.find(i=>i.id===id).name+(game.used.includes(id)?"（使った）":"")).join("、")}`:"持ち物：なし";
@@ -586,18 +656,21 @@ const end=over=>{
   const e=G.ending(game,over),{records,minutes,sus}=game;store.add(`end.${e.id}`);for(const f of e.feats)store.add(`feat.${f}`);
   render($("endScene"),e.id,`エンディング「${e.title}」の絵`,view());
   $("endTitle").textContent=e.title;$("endText").replaceChildren(...e.lines.map(t=>para(t)));
-  $("endScore").textContent=`届けた家 ${records.length} / ${HOUSES.length}軒・${clockText(minutes)}に終了・あやしさ ${sus}`;
+  const score=`届けた家 ${records.length} / ${HOUSES.length}軒・${clockText(minutes)}に終了・あやしさ ${sus}`;
+  $("endScore").replaceChildren(...[["届けた家",`${records.length} / ${HOUSES.length}`],["終わった時刻",clockText(minutes)],["あやしさ",sus]].map(([k,v])=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=v;li.append(k,b);return li}));
   $("log").replaceChildren(...records.map(r=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=r.house;li.append(b,r.how);return li}));
   if(records.length===0){const li=document.createElement("li");li.textContent="記録なし。";$("log").append(li)}
   $("bookLine").textContent=(e.feats.length?`実績「${e.feats.map(f=>FEATS[f].name).join("」「")}」。`:"")+foundLine();
   const best=records[Math.floor(Math.random()*records.length)];
-  endCopy=`煙突のない家🎅「${e.title}」\n${$("endScore").textContent}${best?`\n${best.house}：${best.how}`:""}\n${location.origin}/no-chimney`;
+  endCopy=`煙突のない家🎅「${e.title}」\n${score}${best?`\n${best.house}：${best.how}`:""}\n${location.origin}/no-chimney`;
   $("copy").textContent="結果をコピー";
   show("end");$("endTitle").focus({preventScroll:true});
 };
 const bookItem=(title,rows)=>{
   const li=document.createElement("li"),b=document.createElement("b"),ul=document.createElement("ul");b.textContent=title;
-  ul.append(...rows.map(([got,text])=>{const x=document.createElement("li");x.textContent=text;if(!got)x.className="yet";return x}));
+  const left=rows.filter(([got])=>!got),line=(text,cls)=>{const x=document.createElement("li");x.textContent=text;if(cls)x.className=cls;return x};
+  ul.append(...rows.filter(([got])=>got).map(([,text])=>line(text)));
+  if(left.length)ul.append(line(left[0][1]??`あと${left.length}つ`,"yet"));
   li.append(b,ul);return li;
 };
 const openBook=()=>{
@@ -607,10 +680,10 @@ const openBook=()=>{
   $("bookList").replaceChildren(
     // A house nobody has tried yet stays a secret, and so does what a way needs.
     ...HOUSES.map((h,i)=>h.choices.some(c=>seen.has(`${h.key}.${c.id}`))
-      ?bookItem(houseName(h),h.choices.map(c=>{const got=seen.has(`${h.key}.${c.id}`);return[got,got?c.t:"まだ試していない"]}))
+      ?bookItem(houseName(h),h.choices.map(c=>{const got=seen.has(`${h.key}.${c.id}`);return[got,got?c.t:undefined]}))
       :bookItem(`${i+1}軒目`,[[false,"まだ行っていない"]])),
-    bookItem("エンディング",Object.entries(ENDINGS).map(([id,t])=>{const got=seen.has(`end.${id}`);return[got,got?t:"まだ見ていない"]})),
-    bookItem("実績",Object.entries(FEATS).map(([id,f])=>{const got=seen.has(`feat.${id}`);return[got,got?`${f.name}：${f.text}`:"？？？"]})));
+    bookItem("エンディング",Object.entries(ENDINGS).map(([id,t])=>{const got=seen.has(`end.${id}`);return[got,got?t:undefined]})),
+    bookItem("実績",Object.entries(FEATS).map(([id,f])=>{const got=seen.has(`feat.${id}`);return[got,got?`${f.name}：${f.text}`:undefined]})));
   show("book");$("bookTitle").focus({preventScroll:true});
 };
 const picked=()=>[...$("bagList").querySelectorAll(":checked")].map(i=>i.value);
@@ -628,7 +701,7 @@ if(ART.has("bag"))$("bagArt").innerHTML=`<img src="${artUrl("bag")}" alt="作業
 $("bagList").onchange=countBag;
 const pack=()=>{countBag();show("bag");$("bagTitle").focus({preventScroll:true})};
 const home=()=>{$("bookOpen").hidden=seen.size===0;show("title")};
-const toTitle=()=>{home();$("go").focus({preventScroll:true})};
+const toTitle=()=>{document.body.style.removeProperty("--dawn");home();$("go").focus({preventScroll:true})};
 $("go").onclick=pack;$("again").onclick=toTitle;$("depart").onclick=()=>{game=G.newGame(picked());enter()};
 $("bookOpen").onclick=openBook;$("bookOpen2").onclick=openBook;$("bookClose").onclick=toTitle;
 $("powder").onclick=()=>{
