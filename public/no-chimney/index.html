@@ -341,6 +341,17 @@ body:has(dialog[open]){overflow:hidden}
 }
 #album summary{color:var(--accent);cursor:pointer;font-weight:800;padding:14px;border:1px solid #749fcb;border-radius:12px;margin:16px 0}
 #book .photo{width:100%;margin:0;max-width:none}
+#exportDialog{width:min(96vw,580px);max-height:95dvh;overscroll-behavior:contain;background:var(--bg);color:white;border:1px solid #7290b1;padding:0 14px 12px;border-radius:16px;font-size:16px}
+#exportDialog::backdrop{background:#030a18eb}
+#exportDialog .tools{position:sticky;top:0;background:var(--bg);z-index:1}
+#exportDialog label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+#detailsOn{width:22px;height:22px;accent-color:var(--accent)}
+#preview{display:block;width:min(100%,42dvh);height:auto;margin:8px auto 16px}
+.fileButtons{display:flex;gap:10px;flex-wrap:wrap}
+.fileButtons .btn{flex:1 1 130px;text-decoration:none;font-size:18px;min-height:50px;padding:8px}
+#altBox summary{cursor:pointer;padding:14px 0;color:var(--accent)}
+#altText{width:100%;font:inherit}
+#exportStatus{margin:6px 0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -416,6 +427,7 @@ body:has(dialog[open]){overflow:hidden}
       <button class="btn" id="beerOpen"><span aria-hidden="true">🍺</span>もらったビールを開ける</button>
       <div id="beerText" tabindex="-1" hidden></div>
     </div>
+    <button class="btn" id="exportReport">業務報告書を画像で保存・共有</button>
     <p id="bookLine"></p>
     <div class="row">
       <button class="btn main" id="again">来年もやる</button>
@@ -435,6 +447,22 @@ body:has(dialog[open]){overflow:hidden}
     <button class="btn main" id="bookClose">はじめに戻る</button>
   </section>
 </main>
+<dialog id="exportDialog" aria-labelledby="exportTitle">
+  <div class="tools"><h2 id="exportTitle">業務報告書</h2><button class="minor" id="exportClose" autofocus>閉じる</button></div>
+  <label><input type="checkbox" id="detailsOn" checked>配達明細と申し送りを載せる</label>
+  <div id="exportActions" hidden>
+    <img id="preview" width="1080" height="1350" alt="">
+    <div class="fileButtons">
+      <a class="btn main" id="savePng">PNGを保存</a>
+      <button class="btn" id="sharePng">画像を共有</button>
+    </div>
+    <details id="altBox"><summary>SNS用の代替テキスト</summary>
+      <textarea id="altText" rows="4" readonly aria-label="画像の代替テキスト"></textarea>
+      <button class="minor" id="copyAlt">代替テキストをコピー</button>
+    </details>
+  </div>
+  <p role="status" id="exportStatus"></p>
+</dialog>
 <dialog id="viewer" aria-labelledby="caption">
   <header><h2 id="caption" aria-live="polite"></h2><button class="btn" id="closePhoto" autofocus>閉じる</button></header>
   <div id="zoomArea" role="region" aria-label="イラスト" tabindex="0"><div id="picture" class="scene"></div></div>
@@ -1033,6 +1061,148 @@ $("beerOpen").onclick=()=>{
   unlock($("beerText"),["beer"]);
   $("beerOpen").hidden=true;$("beerText").hidden=false;$("beerText").focus({preventScroll:true});$("beerText").scrollIntoView({block:"nearest"});
   $("bookLine").textContent=$("bookLine").textContent.replace(/入り方.*$/s,`実績「${FEATS.beer.name}」。`+foundLine());endCopy=endCopy.replace("\n","🍺\n");$("copy").textContent="結果をコピー";
+};
+function reportImage(detailed){
+  const canvas=document.createElement("canvas");
+  canvas.width=1080;canvas.height=1350;
+  const ctx=canvas.getContext("2d");
+  const navy="#152f4b",red="#ad3031",cream="#fff4de",gold="#ffda84";
+  const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)};
+  const write=(text,x,y,size,width,color=navy,align="left",weight=700)=>{
+    ctx.font=`${weight} ${size}px "M PLUS Rounded 1c","Hiragino Sans","Yu Gothic",sans-serif`;
+    ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(text,x,y,width);
+  };
+  rect(0,0,1080,1350,cream);
+  ctx.save();ctx.rotate(-Math.PI/4);
+  for(let i=-20;i<52;i++)rect(i*36,-1100,18,3000,i%2?navy:red);
+  ctx.restore();
+  rect(18,18,1044,1314,cream);
+  const photo=$("titleScene").querySelector("img");
+  const cover=(x,y,w,h,focus=.79)=>{
+    rect(x,y,w,h,navy);
+    if(!photo?.naturalWidth)return;
+    const scale=Math.max(w/photo.naturalWidth,h/photo.naturalHeight);
+    ctx.drawImage(photo,photo.naturalWidth-w/scale,(photo.naturalHeight-h/scale)*focus,w/scale,h/scale,x,y,w,h);
+  };
+  cover(18,18,1044,278,detailed ? .74 : .12);
+  const shade=ctx.createLinearGradient(18,0,760,0);
+  shade.addColorStop(0,"#071c37");shade.addColorStop(.67,"#071c37ed");shade.addColorStop(1,"#071c3700");
+  rect(18,18,1044,278,shade);
+  write("北極地方プレゼント配送センター",66,88,29,580,gold);
+  write($("reportTitle").textContent,62,173,64,594,cream);
+  write("担当　サンタクロース　／　同行　トナカイ",68,243,26,590,cream);
+  write($("endTitle").textContent,66,394,52,770);
+  ctx.save();ctx.translate(931,382);ctx.rotate(-.16);
+  ctx.strokeStyle=red;
+  for(const radius of [61,68]){
+    ctx.lineWidth=radius===61?2:5;
+    ctx.beginPath();ctx.arc(0,0,radius,0,2*Math.PI);ctx.stroke();
+  }
+  write($("stamp").textContent,0,15,43,106,red,"center");
+  ctx.restore();
+  const alt=["煙突のない家　夜間配送業務報告書。担当はサンタクロース、同行はトナカイ。",$("endTitle").textContent+"（"+$("stamp").textContent+"）"];
+  [...$("endScore").children].forEach((li,i)=>{
+    const label=li.firstChild.textContent,value=li.lastChild.textContent,x=66+i*320;
+    rect(x,472,308,138,"#f1e1c3");
+    write(label,x+154,519,27,280,navy,"center");
+    write(value,x+154,584,50,280,navy,"center");
+    alt.push(label+" "+value);
+  });
+  if(detailed){
+    write("配達明細",68,676,34,300);
+    rect(66,694,948,3,navy);
+    if(!game.records.length)write("記録なし。",70,757,30,900);
+    game.records.forEach(({house,how},i)=>{
+      const y=742+i*52;
+      write(String(i+1).padStart(2,"0"),68,y,25,45,red);
+      write(house,128,y,27,326);
+      write(how,476,y,27,535,navy,"left",500);
+      rect(66,y+14,948,1,"#b7aa91");
+      alt.push(house+"、"+how);
+    });
+    const note=$("remarks").textContent;
+    alt.push(note);
+    const lines=note.match(/.{1,31}[。、]?/gu);
+    lines.forEach((line,i)=>write(line,68,1123+i*36,28,940,navy,"left",500));
+  }else{
+    cover(66,652,948,500);
+    if(!photo?.naturalWidth)write("煙突のない家",540,930,72,840,cream,"center");
+    write("配達方法はサンタの業務機密です。",540,1204,32,932,navy,"center");
+  }
+  if(!$("afterWork").hidden){
+    const beer=$("afterWork").textContent;
+    write(beer,68,1256,28,940,red);alt.push(beer);
+  }
+  rect(66,1275,948,2,navy);
+  write("煙突のない家",68,1314,28,300);
+  write("one-hour-challenge.vercel.app/no-chimney",1010,1314,23,630,navy,"right");
+  return {canvas,description:alt.join("\n")};
+}
+let exportFile,exportUrl,revision=0;
+function clearExport(){
+  revision++;
+  exportFile=null;
+  if(exportUrl)URL.revokeObjectURL(exportUrl);
+  exportUrl=null;
+  $("preview").removeAttribute("src");
+  $("savePng").removeAttribute("href");
+  $("exportActions").hidden=true;
+  $("altText").value="";
+}
+async function prepareExport(){
+  clearExport();
+  const version=revision;
+  $("exportStatus").textContent="報告書を作成中…";
+  try{
+    await document.fonts.ready;
+    if(version!==revision)return;
+    const {canvas,description}=reportImage($("detailsOn").checked);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+    if(version!==revision)return;
+    if(!blob)throw new Error("PNG encoding failed");
+    const name=`no-chimney-${$("detailsOn").checked?"report":"card"}-${game.records.length}of${HOUSES.length}-${game.minutes}min${$("afterWork").hidden?"":"-beer"}.png`;
+    exportUrl=URL.createObjectURL(blob);
+    $("preview").src=exportUrl;
+    $("preview").alt=description;
+    $("savePng").href=exportUrl;
+    $("savePng").download=name;
+    $("altText").value=description;
+    exportFile=new File([blob],name,{type:blob.type});
+    const supported=navigator.share&&navigator.canShare?.({files:[exportFile]});
+    $("sharePng").hidden=!supported;
+    $("exportStatus").textContent=supported?"共有先は次の画面で選べます。":"保存した画像をSNSに添付できます。";
+    $("exportActions").hidden=false;
+  }catch(error){
+    console.error(error);
+    $("exportStatus").textContent="画像を作れませんでした。閉じてもう一度お試しください。";
+  }
+}
+$("exportReport").onclick=()=>{
+  $("altBox").open=false;
+  $("exportDialog").showModal();
+  prepareExport();
+};
+$("exportClose").onclick=()=>$("exportDialog").close();
+$("exportDialog").onclose=()=>{if(!$("exportDialog").open)clearExport()};
+$("detailsOn").onchange=prepareExport;
+$("sharePng").onclick=async()=>{
+  const version=revision;
+  try{await navigator.share({files:[exportFile]})}
+  catch(error){
+    if(error.name==="AbortError"||version!==revision)return;
+    console.warn(error);
+    $("exportStatus").textContent="共有できませんでした。PNGを保存して投稿に添付してください。";
+  }
+};
+$("copyAlt").onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($("altText").value);
+    $("exportStatus").textContent="代替テキストをコピーしました。";
+  }catch(error){
+    console.warn(error);
+    $("altText").select();
+    $("exportStatus").textContent="選択した文章を手動でコピーしてください。";
+  }
 };
 $("copy").onclick=async()=>{
   try{await navigator.clipboard.writeText(endCopy);$("copy").textContent="コピーしました"}
