@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
-:root{--bg:#051835;--panel:#0f2745;--button:#1b3a63;--line:#8cc4f5;--text:#fff;--muted:#d3e1f5;--accent:#ffdc52;--ink:#0c1a33;--paper:#fbf0d9;
+:root{--bg:#051835;--panel:#0f2745;--button:#244e7d;--line:#8cc4f5;--text:#fff;--muted:#d3e1f5;--accent:#ffdc52;--ink:#0c1a33;--paper:#fbf0d9;
   --font:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}
 *{box-sizing:border-box}
 @property --dawn{syntax:"<percentage>";inherits:true;initial-value:0%}
@@ -35,11 +35,11 @@ h2:focus,#outcome:focus{outline:none}
 h2,p,.btn,small,#log li,#bookList li{word-break:auto-phrase;text-wrap:pretty}
 .btn,.intro p,.rules p,#outcome p,#endScore{text-wrap:balance}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 18px;background:var(--button);border:3px solid var(--line);border-radius:16px;font-weight:800;font-size:18px;line-height:1.45;text-align:center;cursor:pointer;box-shadow:0 4px 0 #071428;transition:background-color .15s,transform .08s,box-shadow .08s}
-.btn:hover{background:#2a5288}
+.btn:hover{background-color:#326397}
 .btn:active,.btn.main:active{transform:translateY(4px);box-shadow:0 0 0 #0000}
 .btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
-.btn.main{background:#ffd23e linear-gradient(#ffe877,transparent);border-color:#fff0b0;color:var(--ink);font-size:22px;box-shadow:0 4px 0 #b8860b}
-.btn.main:hover{background-color:#ffee9a}
+.btn.main{background:#ffd23e linear-gradient(#ffe877,#ffd23e);border-color:#fff0b0;color:var(--ink);font-size:22px;box-shadow:0 4px 0 #b8860b}
+.btn.main:is(:hover,:focus-visible){background-image:linear-gradient(#fff3ac,#ffe47a)}
 #choices,.row{display:grid;gap:12px}
 @media (min-width:640px){#choices:not(:has(.main)),.row{grid-template-columns:1fr 1fr}#choices:not(:has(.main)) .btn:last-child:nth-child(odd){grid-column:1/-1}}
 
@@ -242,13 +242,13 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
 #choices{counter-reset:option}
 #choices .btn:not(.main){
   counter-increment:option;justify-content:flex-start;gap:14px;text-align:left;
-  border:1px solid #749fcb;padding-inline:14px;background:linear-gradient(110deg,#204772,#122f53)
+  border:1px solid #749fcb;padding-inline:14px;background:#244e7d linear-gradient(110deg,#285784,#1f436f)
 }
 #choices .btn:not(.main)::before{
   content:counter(option,decimal-leading-zero);font-variant-numeric:tabular-nums;
   color:#ffdf87;font-size:16px;border-right:1px solid #7894b3;padding-right:12px
 }
-#choices .btn:not(.main):is(:hover,:focus-visible){background:#28578a;border-color:var(--accent)}
+#choices .btn:not(.main):is(:hover,:focus-visible){background-image:linear-gradient(110deg,#346897,#285889);border-color:var(--accent)}
 #powder{color:#e3d8ff;border:1px dashed #bcadff;background:#251f4e;font-size:16px}
 #carry{padding-block:10px;border-top:1px solid #425b79}
 #endScore li{border:1px solid #446285}
@@ -427,7 +427,7 @@ body:has(dialog[open]){overflow:hidden}
       <button class="btn" id="beerOpen"><span aria-hidden="true">🍺</span>もらったビールを開ける</button>
       <div id="beerText" tabindex="-1" hidden></div>
     </div>
-    <button class="btn" id="exportReport">業務報告書を画像で保存・共有</button>
+    <button class="btn main" id="exportReport">業務報告書を画像で保存・共有</button>
     <p id="bookLine"></p>
     <div class="row">
       <button class="btn main" id="again">来年もやる</button>
