@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://one-hour-challenge.vercel.app/no-chimney/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+<link rel="preload" as="image" href="/no-chimney/art/title.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
@@ -47,7 +48,7 @@ h2,p,.btn,small,#log li,#bookList li{word-break:auto-phrase;text-wrap:pretty}
 .scene .snow,.scene .over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media (min-width:700px){.scene{margin-inline:0;border-radius:18px;box-shadow:0 10px 30px #0007}}
 
-/* Title: beside the picture's dark sky on wide screens, above and below Santa on narrow ones. */
+/* Title: beside the picture's dark sky on wide screens, below Santa on narrow ones. */
 #title{position:relative;display:grid;padding-inline:0}
 #title .scene{margin:0;border-radius:0;box-shadow:none;background:none}
 #titleScene>svg,#titleScene>img{aspect-ratio:3/2}
@@ -59,15 +60,21 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
 .rules li{display:flex;align-items:center;gap:10px;line-height:1.5;word-break:auto-phrase}
 .rules img{flex:none;width:40px;height:32px;object-fit:cover;mix-blend-mode:lighten}
 @media (min-width:760px){.rules{grid-template-columns:repeat(3,1fr);gap:20px;font-size:16.5px}}
-@media (max-width:759px){#title .scene{order:1}#titleScene>img{aspect-ratio:1/1;object-position:82% 50%}.intro{order:0}.rules{order:2}}
+@media (max-width:759px){
+  #title .scene{order:-1;mask-image:linear-gradient(#000 78%,transparent)}
+  #titleScene>img{aspect-ratio:auto;width:100%;height:clamp(205px,38svh,370px);object-position:84% 73%}
+  .intro{position:relative;margin:-16px auto 0;padding:0 16px 8px;width:min(100%,480px)}
+  .intro p{font-size:clamp(16px,4.5vw,18px);margin:12px 0 16px}
+  .rules{max-width:480px;margin:auto;font-size:16px}
+}
 @media (min-width:760px){
-  .intro{position:absolute;left:3.5%;top:0;width:43%;aspect-ratio:.72;padding:4.5% 0 0;z-index:1;text-shadow:0 2px 6px #051835}
+  .intro{position:absolute;left:3.5%;top:0;width:43%;padding:4.5% 0 0;z-index:1;text-shadow:0 2px 6px #051835}
   .intro p{text-align:left;margin:16px 0 20px;font-size:19px}
   .intro .btn{text-shadow:none}
-  h1{font-size:62px;text-align:left}
+  h1{font-size:min(6.8vw,60px);text-align:left}
   #title .scene{-webkit-mask:linear-gradient(90deg,#0000,#000 7% 93%,#0000),linear-gradient(#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 7% 93%,#0000),linear-gradient(#000 88%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
 }
-@media (min-width:1000px) and (min-height:680px){#title{max-width:min(1120px,122vh)}.intro{left:6%}h1{font-size:68px;white-space:nowrap}.intro p{font-size:21px}}
+@media (min-width:1000px) and (min-height:680px){#title{max-width:min(1120px,122vh)}.intro{left:6%}h1{font-size:min(7.1vh,68px)}.intro p{font-size:21px}}
 @media (min-width:760px) and (max-height:720px){#title{max-width:800px}h1{font-size:54px}.intro{padding-top:3%}.intro p{font-size:18px;margin:10px 0 14px}.rules{padding-top:6px;font-size:15.5px}}
 
 #bag .cols{display:grid;gap:18px}
@@ -124,8 +131,8 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
 #powder{margin-top:12px}
 #carry{margin:12px 0 0;font-size:16px;color:var(--muted)}
 
-/* A laptop is wide but not tall: put the picture beside the words. */
-@media (min-width:1000px) and (max-height:900px){
+/* Wide screens: put the picture beside the words. */
+@media (min-width:1000px){
   #game{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:26px}
   #status,#night{grid-column:1/-1}
   #game .scene{grid-column:1;grid-row:3/-1;align-self:start}
@@ -222,23 +229,64 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
 @keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
 @keyframes smoke{from{transform:translate(0,4px)}to{transform:translate(8px,-6px)}}
 @keyframes fall{from{transform:translateY(-120px)}to{transform:translateY(440px)}}
+.dateline{display:flex;align-items:center;gap:12px;font-size:15px;letter-spacing:.12em;color:var(--accent);font-weight:800;margin-bottom:10px}
+.dateline::before,.dateline::after{content:"";height:1px;flex:1;background:currentColor;opacity:.55}
+.silent{display:block;text-align:center;color:var(--muted);margin-top:18px;font-size:14px}
+.rules li{padding:12px;background:#102a49;border:1px solid #365578;border-radius:16px}
+.hint{margin:0 0 16px;color:var(--muted)}
+#bag label{border-width:2px}
+#bag input{scroll-margin-bottom:160px}
+#bag label:has(:checked){background:#32394a;box-shadow:inset 4px 0 var(--accent)}
+#status{padding-block:14px 10px}
+#night{margin-bottom:18px}
+#choices{counter-reset:option}
+#choices .btn:not(.main){
+  counter-increment:option;justify-content:flex-start;gap:14px;text-align:left;
+  border:1px solid #749fcb;padding-inline:14px;background:linear-gradient(110deg,#204772,#122f53)
+}
+#choices .btn:not(.main)::before{
+  content:counter(option,decimal-leading-zero);font-variant-numeric:tabular-nums;
+  color:#ffdf87;font-size:16px;border-right:1px solid #7894b3;padding-right:12px
+}
+#choices .btn:not(.main):is(:hover,:focus-visible){background:#28578a;border-color:var(--accent)}
+#powder{color:#e3d8ff;border:1px dashed #bcadff;background:#251f4e;font-size:16px}
+#carry{padding-block:10px;border-top:1px solid #425b79}
+#endScore li{border:1px solid #446285}
+#endScore b{color:#ffe398}
+@media (min-width:760px){
+  .dateline{justify-content:start}
+  .dateline::before{display:none}
+  .dateline::after{max-width:60px}
+  .rules{gap:12px}
+  .rules li{flex-direction:column;text-align:center;text-wrap:balance}
+  #title .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#051835aa,transparent 60%)}
+}
+@media (max-width:640px){
+  #choices .btn{min-height:54px;padding-block:9px}
+  #night{margin-bottom:10px}
+  #lead{line-height:1.55;margin-bottom:12px}
+  #outcome{font-size:18px;padding:12px}
+  #bag .leave{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
 <main>
   <section id="title">
     <div class="intro">
+      <div class="dateline">12月24日　深夜 0:00</div>
       <h1>煙突の<wbr>ない家</h1>
-      <p>クリスマスイブの深夜0時。<br>サンタは気づいてしまいました。<br>今どきの家には、煙突がない。</p>
+      <p>サンタは気づいてしまいました。<br>今どきの家には、煙突がない。</p>
       <button class="btn main" id="go">配達の準備をする</button>
       <button class="btn" id="bookOpen" hidden>入り方図鑑</button>
     </div>
     <div class="scene" id="titleScene"></div>
     <ul class="rules">
-      <li><img src="/no-chimney/art/icon-gift.webp" alt="">夜が明ける前に、7軒回りましょう。</li>
-      <li><img src="/no-chimney/art/icon-sus.webp" alt="">あやしさが7になると通報されます。音は出ません。</li>
-      <li><img src="/no-chimney/art/icon-time.webp" alt="">最後の家は、届けているあいだに夜が明けてもセーフです。</li>
+      <li><img src="/no-chimney/art/icon-gift.webp" alt="">朝5時30分までに、7軒すべてに届けよう。</li>
+      <li><img src="/no-chimney/art/icon-sus.webp" alt="">あやしさが7になると通報されます。</li>
+      <li><img src="/no-chimney/art/icon-time.webp" alt="">最後の家に着いたら、途中で夜が明けてもセーフ。</li>
     </ul>
+    <small class="silent">音は出ません</small>
   </section>
 
   <section id="bag" hidden>
@@ -246,6 +294,7 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
     <div id="bagArt"></div>
     <div>
     <h2 id="bagTitle" tabindex="-1">持ち物を選ぶ</h2>
+    <p class="hint" id="bagHint"></p>
     <ul id="bagList"></ul>
     <div class="leave">
     <p class="count" id="bagCount" aria-live="polite"></p>
@@ -261,7 +310,7 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
       <li id="susBox"><img src="/no-chimney/art/icon-sus.webp" alt=""><span class="label">あやしさ</span><span class="pips" id="susPips" aria-hidden="true"></span><b id="sus"></b></li>
       <li><img src="/no-chimney/art/icon-gift.webp" alt=""><span class="label">配達</span><span class="pips" id="donePips" aria-hidden="true"></span><b id="done"></b></li>
     </ul>
-    <p id="night"><span aria-hidden="true"><i></i></span>夜明け 5:30</p>
+    <p id="night"><span aria-hidden="true"><i></i></span><b id="remaining"></b>5:30</p>
     <div class="scene" id="scene"></div>
     <h2 id="house" tabindex="-1"></h2>
     <div id="lead"></div>
@@ -619,6 +668,10 @@ const costs=marks=>{const p=para("","cost");p.append(...marks.map(m=>{const x=do
 const pips=(id,on,all)=>$(id).replaceChildren(...Array.from({length:all},(_,i)=>{const x=document.createElement("i");if(i<on)x.className="on";return x}));
 const updateStatus=()=>{
   $("time").textContent=clockText(game.minutes);$("sus").textContent=`${Math.min(game.sus,SUS_MAX)} / ${SUS_MAX}`;
+  const left=DAWN-game.minutes;
+  const hours=Math.floor(left/60),minutes=left%60;
+  const duration=(hours?`${hours}時間`:"")+(minutes?`${minutes}分`:"");
+  $("remaining").textContent=left>0?`夜明けまであと${duration}`:"夜明け";
   const late=Math.min(1,game.minutes/DAWN);$("night").firstElementChild.firstElementChild.style.width=`${late*100}%`;$("night").className=late>.75?"late":"";
   document.body.style.setProperty("--dawn",`${Math.max(0,late-.4)*100}%`);
   pips("susPips",Math.min(game.sus,SUS_MAX),SUS_MAX);pips("donePips",game.records.length,HOUSES.length);
@@ -660,10 +713,10 @@ const choose=c=>{
   $("outcome").className=r.ok?"good":"bad";
   $("outcome").replaceChildren(...r.lines.map(t=>para(t)),costs(marks));$("outcome").hidden=false;
   const next={home:["家に帰る",()=>end("home")],police:["うしろで、自転車が止まる音がした",()=>end("police")],dawn:["東の空が、明るくなってきた",()=>end("dawn")]}[r.over]
-    ??(r.ok?["次の家へ",travel]:["別の方法を試す",()=>{offer();$("choices").firstChild.focus({preventScroll:true})}]);
+    ??(r.ok?["次の家へ",travel]:["別の方法を試す",enter]);
   $("choices").replaceChildren(button(...next,true));$("powder").hidden=true;updateStatus();
   $("outcome").focus({preventScroll:true});
-  $("status").scrollIntoView({block:"nearest"});
+  scrollTo(0,0);
 };
 const end=over=>{
   const e=G.ending(game,over),{records,minutes,sus}=game;store.add(`end.${e.id}`);for(const f of e.feats)store.add(`feat.${f}`);
@@ -700,11 +753,12 @@ const openBook=()=>{
     bookItem("実績",Object.entries(FEATS).map(([id,f])=>{const got=seen.has(`feat.${id}`);return[got,got?`${f.name}：${f.text}`:undefined]})));
   show("book");$("bookTitle").focus({preventScroll:true});
 };
+$("bagHint").textContent=`好きなものを${G.CARRY}つまで。手ぶらでも出発できます。`;
 const picked=()=>[...$("bagList").querySelectorAll(":checked")].map(i=>i.value);
 const countBag=()=>{
   const n=picked().length;
   for(const i of $("bagList").querySelectorAll("input"))i.disabled=!i.checked&&n>=G.CARRY;
-  $("bagCount").textContent=n===G.CARRY?"袋は、もういっぱい。":`袋に入るのは、あと${G.CARRY-n}つ。`;
+  $("bagCount").textContent=`袋の中　${n} / ${G.CARRY}　${n===G.CARRY?"満杯です":`あと${G.CARRY-n}つ`}`;
 };
 $("bagList").replaceChildren(...ITEMS.map(i=>{
   const li=document.createElement("li");
@@ -720,7 +774,7 @@ $("go").onclick=pack;$("again").onclick=toTitle;$("depart").onclick=()=>{game=G.
 $("bookOpen").onclick=openBook;$("bookOpen2").onclick=openBook;$("bookClose").onclick=toTitle;
 $("powder").onclick=()=>{
   game=G.powder(game);updateStatus();$("powder").hidden=true;
-  $("outcome").className="good";$("outcome").replaceChildren(para("粉をまいた。町の人は、さっき見たものを少し忘れた。"),costs(["あやしさ−2"]));$("outcome").hidden=false;$("outcome").focus({preventScroll:true});
+  $("outcome").className="good";$("outcome").replaceChildren(para("粉をまいた。町の人は、さっき見たものを少し忘れた。"),costs(["あやしさ−2"]));$("outcome").hidden=false;$("outcome").focus();
 };
 $("beerOpen").onclick=()=>{
   store.add("feat.beer");
