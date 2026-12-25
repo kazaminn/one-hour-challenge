@@ -119,3 +119,32 @@ test("the beer waits until the sleigh is parked", () => {
   assert.match(G.beer({ ...door.state, minutes: 335 }).join(""), /もう朝だが/);
   assert.match(G.beer({ ...door.state, flags: { card: true } }).join(""), /総務部/);
 });
+
+test("a second tight squeeze ends deliveries with six gifts delivered", () => {
+  const route = [["sleigh"], ["vent", "code"], ["photo"], ["wave"], ["card"], ["sign"]];
+  const r = play([], [...route, ["climb"]]);
+  assert.equal(r.s.sus, 3);
+  assert.equal(r.over, "rescue");
+  assert.equal(r.s.records.length, 6);
+  assert.match(G.ending(r.s, r.over).lines.join(""), /消防隊/);
+  assert.equal(play([], [...route, ["door"]]).over, "home");
+});
+
+test("rescue needs a risky choice and three points, and takes priority on the roof", () => {
+  const roof = { ...G.newGame(), stop: 6, sus: 2 };
+  assert.equal(G.choose(roof, "climb").over, undefined);
+  assert.equal(G.choose(G.choose(roof, "wait").state, "climb").over, "rescue");
+  const wired = { ...roof, flags: { wired: true } };
+  assert.equal(G.choose({ ...wired, sus: 1 }, "climb").over, undefined);
+  assert.equal(G.choose({ ...wired, sus: 6, minutes: 325 }, "climb").over, "rescue");
+});
+
+test("the dog and laundry together turn two points into a neighborhood story", () => {
+  const route = [["sleigh"], ["member"], ["photo"], ["cake"], ["card"], ["sign"], ["door"]];
+  const { s, over } = play([], route);
+  assert.equal(s.sus, 2);
+  assert.equal(G.ending(s, over).id, "rumor");
+  for (const flag of ["dog", "laundry"]) {
+    assert.equal(G.ending({ ...s, flags: { [flag]: true } }, over).id, "veteran");
+  }
+});

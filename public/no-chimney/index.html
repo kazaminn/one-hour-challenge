@@ -147,11 +147,11 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
 #endText p{margin:0 0 10px}
 #endText{max-width:36em;margin:0 auto}
 #beer{margin:16px 0}
-#beerOpen span{font-size:28px;line-height:1;margin-right:10px}
+#beerOpen img{width:38px;height:38px;object-fit:contain;vertical-align:middle;margin-right:10px}
 #beerText{padding:16px 20px;border-radius:14px;background:var(--paper);color:#0b1a33;text-align:center;font-weight:800}
 #beerText:focus{outline:none}
 #beerText p{margin:0 0 6px;text-wrap:balance}
-#beerText .mug{font-size:56px;line-height:1.1}
+#beerText .mug{width:96px;height:96px;object-fit:contain}
 #endScore{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0;padding:0;list-style:none;text-align:center;font-size:15px;color:var(--muted);line-height:1.4}
 #endScore li{background:var(--panel);border-radius:14px;padding:10px 4px}
 #endScore b{display:block;font-size:24px;color:var(--text);font-variant-numeric:tabular-nums}
@@ -367,7 +367,7 @@ body:has(dialog[open]){overflow:hidden}
     <div class="scene" id="titleScene"></div>
     <ul class="rules">
       <li><img src="/no-chimney/art/icon-gift.webp" alt="">朝5時30分までに、7軒すべてに届けよう。</li>
-      <li><img src="/no-chimney/art/icon-sus.webp" alt="">あやしさが7になると通報されます。</li>
+      <li><img src="/no-chimney/art/icon-sus.webp" alt="">あやしさ7で通報。これまでの行動でも結末が変わります。</li>
       <li><img src="/no-chimney/art/icon-time.webp" alt="">最後の家に着いたら、途中で夜が明けてもセーフ。</li>
     </ul>
     <small class="silent">音は出ません</small>
@@ -424,7 +424,7 @@ body:has(dialog[open]){overflow:hidden}
       </article>
     </section>
     <div id="beer" hidden>
-      <button class="btn" id="beerOpen"><span aria-hidden="true">🍺</span>もらったビールを開ける</button>
+      <button class="btn" id="beerOpen"><img src="/no-chimney/art/beer.webp" alt="">もらったビールを開ける</button>
       <div id="beerText" tabindex="-1" hidden></div>
     </div>
     <button class="btn main" id="exportReport">業務報告書を画像で保存・共有</button>
@@ -627,6 +627,7 @@ const SCENES={
     ${a==="wait"?`${santa(514,148,{s:.7,arms:"point",wired:f.wired,lower:true})}<path class="shoot" d="M250 60l90 34" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g fill="#fff">${[[150,200],[340,206],[390,60],[450,40],[210,160],[290,70],[760,130]].map(([x,y])=>`<circle class="star" cx="${x}" cy="${y}" r="2.6"/>`).join("")}</g>${reindeer(280,368,{s:.7,red:true,wear:f.laundry?LAUNDRY:""})}`:a==="door"?`${santa(372,370,{arms:"hold",wired:f.wired,held:'<circle cx="38" cy="-72" r="10" fill="#c98a4b" stroke="#7a4d2c" stroke-width="2"/>'})}${present(596,362,.85)}`:a==="climb"?"":a==="fold"?FOLDED(560,116)+santa(344,370,{wired:f.wired}):santa(344,370,{face:"tear",wired:f.wired})}`),
 
   // ---- Endings ----
+  rescue:(a,m)=>outside(m,`<rect x="330" y="156" width="370" height="184" rx="16" fill="#b52b25"/><path d="M340 228h350" stroke="white" stroke-width="12"/>${santa(264,374,{sack:false,sweat:true})}${person(470,376,{s:1.4,flip:-1,coat:"#243755",cap:'<path d="M-30-108a30 30 0 0 1 60 0h7v6h-74v-6z" fill="#fff2cb"/>'})}`),
   police:(a,m,f)=>outside(m,`${santa(300,374,{arms:f.card?"point":"down",wired:f.wired,sweat:true,held:""})}${f.card?at(396,284,`<rect x="-24" y="-15" width="50" height="31" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text y="6" font-size="12" text-anchor="middle" font-weight="700" fill="${INK}">総務部</text>`,{r:-6,cls:"pop word"}):""}
     ${person(486,376,{s:1.35,flip:-1,coat:"#2f4a80",cap:`<path d="M-25-108h52l-4-18q-22-12-44 0z" fill="#22365f" stroke="${INK}" stroke-width="2"/><path d="M-27-108h42" stroke="${INK}" stroke-width="6"/><circle cx="1" cy="-119" r="4.500" fill="#ffd84d"/>`,extra:`<path d="M-14-60l-16 14" stroke="#2f4a80" stroke-width="13" stroke-linecap="round"/><rect x="-46" y="-58" width="22" height="26" fill="#fffdf2" stroke="${INK}" stroke-width="2"/>`})}${bubble(480,206,"ご職業は？",{size:26})}
     ${at(640,382,`<circle cx="-46" cy="-30" r="30" fill="none" stroke="${INK}" stroke-width="6"/><circle cx="54" cy="-30" r="30" fill="none" stroke="${INK}" stroke-width="6"/><path d="M-46-30L-14-74H36L54-30M-14-74L8-30H-46M8-30L36-74M36-74l-6-20h18" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M-28-80h26" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><rect x="-78" y="-86" width="44" height="30" fill="#eef4ff" stroke="${INK}" stroke-width="3"/><circle class="glow" cx="56" cy="-72" r="10" fill="#ff3b30"/>`)}`),
@@ -692,6 +693,7 @@ const ART=new Set([
   "pal-dog",
   "pal-laundry",
   "phantom",
+  "rescue",
   "police",
   "police-card",
   "rumor",
@@ -821,8 +823,8 @@ const unlock=(target,ids)=>{
 };
 const report=over=>{
   const {flags,records}=game;
-  $("stamp").textContent={home:"完了",police:"通報",dawn:"未完"}[over];
-  const notes=[{home:"全戸への配達を確認。そりは車庫へ。",police:"所轄署から職業について照会あり。",dawn:`未配達の${HOUSES.length-records.length}軒は朝礼で要相談。`}[over]];
+  $("stamp").textContent={home:"完了",rescue:"中止",police:"通報",dawn:"未完"}[over];
+  const notes=[{rescue:"消防隊が本人を無事救出。最終の１軒は再配達。",home:"全戸への配達を確認。そりは車庫へ。",police:"所轄署から職業について照会あり。",dawn:`未配達の${HOUSES.length-records.length}軒は朝礼で要相談。`}[over]];
   if(flags.fold)notes.push("煙突を1基施工。通行不可。");
   if(flags.member)notes.push("スマートロックの会員登録を解除すること。");
   if(flags.wired)notes.push("電飾は本人から取り外して返却すること。");
@@ -962,7 +964,7 @@ const choose=c=>{
   $("outcome").replaceChildren(...r.lines.map(t=>para(t)),costs(marks));$("outcome").hidden=false;
   if(c.id==="fold")unlock($("outcome"),["fold"]);
   if(r.key==="smart.member")unlock($("outcome"),["member"]);
-  const next={home:["家に帰る",()=>end("home")],police:["うしろで、自転車が止まる音がした",()=>end("police")],dawn:["東の空が、明るくなってきた",()=>end("dawn")]}[r.over]
+  const next={rescue:["消防車のそばで毛布を受け取る",()=>end("rescue")],home:["家に帰る",()=>end("home")],police:["うしろで、自転車が止まる音がした",()=>end("police")],dawn:["東の空が、明るくなってきた",()=>end("dawn")]}[r.over]
     ??(r.ok?["次の家へ",travel]:["別の方法を試す",enter]);
   $("choices").replaceChildren(button(...next,true));$("powder").hidden=true;updateStatus();
   $("outcome").focus({preventScroll:true});
@@ -1056,11 +1058,11 @@ $("powder").onclick=()=>{
 };
 $("beerOpen").onclick=()=>{
   $("afterWork").hidden=false;
-  const mug=para("🍺","mug");mug.setAttribute("aria-hidden","true");
+  const mug=$("beerOpen").querySelector("img").cloneNode();mug.className="mug";
   $("beerText").replaceChildren(mug,...G.beer(game).map(t=>para(t)));
   unlock($("beerText"),["beer"]);
   $("beerOpen").hidden=true;$("beerText").hidden=false;$("beerText").focus({preventScroll:true});$("beerText").scrollIntoView({block:"nearest"});
-  $("bookLine").textContent=$("bookLine").textContent.replace(/入り方.*$/s,`実績「${FEATS.beer.name}」。`+foundLine());endCopy=endCopy.replace("\n","🍺\n");$("copy").textContent="結果をコピー";
+  $("bookLine").textContent=$("bookLine").textContent.replace(/入り方.*$/s,`実績「${FEATS.beer.name}」。`+foundLine());endCopy=endCopy.replace("\n","（帰宅後に乾杯）\n");$("copy").textContent="結果をコピー";
 };
 function reportImage(detailed){
   const canvas=document.createElement("canvas");
@@ -1131,7 +1133,9 @@ function reportImage(detailed){
   }
   if(!$("afterWork").hidden){
     const beer=$("afterWork").textContent;
-    write(beer,68,1256,28,940,red);alt.push(beer);
+    const mug=$("beerText").querySelector("img");
+    if(mug?.naturalWidth)ctx.drawImage(mug,68,1219,48,48);
+    write(beer,126,1256,28,880,red);alt.push(beer);
   }
   rect(66,1275,948,2,navy);
   write("煙突のない家",68,1314,28,300);

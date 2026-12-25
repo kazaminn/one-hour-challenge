@@ -79,6 +79,7 @@ const HOUSES=[
 ];
 
 const ENDINGS={
+  rescue:"サンタ、無事救出",
   police:"ご職業は？",dawn:"夜が明けた",phantom:"幻のサンタ",veteran:"ベテラン配達員",rumor:"近所でうわさのサンタ",
 };
 const FEATS={
@@ -115,11 +116,15 @@ const adjusted=(s,c)=>{
   return{min,sus,lines:lines.map(l=>l.replace("{hour}",Math.floor((s.minutes+min)/60))),walked};
 };
 
+const needsRescue=(s,key)=>key==="chimney.climb"&&s.sus>=3&&
+  (s.flags.vent||s.flags.wired||s.tried.includes("wait"));
+
 const choose=(s,id)=>{
   const house=HOUSES[s.stop],c=choices(s).find(x=>x.id===id);
   if(!c)throw new Error(`${house.key} has no choice ${id} now`);
   const{min,sus,lines,walked}=adjusted(s,c),flags={...s.flags},key=`${house.key}.${id}`;
   if(key==="mansion.sleigh")flags.laundry=true;
+  if(key==="smart.vent")flags.vent=true;
   if(key==="smart.member")flags.member=true;
   if(key==="camera.cake")flags.dog=true;
   if(key==="dad.card"){flags.card=true;if(has(s,"card"))flags.own=true}
@@ -132,6 +137,11 @@ const choose=(s,id)=>{
     records:c.ok?[...s.records,{house:house.name.split("　")[1],how:c.log}]:s.records};
   // The last delivery counts even if the sky turns light while he is at the door.
   const home=Boolean(c.ok)&&s.stop===HOUSES.length-1;
+  if(needsRescue(state,key)){
+    lines[0]="腰のところで止まった。下から「おーい」と声がする。";
+    lines.push("「引っぱりますよ。せーの！」の「の」で、空が見えた。");
+    return{state,key,min,sus,lines,ok:false,over:"rescue"};
+  }
   const over=home?"home":state.sus>=SUS_MAX?"police":state.minutes>=DAWN?"dawn":undefined;
   return{state,key,min,sus,lines,ok:Boolean(c.ok),over};
 };
@@ -153,15 +163,25 @@ const lead=s=>{
 };
 
 const FOLD_AT={smart:"2軒目の家の屋根",okihai:"3軒目の家の屋根",chimney:"煙突のとなり"};
+const deliveryEnding=({sus,flags})=>{
+  if(sus===0)return "phantom";
+  if(sus>=4||(sus>=2&&flags.dog&&flags.laundry))return "rumor";
+  return "veteran";
+};
 const ending=(s,over)=>{
-  const{flags}=s,id=over!=="home"?over:s.sus===0?"phantom":s.sus<=3?"veteran":"rumor",lines=[];
+  const{flags}=s,id=over==="home"?deliveryEnding(s):over,lines=[];
+  if(id==="rescue"){
+    lines.push(flags.vent?"「狭いところに挟まるのは初めてですか」「今夜は、２度目です」":flags.wired?"「電飾が目印になりました」と消防隊員にほめられた。":"「１時間も屋根にいたでしょう。下からずっと見えてましたよ」");
+    lines.push("消防隊に救助され、今夜の配達はここで中止。毛布にくるまっていると、玄関から子どもが出てきた。「サンタさん、うち、開いてるよ」");
+  }
   if(id==="police")lines.push(flags.card
     ?`お巡りさんに職業を聞かれた。身分証のかわりに名刺を出したら、さっきのお父さんの名刺だった。${has(s,"card")?"自分のは、お父さんに渡したのが最後の1枚だった。":""}「総務部の方ですか」「はい」。残りの家は、お巡りさんが自転車で一緒に回ってくれた。`
     :"お巡りさんに職業を聞かれて「サンタです」と答えた。「今夜はみなさん、そう言います」と言われた。残りの家は、お巡りさんが自転車で一緒に回ってくれた。");
   if(id==="dawn")lines.push("新聞配達の人に「お疲れさまです」と言われた。残りの家には不在票を入れた。再配達は、来年の12月24日です。");
   if(id==="phantom")lines.push("誰にもあやしまれずに、7軒ぜんぶ回った。朝、子どもが言う。「うち、煙突ないのに。どうやって？」。それは企業秘密である。");
   if(id==="veteran")lines.push("7軒ぜんぶ、無事に届けた。煙突がなくても、なんとかなる。来年は宅配ボックスを、11月のうちに予約しておこうと思う。");
-  if(id==="rumor")lines.push("7軒ぜんぶ届けた。翌朝、町内会の掲示板に「赤い服の人物について」という紙が貼られた。来年の貼り紙が、少しだけ増えた。「サンタさんへ　夜はおしずかに」。");
+  if(id==="rumor"&&flags.dog&&flags.laundry)lines.push("７軒ぜんぶ届けた。町内で「洗濯物を着たトナカイと犬を連れた人」のうわさが広まった。赤い服のことは、誰も覚えていなかった。");
+  else if(id==="rumor")lines.push("7軒ぜんぶ届けた。翌朝、町内会の掲示板に「赤い服の人物について」という紙が貼られた。来年の貼り紙が、少しだけ増えた。「サンタさんへ　夜はおしずかに」。");
   if(flags.promise)lines.push("翌朝、6軒目の子どもから動画が届いた。手話で「だれにも言ってないよ」。");
   if(flags.dog)lines.push("犬は、朝になる前に家まで送った。");
   if(flags.wired)lines.push("電飾は、家に帰ってから外した。");
