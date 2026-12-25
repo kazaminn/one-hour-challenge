@@ -79,6 +79,7 @@ const HOUSES=[
 ];
 
 const ENDINGS={
+  live:"サンタ、配信中",
   ambulance:"運ばれる側になった",
   rescue:"サンタ、無事救出",
   police:"ご職業は？",dawn:"夜が明けた",phantom:"幻のサンタ",veteran:"ベテラン配達員",rumor:"近所でうわさのサンタ",
@@ -127,6 +128,7 @@ const choose=(s,id)=>{
   if(key==="mansion.sleigh")flags.laundry=true;
   if(key==="smart.vent")flags.vent=true;
   if(key==="smart.member")flags.member=true;
+  if(key==="camera.wave")flags.waved=true;
   if(key==="camera.crawl")flags.soreBack=true;
   if(key==="camera.cake")flags.dog=true;
   if(key==="dad.card"){flags.card=true;if(has(s,"card"))flags.own=true}
@@ -171,11 +173,13 @@ const lead=s=>{
 const FOLD_AT={smart:"2軒目の家の屋根",okihai:"3軒目の家の屋根",chimney:"煙突のとなり"};
 const deliveryEnding=({sus,flags})=>{
   if(sus===0)return "phantom";
+  if(sus>=2&&flags.waved&&flags.wired)return "live";
   if(sus>=4||(sus>=2&&flags.dog&&flags.laundry))return "rumor";
   return "veteran";
 };
 const ending=(s,over)=>{
   const{flags}=s,id=over==="home"?deliveryEnding(s):over,lines=[];
+  if(id==="live")lines.push("７軒目を出たところで、ライブ配信中のインフルエンサーに声をかけられた。「光ってる方、手を振ってくださーい！」","４軒目のカメラで覚えた癖で、つい振り返した。","最初のコメントは「さっきうちにも来ました」。出張中のパパだった。");
   if(id==="ambulance")lines.push("救急隊員「どちらまで？」","「あと２軒です」「病院に行きます」","今夜の配達はここで中止。救急車の扉が閉まる直前、トナカイが律儀に見送りのおじぎをした。");
   if(id==="rescue"){
     lines.push(flags.vent?"「狭いところに挟まるのは初めてですか」「今夜は、２度目です」":flags.wired?"「電飾が目印になりました」と消防隊員にほめられた。":"「１時間も屋根にいたでしょう。下からずっと見えてましたよ」");

@@ -162,3 +162,14 @@ test("late stomping after crawling ends the shift in an ambulance", () => {
   assert.equal(stomp({ sus: 5 }), "police");
   assert.equal(stomp({ minutes: 315 }), "dawn");
 });
+
+test("waving on camera and wearing lights trigger a livestream after delivery", () => {
+  const { s, over } = play([], [["sleigh"], ["code"], ["worry", "photo"], ["wave"], ["tree"], ["sign"], ["door"]]);
+  assert.equal(over, "home");
+  assert.equal(s.sus, 2);
+  assert.equal(G.ending(s, over).id, "live");
+  assert.equal(G.ending({ ...s, sus: 1 }, over).id, "veteran");
+  assert.equal(G.ending({ ...s, flags: { wired: true } }, over).id, "veteran");
+  assert.equal(G.ending({ ...s, flags: { waved: true } }, over).id, "veteran");
+  assert.equal(G.ending({ ...s, sus: 5 }, over).id, "live");
+});
