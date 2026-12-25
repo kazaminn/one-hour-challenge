@@ -162,6 +162,16 @@ h1{font-size:clamp(40px,12vw,64px);line-height:1.15;margin:0;letter-spacing:.02e
 #log li{padding:8px 4px;border-bottom:1px solid #40608c;line-height:1.5}
 #log b{display:block;font-size:16px;color:var(--accent)}
 #bookList,#bookList ul{list-style:none;padding:0;margin:0}
+#achievements{margin-bottom:12px}
+#featList{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+#featList li{padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid #486480}
+#featList b{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#featList span{font-size:.86em;color:var(--muted)}
+#featList .earned{border-color:var(--accent)}
+#featList .earned span{color:var(--accent)}
+#featList p{margin:6px 0 0;color:var(--muted)}
+#resetProgress{display:block;margin:24px auto 0}
+#resetError:empty{display:none}
 #bookLead{margin-bottom:14px}
 #book .btn{max-width:480px;margin:18px auto 0}
 @media (min-width:640px){#bookList{columns:2;column-gap:12px}#bookList>li{break-inside:avoid}}
@@ -318,7 +328,7 @@ body:has(dialog[open]){overflow:hidden}
 .minor{min-height:44px;padding:5px 12px;font-size:16px;border-radius:10px;border:1px solid #81a4cb;background:#143456;cursor:pointer}
 .minor:enabled:hover{background:#28578a}
 .minor:disabled{color:#adc1da;cursor:default;border-color:#465e79}
-.minor:focus-visible,#album summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.minor:focus-visible,#book summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #book .tools{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid #365578;margin-bottom:12px}
 #book :is(button,summary){scroll-margin-top:86px}
 #bag input{scroll-margin-bottom:200px}
@@ -339,7 +349,7 @@ body:has(dialog[open]){overflow:hidden}
   #route{margin-bottom:10px}
   #route li{width:28px;height:30px;line-height:21px}
 }
-#album summary{color:var(--accent);cursor:pointer;font-weight:800;padding:14px;border:1px solid #749fcb;border-radius:12px;margin:16px 0}
+#book summary{color:var(--accent);cursor:pointer;font-weight:800;padding:14px;border:1px solid #749fcb;border-radius:12px;margin:16px 0}
 #book .photo{width:100%;margin:0;max-width:none}
 #exportDialog{width:min(96vw,580px);max-height:95dvh;overscroll-behavior:contain;background:var(--bg);color:white;border:1px solid #7290b1;padding:0 14px 12px;border-radius:16px;font-size:16px}
 #exportDialog::backdrop{background:#030a18eb}
@@ -362,7 +372,7 @@ body:has(dialog[open]){overflow:hidden}
       <h1>煙突の<wbr>ない家</h1>
       <p>サンタは気づいてしまいました。<br>今どきの家には、煙突がない。</p>
       <button class="btn main" id="go">配達の準備をする</button>
-      <button class="btn" id="bookOpen" hidden>入り方図鑑</button>
+      <button class="btn" id="bookOpen">実績・入り方図鑑</button>
     </div>
     <div class="scene" id="titleScene"></div>
     <ul class="rules">
@@ -432,18 +442,25 @@ body:has(dialog[open]){overflow:hidden}
     <div class="row">
       <button class="btn main" id="again">来年もやる</button>
       <button class="btn" id="copy">結果をコピー</button>
-      <button class="btn" id="bookOpen2">入り方図鑑を見る</button>
+      <button class="btn" id="bookOpen2">実績・入り方図鑑を見る</button>
     </div>
   </section>
 
   <section id="book" hidden>
     <div class="tools">
-      <h2 id="bookTitle" tabindex="-1">入り方図鑑</h2>
+      <h2 id="bookTitle" tabindex="-1">配達記録</h2>
       <button class="minor" id="bookBack">戻る</button>
     </div>
     <div id="bookLead"></div>
+    <details id="achievements" open>
+      <summary id="featTitle">実績</summary>
+      <ul id="featList" aria-labelledby="featTitle"></ul>
+    </details>
     <details id="album"><summary>イラストギャラリー　<span id="photoCount"></span></summary><div id="gallery"></div></details>
+    <h3>入り方図鑑</h3>
     <ul id="bookList"></ul>
+    <button class="minor" id="resetProgress">配達記録をリセット</button>
+    <p id="resetError" role="alert"></p>
     <button class="btn main" id="bookClose">はじめに戻る</button>
   </section>
 </main>
@@ -769,12 +786,13 @@ const render=(el,key,label,{act,min=0,flags={}}={})=>{
 const houseName=h=>h.name.split("　")[1];
 const ALL=HOUSES.flatMap(h=>h.choices.map(c=>`${h.key}.${c.id}`));
 let canSave=true;
+const recordKey="no-chimney";
 const store={
-  read(key="no-chimney"){
+  read(key=recordKey){
     try{const v=JSON.parse(localStorage.getItem(key)??"[]");return new Set(Array.isArray(v)?v:[])}
     catch(error){console.warn("図鑑を読めませんでした",error);canSave=false;return new Set()}
   },
-  add(key,collection=seen,name="no-chimney"){
+  add(key,collection=seen,name=recordKey){
     if(collection.has(key))return;
     collection.add(key);
     try{localStorage.setItem(name,JSON.stringify([...collection]))}
@@ -789,7 +807,8 @@ let game=G.newGame(),endCopy="",timer=0;
 const clockText=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
 const show=id=>{for(const s of["title","bag","game","end","book"])$(s).hidden=s!==id;scrollTo(0,0)};
 const found=(prefix,ids)=>ids.filter(id=>seen.has(prefix+id)).length;
-const foundLine=()=>[["入り方",found("",ALL),ALL],["エンディング",found("end.",Object.keys(ENDINGS)),Object.keys(ENDINGS)],["実績",found("feat.",Object.keys(FEATS)),Object.keys(FEATS)]]
+const foundLine=(includeFeats=true)=>[["入り方",found("",ALL),ALL],["エンディング",found("end.",Object.keys(ENDINGS)),Object.keys(ENDINGS)],["実績",found("feat.",Object.keys(FEATS)),Object.keys(FEATS)]]
+  .filter(([name])=>includeFeats||name!=="実績")
   .map(([name,n,all])=>`${name}\u00a0${n}\u00a0/\u00a0${all.length}`).join("　");
 const button=(text,onClick,main)=>{
   const b=document.createElement("button"),born=performance.now();b.type="button";b.className=main?"btn main":"btn";b.textContent=text;
@@ -1001,6 +1020,40 @@ const bookItem=(title,rows)=>{
   if(left.length)ul.append(line(left[0][1]??`あと${left.length}つ`,"yet"));
   li.append(b,ul);return li;
 };
+const featHints={
+  fold:"屋根の上で、持ってきたものを組み立てる。",
+  member:"鍵がなくても、登録はできる。",
+  office:"お父さんの名刺が役立つのは、職業を聞かれたとき。",
+  wired:"ツリーの飾りになったあと、最後まで配りきる。",
+  parade:"ベランダの洗濯物と、犬の好物が旅の仲間を増やす。",
+  beer:"帰宅してからのお楽しみ。",
+  battery:"充電するものだけを家に忘れて、最後の家まで行く。",
+};
+const showFeats=()=>{
+  const ids=Object.keys(FEATS);
+  $("featTitle").textContent="実績　"+found("feat.",ids)+" / "+ids.length;
+  $("featList").replaceChildren(...ids.map(id=>{
+    const earned=seen.has("feat."+id),feat=FEATS[id];
+    const li=document.createElement("li"),title=document.createElement("b"),status=document.createElement("span");
+    if(earned)li.className="earned";
+    status.textContent=earned?"★ 解除済み":"未解除";
+    title.append(feat.name,status);
+    li.append(title,para(earned?feat.text:"ヒント　"+featHints[id]));
+    return li;
+  }));
+};
+$("resetProgress").onclick=()=>{
+  if(!confirm("このブラウザの『煙突のない家』の記録をすべて消しますか？\n\n入り方図鑑、エンディング、実績、イラストギャラリーが初期状態に戻ります。元に戻せません。"))return;
+  try{
+    localStorage.removeItem(albumKey);
+    localStorage.removeItem(recordKey);
+  }catch(error){
+    console.error("配達記録の削除に失敗しました",error);
+    $("resetError").textContent="記録をすべて削除できませんでした。ブラウザの保存設定をご確認ください。";
+    return;
+  }
+  location.reload();
+};
 const openBook=event=>{
   const opener=event.currentTarget,position=scrollY;
   const origin=opener.closest("section").id;
@@ -1014,15 +1067,17 @@ const openBook=event=>{
     $(id).onclick=back;
   }
   const complete=ALL.every(id=>seen.has(id))&&Object.keys(ENDINGS).every(id=>seen.has("end."+id))&&Object.keys(FEATS).every(id=>seen.has("feat."+id));
-  $("bookLead").replaceChildren(para(complete?"全部見つけた。あなたはもう、どんな家にも入れる。やめておこう。":foundLine()));
+  $("bookLead").replaceChildren(para(complete?"全部見つけた。あなたはもう、どんな家にも入れる。やめておこう。":foundLine(false)));
   if(!canSave)$("bookLead").append(para("このブラウザでは保存できないので、閉じると記録が消えます。"));
   $("bookList").replaceChildren(
     // A house nobody has tried yet stays a secret, and so does what a way needs.
     ...HOUSES.map((h,i)=>h.choices.some(c=>seen.has(`${h.key}.${c.id}`))
       ?bookItem(houseName(h),h.choices.map(c=>{const got=seen.has(`${h.key}.${c.id}`);return[got,got?c.t:undefined]}))
       :bookItem(`${i+1}軒目`,[[false,"まだ行っていない"]])),
-    bookItem("エンディング",Object.entries(ENDINGS).map(([id,t])=>{const got=seen.has(`end.${id}`);return[got,got?t:undefined]})),
-    bookItem("実績",Object.entries(FEATS).map(([id,f])=>{const got=seen.has(`feat.${id}`);return[got,got?`${f.name}：${f.text}`:undefined]})));
+    bookItem("エンディング",Object.entries(ENDINGS).map(([id,t])=>{const got=seen.has(`end.${id}`);return[got,got?t:undefined]})));
+  $("achievements").open=true;
+  showFeats();
+  $("resetProgress").disabled=!seen.size&&!snapshots.size;
   gallery();
   show("book");$("bookTitle").focus({preventScroll:true});
 };
@@ -1047,7 +1102,7 @@ $("clearBag").onclick=()=>{
   $("bagList").querySelector("input").focus();
 };
 const pack=()=>{countBag();show("bag");$("bagTitle").focus({preventScroll:true})};
-const home=()=>{$("bookOpen").hidden=seen.size===0;show("title")};
+const home=()=>show("title");
 const toTitle=()=>{document.body.style.removeProperty("--dawn");home();$("go").focus({preventScroll:true})};
 $("go").onclick=pack;$("again").onclick=toTitle;$("depart").onclick=()=>{game=G.newGame(picked());enter()};
 $("bookOpen").onclick=openBook;$("bookOpen2").onclick=openBook;
