@@ -627,6 +627,7 @@ const SCENES={
     ${a==="wait"?`${santa(514,148,{s:.7,arms:"point",wired:f.wired,lower:true})}<path class="shoot" d="M250 60l90 34" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g fill="#fff">${[[150,200],[340,206],[390,60],[450,40],[210,160],[290,70],[760,130]].map(([x,y])=>`<circle class="star" cx="${x}" cy="${y}" r="2.6"/>`).join("")}</g>${reindeer(280,368,{s:.7,red:true,wear:f.laundry?LAUNDRY:""})}`:a==="door"?`${santa(372,370,{arms:"hold",wired:f.wired,held:'<circle cx="38" cy="-72" r="10" fill="#c98a4b" stroke="#7a4d2c" stroke-width="2"/>'})}${present(596,362,.85)}`:a==="climb"?"":a==="fold"?FOLDED(560,116)+santa(344,370,{wired:f.wired}):santa(344,370,{face:"tear",wired:f.wired})}`),
 
   // ---- Endings ----
+  uma:(a,m)=>outside(m,`<path d="M600 0L245 388H560L655 0" fill="#fff7c6" opacity=".45"/>${reindeer(390,360,{s:1.6,red:true})}${person(150,366,{coat:"#536047",face:"shock"})}`),
   live:(a,m)=>outside(m,`${santa(510,374,{wired:true,arms:"point"})}${person(240,374,{s:1.4,coat:"#926d9e",face:"happy"})}<rect x="303" y="181" width="52" height="92" rx="9" fill="#202339" stroke="white" stroke-width="3"/><circle cx="316" cy="195" r="5" fill="red"/>`),
   ambulance:(a,m)=>outside(m,`<rect x="350" y="143" width="360" height="193" rx="20" fill="#fff"/><path d="M350 248h360M480 138h98" stroke="#ce2828" stroke-width="14"/>${santa(264,374,{sack:false,sweat:true})}${person(470,376,{s:1.4,flip:-1,coat:"#86c6ed"})}`),
   rescue:(a,m)=>outside(m,`<rect x="330" y="156" width="370" height="184" rx="16" fill="#b52b25"/><path d="M340 228h350" stroke="white" stroke-width="12"/>${santa(264,374,{sack:false,sweat:true})}${person(470,376,{s:1.4,flip:-1,coat:"#243755",cap:'<path d="M-30-108a30 30 0 0 1 60 0h7v6h-74v-6z" fill="#fff2cb"/>'})}`),
@@ -695,6 +696,7 @@ const ART=new Set([
   "pal-dog",
   "pal-laundry",
   "phantom",
+  "uma",
   "live",
   "ambulance",
   "rescue",
@@ -827,8 +829,8 @@ const unlock=(target,ids)=>{
 };
 const report=(over,endingId)=>{
   const {flags,records}=game;
-  $("stamp").textContent={home:"完了",ambulance:"搬送",rescue:"中止",police:"通報",dawn:"未完"}[over];
-  const notes=[{ambulance:"担当者を救急搬送。残り２軒は配達中止。来年は台車を支給すること。",rescue:"消防隊が本人を無事救出。最終の１軒は再配達。",home:"全戸への配達を確認。そりは車庫へ。",police:"所轄署から職業について照会あり。",dawn:`未配達の${HOUSES.length-records.length}軒は朝礼で要相談。`}[over]];
+  $("stamp").textContent={home:"完了",uma:"脱走",ambulance:"搬送",rescue:"中止",police:"通報",dawn:"未完"}[over];
+  const notes=[{uma:"自衛隊出動。トナカイ１頭を回収。洗濯物は８階へ返却。残り２軒は再配達。",ambulance:"担当者を救急搬送。残り２軒は配達中止。来年は台車を支給すること。",rescue:"消防隊が本人を無事救出。最終の１軒は再配達。",home:"全戸への配達を確認。そりは車庫へ。",police:"所轄署から職業について照会あり。",dawn:`未配達の${HOUSES.length-records.length}軒は朝礼で要相談。`}[over]];
   if(endingId==="live")notes.push("配達完了の様子は全世界に生配信済み。");
   if(flags.fold)notes.push("煙突を1基施工。通行不可。");
   if(flags.member)notes.push("スマートロックの会員登録を解除すること。");
@@ -969,7 +971,7 @@ const choose=c=>{
   $("outcome").replaceChildren(...r.lines.map(t=>para(t)),costs(marks));$("outcome").hidden=false;
   if(c.id==="fold")unlock($("outcome"),["fold"]);
   if(r.key==="smart.member")unlock($("outcome"),["member"]);
-  const next={ambulance:["救急車に乗せられる",()=>end("ambulance")],rescue:["消防車のそばで毛布を受け取る",()=>end("rescue")],home:["家に帰る",()=>end("home")],police:["うしろで、自転車が止まる音がした",()=>end("police")],dawn:["東の空が、明るくなってきた",()=>end("dawn")]}[r.over]
+  const next={uma:["上空からヘリの音がする",()=>end("uma")],ambulance:["救急車に乗せられる",()=>end("ambulance")],rescue:["消防車のそばで毛布を受け取る",()=>end("rescue")],home:["家に帰る",()=>end("home")],police:["うしろで、自転車が止まる音がした",()=>end("police")],dawn:["東の空が、明るくなってきた",()=>end("dawn")]}[r.over]
     ??(r.ok?["次の家へ",travel]:["別の方法を試す",enter]);
   $("choices").replaceChildren(button(...next,true));$("powder").hidden=true;updateStatus();
   $("outcome").focus({preventScroll:true});

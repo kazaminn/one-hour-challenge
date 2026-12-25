@@ -79,6 +79,7 @@ const HOUSES=[
 ];
 
 const ENDINGS={
+  uma:"未確認飛行トナカイ",
   live:"サンタ、配信中",
   ambulance:"運ばれる側になった",
   rescue:"サンタ、無事救出",
@@ -141,7 +142,12 @@ const choose=(s,id)=>{
     records:c.ok?[...s.records,{house:house.name.split("　")[1],how:c.log}]:s.records};
   // The last delivery counts even if the sky turns light while he is at the door.
   const home=Boolean(c.ok)&&s.stop===HOUSES.length-1;
-  if(key==="lamp.stomp"&&flags.soreBack&&state.minutes>=180&&state.sus<SUS_MAX&&state.minutes<DAWN){
+  const onDuty=state.sus<SUS_MAX&&state.minutes<DAWN;
+  if(onDuty&&key==="lamp.ring"&&flags.laundry&&state.sus>=4){
+    lines.push("光に驚いたトナカイが、洗濯物を着たまま脱走した。","町内放送が流れた。「白いシャツを着た何かが、上空を通過しました」");
+    return{state,key,min,sus,lines,ok:false,over:"uma"};
+  }
+  if(onDuty&&key==="lamp.stomp"&&flags.soreBack&&state.minutes>=180){
     lines.push("４軒目でほふく前進したときから、腰が痛かった。","最後の一歩で、立てなくなった。家の人が救急車を呼んでくれた。");
     return{state,key,min,sus,lines,ok:false,over:"ambulance"};
   }
@@ -179,6 +185,7 @@ const deliveryEnding=({sus,flags})=>{
 };
 const ending=(s,over)=>{
   const{flags}=s,id=over==="home"?deliveryEnding(s):over,lines=[];
+  if(id==="uma")lines.push("未確認生物の目撃情報が相次ぎ、ついに自衛隊が出動した。","ヘリの照明が、雪の上を走る一頭をとらえた。最初に身元が判明したのは、白いシャツだった。","「うちのです。８階です」","トナカイはにんじん１本で戻ってきた。今夜の配達は中止になった。");
   if(id==="live")lines.push("７軒目を出たところで、ライブ配信中のインフルエンサーに声をかけられた。「光ってる方、手を振ってくださーい！」","４軒目のカメラで覚えた癖で、つい振り返した。","最初のコメントは「さっきうちにも来ました」。出張中のパパだった。");
   if(id==="ambulance")lines.push("救急隊員「どちらまで？」","「あと２軒です」「病院に行きます」","今夜の配達はここで中止。救急車の扉が閉まる直前、トナカイが律儀に見送りのおじぎをした。");
   if(id==="rescue"){

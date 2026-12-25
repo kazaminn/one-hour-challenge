@@ -173,3 +173,16 @@ test("waving on camera and wearing lights trigger a livestream after delivery", 
   assert.equal(G.ending({ ...s, flags: { waved: true } }, over).id, "veteran");
   assert.equal(G.ending({ ...s, sus: 5 }, over).id, "live");
 });
+
+test("the lights start a cryptid search only for a conspicuous laundry carrier", () => {
+  const { s, over } = play([], [["sleigh"], ["code"], ["worry", "photo"], ["wave"], ["card"], ["ring"]]);
+  assert.equal(over, "uma");
+  assert.equal(s.records.length, 5);
+  assert.match(G.ending(s, over).lines.join(""), /自衛隊/);
+  const ring = (sus, laundry = true) =>
+    G.choose({ ...G.newGame(), stop: 5, sus, flags: { laundry } }, "ring").over;
+  assert.equal(ring(1), undefined);
+  assert.equal(ring(2, false), undefined);
+  assert.equal(ring(4), "uma");
+  assert.equal(ring(5), "police");
+});
