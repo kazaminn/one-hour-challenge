@@ -79,6 +79,7 @@ const HOUSES=[
 ];
 
 const ENDINGS={
+  ambulance:"運ばれる側になった",
   rescue:"サンタ、無事救出",
   police:"ご職業は？",dawn:"夜が明けた",phantom:"幻のサンタ",veteran:"ベテラン配達員",rumor:"近所でうわさのサンタ",
 };
@@ -126,6 +127,7 @@ const choose=(s,id)=>{
   if(key==="mansion.sleigh")flags.laundry=true;
   if(key==="smart.vent")flags.vent=true;
   if(key==="smart.member")flags.member=true;
+  if(key==="camera.crawl")flags.soreBack=true;
   if(key==="camera.cake")flags.dog=true;
   if(key==="dad.card"){flags.card=true;if(has(s,"card"))flags.own=true}
   if(key==="dad.tree")flags.wired=true;
@@ -137,6 +139,10 @@ const choose=(s,id)=>{
     records:c.ok?[...s.records,{house:house.name.split("　")[1],how:c.log}]:s.records};
   // The last delivery counts even if the sky turns light while he is at the door.
   const home=Boolean(c.ok)&&s.stop===HOUSES.length-1;
+  if(key==="lamp.stomp"&&flags.soreBack&&state.minutes>=180&&state.sus<SUS_MAX&&state.minutes<DAWN){
+    lines.push("４軒目でほふく前進したときから、腰が痛かった。","最後の一歩で、立てなくなった。家の人が救急車を呼んでくれた。");
+    return{state,key,min,sus,lines,ok:false,over:"ambulance"};
+  }
   if(needsRescue(state,key)){
     lines[0]="腰のところで止まった。下から「おーい」と声がする。";
     lines.push("「引っぱりますよ。せーの！」の「の」で、空が見えた。");
@@ -170,6 +176,7 @@ const deliveryEnding=({sus,flags})=>{
 };
 const ending=(s,over)=>{
   const{flags}=s,id=over==="home"?deliveryEnding(s):over,lines=[];
+  if(id==="ambulance")lines.push("救急隊員「どちらまで？」","「あと２軒です」「病院に行きます」","今夜の配達はここで中止。救急車の扉が閉まる直前、トナカイが律儀に見送りのおじぎをした。");
   if(id==="rescue"){
     lines.push(flags.vent?"「狭いところに挟まるのは初めてですか」「今夜は、２度目です」":flags.wired?"「電飾が目印になりました」と消防隊員にほめられた。":"「１時間も屋根にいたでしょう。下からずっと見えてましたよ」");
     lines.push("消防隊に救助され、今夜の配達はここで中止。毛布にくるまっていると、玄関から子どもが出てきた。「サンタさん、うち、開いてるよ」");

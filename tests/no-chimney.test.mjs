@@ -148,3 +148,17 @@ test("the dog and laundry together turn two points into a neighborhood story", (
     assert.equal(G.ending({ ...s, flags: { [flag]: true } }, over).id, "veteran");
   }
 });
+
+test("late stomping after crawling ends the shift in an ambulance", () => {
+  const r = play([], [["sleigh"], ["code"], ["photo"], ["crawl"], ["card"], ["stomp"]]);
+  assert.equal(r.over, "ambulance");
+  assert.equal(r.s.records.length, 5);
+  assert.match(G.ending(r.s, r.over).lines.join(""), /救急車/);
+  const atLamp = { ...G.newGame(), stop: 5, minutes: 165, flags: { soreBack: true } };
+  const stomp = (changes) => G.choose({ ...atLamp, ...changes }, "stomp").over;
+  assert.equal(stomp({}), "ambulance");
+  assert.equal(stomp({ minutes: 164 }), undefined);
+  assert.equal(stomp({ flags: {} }), undefined);
+  assert.equal(stomp({ sus: 5 }), "police");
+  assert.equal(stomp({ minutes: 315 }), "dawn");
+});
