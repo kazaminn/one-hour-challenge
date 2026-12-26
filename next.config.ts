@@ -15,7 +15,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // A single static file, served without /index.html in its address.
   async rewrites() {
-    return [{ source: '/no-chimney', destination: '/no-chimney/index.html' }];
+    return [
+      { source: '/no-chimney', destination: '/no-chimney/index.html' },
+      { source: '/leave-office', destination: '/leave-office/index.html' },
+    ];
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

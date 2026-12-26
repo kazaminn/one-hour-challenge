@@ -254,6 +254,8 @@ export function Dashboard({
 
         {r.appPath && <Demo src={r.appPath} />}
 
+        <SpinOffs />
+
         <div className="grid items-start gap-4 md:grid-cols-2">
           <CheerCard state={state} readOnly={archived} onPosted={setState} />
           <Journey logs={state.logs} startAt={r.startAt} milestones={milestones} live={!finished} />
@@ -320,6 +322,45 @@ function Demo({ src }: { src: string }) {
         />
       </Card.Body>
     </Card.Root>
+  );
+}
+
+/** The spin-off apps are not live challenge rounds. */
+function SpinOffs() {
+  const games = [
+    {
+      path: '/no-chimney',
+      title: '煙突のない家',
+      description: 'サンタクロースの配達をめぐる、選択式のアドベンチャー。',
+    },
+    {
+      path: '/leave-office',
+      title: '退庁させてください。',
+      description: 'チベスナ王国の年末特別業務。11種類の結末と12種類の公文書を集めよう。',
+    },
+  ];
+
+  return (
+    <section aria-labelledby="spinoff-title">
+      <Stack gap={3}>
+        <Heading level={2} id="spinoff-title">スピンオフ</Heading>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {games.map((game) => (
+            <Card.Root key={game.path}>
+              <Card.Header>
+                <Card.Title>{game.title}</Card.Title>
+                <Card.Description>{game.description}</Card.Description>
+              </Card.Header>
+              <Card.Body>
+                <Button asChild variant="outline">
+                  <a href={game.path} aria-label={`${game.title}を遊ぶ`}>遊ぶ</a>
+                </Button>
+              </Card.Body>
+            </Card.Root>
+          ))}
+        </div>
+      </Stack>
+    </section>
   );
 }
 
