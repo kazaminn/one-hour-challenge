@@ -27,12 +27,12 @@ const boot = ({ withModes = false } = {}) => {
     document, localStorage: { getItem: (k) => storage[k] ?? null, setItem: (k, v) => { storage[k] = v; } },
     window: { addEventListener: (name, fn) => { listeners[name] = fn; }, scrollTo() {} }, location, confirm: () => true, console,
   });
-  for (const code of [read('logic.js'), read('content.js'), read('art.js'), inline]) vm.runInContext(code, context);
+  for (const code of [read('logic.js'), read('content.js'), read('art.js'), read('story.js'), inline]) vm.runInContext(code, context);
   if (withModes) vm.runInContext(read('modes.js'), context);
   return {
     navigate: (hash) => { location.hash = '#' + hash; listeners.hashchange(); },
     element: (id) => document.getElementById(id),
-    L: context.KaiseiLogic, K: context.Kaisei, art: context.KaiseiArt, game: context.window.__tibesunaDebug,
+    S: context.KaiseiStory, L: context.KaiseiLogic, K: context.Kaisei, art: context.KaiseiArt, game: context.window.__tibesunaDebug,
     desk: context.window.TibesunaDesk, html: (id) => document.getElementById(id).innerHTML,
   };
 };
@@ -271,8 +271,8 @@ test('業務一覧と導入：全八枚の挿絵が存在し、新規四業務�
     assert.equal(image.subarray(8, 12).toString(), 'WEBP', url);
   }
   const hub = g.html('hub');
-  // The five cards are distinct; the locked work remains non-interactive.
-  assert.equal((hub.match(/class="work-art"/g) ?? []).length, 5);
+  // The story and the five cards; the locked work remains non-interactive.
+  assert.equal((hub.match(/class="work-art"/g) ?? []).length, 6);
   for (const art of ['office', 'counter', 'nap', 'faces', 'newyear']) assert.ok(hub.includes(g.game.art[art]));
   assert.ok(hub.includes('class="work locked"'));
   assert.ok(!hub.includes('href="#shigotohajime"'));
@@ -284,4 +284,50 @@ test('業務一覧と導入：全八枚の挿絵が存在し、新規四業務�
   g.desk.save.ends.push('perfect');
   g.navigate('shigotohajime');
   assert.equal(g.element('hero-img').src, g.game.art.newyear);
+});
+
+// 選んでいない項目を本文が参照したら落とす。
+const strict = (f) => new Proxy(f, { get: (o, k) => { assert.ok(Object.hasOwn(o, k), `未設定の選択: ${String(k)}`); return o[k]; } });
+
+test('本編：全場面に届き、どう選んでも一つの結末で終わり、章はさかのぼらない', () => {
+  const { S, L, game } = boot();
+  const visited = new Set();
+  for (let seed = 0; seed < 3000; seed++) {
+    const rand = L.mulberry32(seed);
+    const f = {};
+    let at = S.first;
+    let chapter = 0;
+    for (let n = 0; at !== S.end; n++) {
+      assert.ok(n < 400, '終わらない');
+      const s = S.scenes[at];
+      assert.ok(s, at);
+      assert.ok(s.ch >= chapter && s.ch <= chapter + 1, `${at}: 章の順番`);
+      chapter = s.ch;
+      visited.add(at);
+      if (s.art) assert.ok(Object.hasOwn(game.art, s.art), at);
+      if (s.lit) assert.ok(s.lit.length === 50 && s.alt, at);
+      for (const line of s.lines(strict(f))) {
+        const text = typeof line === 'string' ? line : JSON.stringify(line);
+        assert.ok(text && !text.includes('undefined'), `${at}: ${text}`);
+      }
+      const [, , to, set] = s.choices[Math.floor(rand() * s.choices.length)];
+      Object.assign(f, set);
+      at = to;
+    }
+    assert.equal(chapter, S.chapters.length - 1);
+  }
+  assert.deepEqual([...visited].sort(), Object.keys(S.scenes).sort());
+});
+
+test('本編：読みかけの場所から再開し、記録が壊れていても最初から読める', () => {
+  const g = boot({ withModes: true });
+  g.desk.save.story = { at: 'c6d', f: { letter: 'read' }, past: [], marks: [], done: false };
+  g.navigate('ichiran');
+  assert.ok(g.html('hub').includes('第六章'));
+  g.navigate('monogatari');
+  assert.ok(g.html('mode').includes('data-key="resume"'));
+  g.desk.save.story = { at: 'なくなった場面', done: true };
+  g.navigate('monogatari');
+  assert.ok(!g.html('mode').includes('data-key="resume"'));
+  assert.ok(g.html('mode').includes('data-key="new"'));
 });
