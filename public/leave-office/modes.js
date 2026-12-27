@@ -15,8 +15,9 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   };
   const focusHeading = (root) => root.querySelector('h2')?.focus();
-  const button = (key, label, note = '', cls = '') =>
-    `<button type="button" class="choice ${cls}" data-key="${key}"><span class="ordinal" aria-hidden="true"></span><span class="desc"><b>${label}</b>${note ? `<small>${note}</small>` : ''}</span></button>`;
+  // 番号はCSSのカウンターに任せない。書類だけ差し替えたとき、判定ボタンの番号が数字キーとずれるため。
+  const buttons = (list) => list.map(([key, label, note = ''], i) =>
+    `<button type="button" class="choice" data-key="${key}"><span class="ordinal" aria-hidden="true">${i + 1}</span><span class="desc"><b>${label}</b>${note ? `<small>${note}</small>` : ''}</span></button>`).join('');
   const stat = (label, value) => `<div class="stat"><small>${label}</small><b>${value}</b></div>`;
   const head = (chapter, title) => `<div class="chapter">${chapter}</div><h2 tabindex="-1">${title}</h2>`;
 
@@ -161,9 +162,11 @@
       <div class="counter"><div class="portrait">${fox({ look: 1, trait: '眼鏡' })}</div><div class="quote"><span>前任者の引継ぎメモ</span>「書類を見て、規程を見て、判を押す。それだけです。規程は、増えます。」</div></div>
       <p class="narrative">持ち込まれた書類を「受理」「差戻し」「よそへ回す」に分ける仕事です。規程は四件ごとに改正され、新しい規程ほど強くなります。間違えると始末書。三枚で、窓口ごと反省します。\n制限時間はありません。</p>
       <div class="choices" role="group" aria-label="受付の種類">
-        ${button('shift', '通常受付', `二十件。改正は五回。${save.stats.desk ? `最高 ${save.stats.desk}/20件` : ''}`)}
-        ${button('daily', '本日の窓口', done ? `きょうの記録 ${save.stats.dailyBest}/20件。何度でも挑めます。` : '二十件。日付で中身が決まり、きょうは全国民が同じ書類をさばく。')}
-        ${button('endless', '無限残業', `規程が増えたり消えたりしながら、始末書三枚まで続く。${save.stats.endless ? `最高 ${save.stats.endless}件` : ''}`)}
+        ${buttons([
+          ['shift', '通常受付', `二十件。改正は五回。${save.stats.desk ? `最高 ${save.stats.desk}/20件` : ''}`],
+          ['daily', '本日の窓口', done ? `きょうの記録 ${save.stats.dailyBest}/20件。何度でも挑めます。` : '二十件。日付で中身が決まり、きょうは全国民が同じ書類をさばく。'],
+          ['endless', '無限残業', `規程が増えたり消えたりしながら、始末書三枚まで続く。${save.stats.endless ? `最高 ${save.stats.endless}件` : ''}`],
+        ])}
       </div></div>`;
     for (const key of Object.keys(DESK_TITLES)) mode.querySelector(`[data-key="${key}"]`).onclick = () => runDesk(key);
   };
@@ -189,7 +192,7 @@
       <div class="stats" id="desk-stats"></div><div class="feedback" id="desk-last"></div>
       <div class="desk-grid"><div id="desk-doc"></div>
         <section class="rules" aria-labelledby="rules-title"><h3 id="rules-title">現在の規程</h3><p class="tiny">上から順に見て、最初に当てはまった規程に従う。どれにも当てはまらなければ、受理。</p><ol id="desk-rules"></ol></section></div>
-      <div class="verdicts" id="desk-verdicts" role="group" aria-label="判定">${L.VERDICTS.map((v) => button(v, v)).join('')}</div></div>`;
+      <div class="verdicts" id="desk-verdicts" role="group" aria-label="判定">${buttons(L.VERDICTS.map((v) => [v, v]))}</div></div>`;
 
     const paint = () => {
       const total = L.deskTotal(s);
@@ -202,7 +205,7 @@
         return;
       }
       const text = kind === 'shift' ? K.desk.notices[s.wave] : { title: s.wave === 0 ? '受付開始' : `改正第${s.wave + 1}号`, text: s.wave === 0 ? K.desk.notices[0].text : K.desk.laterNotice };
-      el('desk-doc').innerHTML = `<div class="notice"><h3 id="notice-title" tabindex="-1">${text.title}</h3><p>${text.text}</p><ul>${s.notice.add.map((r) => `<li><span class="tag">新</span>${r.text}</li>`).join('')}${s.notice.repeal.map((r) => `<li><span class="tag gone">廃止</span><s>${r.text}</s></li>`).join('')}</ul>${button('open', '規程を読んだ。窓口を開ける')}</div>`;
+      el('desk-doc').innerHTML = `<div class="notice"><h3 id="notice-title" tabindex="-1">${text.title}</h3><p>${text.text}</p><ul>${s.notice.add.map((r) => `<li><span class="tag">新</span>${r.text}</li>`).join('')}${s.notice.repeal.map((r) => `<li><span class="tag gone">廃止</span><s>${r.text}</s></li>`).join('')}</ul>${buttons([['open', '規程を読んだ。窓口を開ける']])}</div>`;
       mode.querySelector('[data-key="open"]').onclick = () => {
         s.notice = null;
         paint();
@@ -256,7 +259,7 @@
     mode.innerHTML = `<div class="panel">${head('第三号業務', '昼寝を、させてください。')}
       <div class="counter"><div class="portrait">${fox({ asleep: true, look: 2 })}</div><div class="quote"><span>昼寝課</span>「休憩は六十分です。寝る場所は、各自でご用意ください。」</div></div>
       <p class="narrative">場所を選び、「あと五分」を何回言えるかの勝負です。起きて移動すれば、そこまでの昼寝が記録されます。物音が二回で目が覚め、その場所のぶんは記録されません。課長に二度見つかると、異動です。\n次に何が起きるかの割合は、いつも画面に出ています。</p>
-      <div class="choices">${button('go', '休憩に入る', save.stats.nap ? `最高記録 ${save.stats.nap}分` : 'まだ、誰も寝ていない。')}</div></div>`;
+      <div class="choices">${buttons([['go', '休憩に入る', save.stats.nap ? `最高記録 ${save.stats.nap}分` : 'まだ、誰も寝ていない。']])}</div></div>`;
     mode.querySelector('[data-key="go"]').onclick = runNap;
   };
 
@@ -266,18 +269,18 @@
     let story = '休憩の合図が鳴った。廊下を、無表情が静かに、しかし速く歩いている。';
     T.keepDoc('d24');
 
-    const choosing = () => `<p class="narrative">${escape(story)}</p><div class="choices" role="group" aria-label="昼寝の場所">${L.PLACES.filter((p) => !s.visited.includes(p.id)).map((p) => button(p.id, K.nap.places[p.id].name, `${K.nap.places[p.id].text}<br>移動${p.move}分・安眠${p.calm}／物音${p.noise}／課長${p.boss}`)).join('')}</div>
+    const choosing = () => `<p class="narrative">${escape(story)}</p><div class="choices" role="group" aria-label="昼寝の場所">${buttons(L.PLACES.filter((p) => !s.visited.includes(p.id)).map((p) => [p.id, K.nap.places[p.id].name, `${K.nap.places[p.id].text}<br>移動${p.move}分・安眠${p.calm}／物音${p.noise}／課長${p.boss}`]))}</div>
       <div class="actions"><button type="button" data-key="finish">休憩を切り上げる</button></div>`;
     const sleeping = () => {
       const o = L.napOdds(s);
       return `<div class="counter"><div class="portrait">${fox({ asleep: true, look: 2 })}</div><p class="narrative">${escape(story)}</p></div>
         <div class="odds"><p>次の五分：安眠 ${percent(o.calm)}・物音 ${percent(o.noise)}・課長 ${percent(o.boss)}</p><div class="odds-bar" aria-hidden="true"><i class="calm" style="flex:${o.calm}"></i><i class="noise" style="flex:${o.noise}"></i><i class="boss" style="flex:${o.boss}"></i></div><p class="tiny">この場所での物音：${s.noise}/${L.NAP.wake}　まだ記録していない昼寝：${s.fresh}分</p></div>
-        <div class="choices">${button('doze', 'あと五分', '目を閉じる。')}${button('up', s.fresh ? `起きて、${s.fresh}分を記録する` : 'やっぱり起きる', '場所を変える。')}</div>`;
+        <div class="choices">${buttons([['doze', 'あと五分', '目を閉じる。'], ['up', s.fresh ? `起きて、${s.fresh}分を記録する` : 'やっぱり起きる', '場所を変える。']])}</div>`;
     };
     const caught = () => {
       const shown = { sleepy: { eye: 2.2 }, hungry: { ear: -0.8 }, angry: { brow: 0.9 } }[s.mood];
       return `<div class="counter"><div class="portrait">${fox({ look: 5, ...shown })}</div><div><p class="narrative">${escape(K.nap.boss)}</p><p class="clue">よく見ると、${escape(K.nap.moods[s.mood])}</p></div></div>
-        <div class="choices" role="group" aria-label="課長への言い訳">${L.MOODS.map((m) => button(m, escape(K.nap.excuses[m].label))).join('')}</div>`;
+        <div class="choices" role="group" aria-label="課長への言い訳">${buttons(L.MOODS.map((m) => [m, escape(K.nap.excuses[m].label)]))}</div>`;
     };
     const on = (key, fn) => {
       const b = mode.querySelector(`[data-key="${key}"]`);
@@ -324,7 +327,7 @@
     mode.innerHTML = `<div class="panel">${head('第四号業務', '顔色を、うかがわせてください。')}
       <div class="counter"><div class="portrait">${fox({ look: 3 })}</div><div class="quote"><span>表情計測係</span>「こちらが、満面の笑みです。」</div></div>
       <p class="narrative">王国民の表情は、ほとんど変わりません。変わるのは、〇コンマ数ミリです。四名の中から、言われた気持ちの一名を見つけてください。全八問。\n見た目で難しければ「計測値を表示」を押すと、数字でも見分けられます。</p>
-      <div class="choices">${button('go', '計測を始める', save.stats.faces ? `最高 ${save.stats.faces}/8問` : '')}</div></div>`;
+      <div class="choices">${buttons([['go', '計測を始める', save.stats.faces ? `最高 ${save.stats.faces}/8問` : '']])}</div></div>`;
     mode.querySelector('[data-key="go"]').onclick = runFaces;
   };
 
