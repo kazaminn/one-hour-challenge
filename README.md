@@ -3,7 +3,7 @@
 ## スピンオフ
 
 - [煙突のない家](https://one-hour-challenge.vercel.app/no-chimney)
-- [退庁させてください。](https://one-hour-challenge.vercel.app/leave-office) — チベスナ王国の年末特別業務。11種類の結末と12種類の公文書。
+- [退庁させてください。](https://one-hour-challenge.vercel.app/leave-office) — チベスナ王国の年末特別業務。五つの業務、50種類の結末と30種類の公文書。
 
 ## 開発
 

@@ -336,7 +336,7 @@ function SpinOffs() {
     {
       path: '/leave-office',
       title: '退庁させてください。',
-      description: 'チベスナ王国の年末特別業務。11種類の結末と12種類の公文書を集めよう。',
+      description: 'チベスナ王国の年末特別業務。書類審査や昼寝も増えた、五つの業務と50種類の結末。',
     },
   ];
 

@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>退庁させてください。｜チベスナ王国・年末特別業務</title>
+<meta name="description" content="仕事が終われば、麦酒が待っている。チベスナ王国の庁舎から退庁する、五つの業務と五十の結末。">
+<meta property="og:title" content="退庁させてください。">
+<meta property="og:description" content="仕事が終われば、麦酒が待っている。五つの業務と五十の結末。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://one-hour-challenge.vercel.app/leave-office">
+<meta property="og:image" content="https://one-hour-challenge.vercel.app/leave-office/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:dark;--bg:#131b21;--panel:#223036;--card:#19262c;--ink:#f1eadc;--muted:#c8c2b3;--line:#48585b;--accent:#e1bc76;--gold:#a98246;--good:#b9cfac;--red:#e9af99;--shadow:#070b0d88;--hero:linear-gradient(135deg,#251e20,#3b494b)}:root[data-theme=light]{color-scheme:light;--bg:#e9e5dc;--panel:#f8f3e9;--card:#eee8dc;--ink:#25353a;--muted:#4b5656;--line:#a4a29a;--accent:#755323;--gold:#a17a3e;--good:#365e38;--red:#8f3c2c;--shadow:#493c2620}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#51626339 0,transparent 55%),var(--bg);font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;color:var(--ink);font-size:1.05rem;line-height:1.75}
@@ -15,23 +22,31 @@ h1,h2,h3,p{margin:0}small{font-size:.85rem}h2{font-size:clamp(1.35rem,3vw,2rem);
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:white;color:black}.shell{max-width:none;padding:0}.mast,.sidebar,.collection,.scene-hero,.title,.subtitle,.stats,.actions,.footer,.chapter,.quote,.narrative{display:none!important}.grid{display:block}.main,.report{border:0;background:white;box-shadow:none}.scene-content{padding:0}.report dt,.report dd,.report h3{color:black}.seal{color:#8b1515;border-color:#8b1515}.report{padding:0}}
 </style>
+<link rel="stylesheet" href="/leave-office/kaisei.css">
 </head>
 <body>
-<a class="skiptxt" href="#scene-title">本文へ移動</a>
+<a class="skiptxt" id="skip" href="#content">本文へ移動</a>
 <div class="shell">
-<header class="mast"><div class="ministry"><div class="sigil" aria-hidden="true">無</div><div><div class="eyebrow">TIBESUNA · END-OF-YEAR OPERATIONS</div><b>チベスナ王国　年末退庁対策本部</b></div></div><div class="controls"><button id="theme" type="button">☀ ライト</button><button id="motion" type="button" aria-pressed="false">演出：ON</button><button id="restart" type="button">最初から</button></div></header>
-<div class="progressline"><div><h1 class="title">退庁させてください<span class="period">。</span></h1><p class="subtitle">最後の出勤日。仕事が終われば、ビールが待っている。</p></div><div class="stats" aria-label="現在の状況"><div class="stat"><small>王国標準時</small><b id="clock">16:32</b></div><div class="stat"><small>業務を増やした数</small><b id="count">0</b></div><div class="stat"><small>感情</small><b>無</b></div></div></div>
-<main class="grid" id="main">
+<header class="mast"><div class="ministry"><div class="sigil" aria-hidden="true">無</div><div><div class="eyebrow">TIBESUNA · END-OF-YEAR OPERATIONS</div><b>チベスナ王国　年末退庁対策本部</b></div></div><div class="controls"><a class="button" id="to-hub" href="#ichiran">業務一覧</a><button id="sound" type="button" aria-pressed="false">音：OFF</button><button id="theme" type="button">☀ ライト</button><button id="motion" type="button" aria-pressed="false">演出：ON</button><button id="restart" type="button">最初から</button></div></header>
+<div class="progressline"><div><h1 class="title">退庁させてください<span class="period">。</span></h1><p class="subtitle" id="subtitle">最後の出勤日。仕事が終われば、ビールが待っている。</p></div><div class="stats" id="stats" role="group" aria-label="現在の状況"><div class="stat"><small>王国標準時</small><b id="clock">16:32</b></div><div class="stat"><small>業務を増やした数</small><b id="count">0</b></div><div class="stat"><small>感情</small><b>無</b></div></div></div>
+<main id="content" tabindex="-1">
+<section id="hub" hidden></section>
+<section id="mode" hidden></section>
+<div class="grid" id="main">
 <article class="main"><div class="scene-hero" id="hero"><img id="hero-img" alt="" src="/leave-office/art/office.webp"><div id="location" class="badge">王国庁舎・総務課</div></div><div class="scene-content" id="scene" aria-live="off"></div></article>
 <aside class="sidebar" aria-label="庁内情報">
-<section class="side-card"><h2>現在の業務予定</h2><div class="statusline"><span>退庁予定</span><span class="v">17:00</span></div><div class="statusline"><span>湖畔行き最終便</span><span class="v">17:15</span></div><div class="statusline"><span>ビール</span><span class="v" id="beer-status">未開栓</span></div><div class="statusline"><span>実際の残り時間</span><span class="v" id="remaining">28分</span></div><p class="tiny" style="margin-top:.55rem">※時間は選択したときだけ進みます。画面を見ながらのんびり考えても大丈夫。</p></section>
+<section class="side-card"><h2>現在の業務予定</h2><div id="plan"><div class="statusline"><span>退庁予定</span><span class="v">17:00</span></div><div class="statusline"><span>湖畔行き最終便</span><span class="v">17:15</span></div></div><div class="statusline"><span>ビール</span><span class="v" id="beer-status">未開栓</span></div><div class="statusline"><span>実際の残り時間</span><span class="v" id="remaining">28分</span></div><p class="tiny" style="margin-top:.55rem">※時間は選択したときだけ進みます。画面を見ながらのんびり考えても大丈夫。</p></section>
 <section class="side-card"><h2>業務日誌</h2><ol class="log" id="log"></ol></section>
 <section class="side-card"><h2>本部の申し送り</h2><p>最終退庁に際し、最終退庁者の確認をもって、最終退庁を確認した旨を確認してください。</p><button id="go-files" type="button" style="margin-top:.7rem">庁内資料を見る</button></section>
 </aside>
+</div>
 </main>
-<section class="collection" id="collection"><div class="collection-head"><h2>王国公文書保管庫</h2><span id="totals" class="tiny">結末 0/11 ・文書 0/12</span></div><div class="tabs" role="tablist" aria-label="保管庫"><button type="button" role="tab" id="t-end" aria-controls="collection-panel" aria-selected="true" tabindex="0" data-tab="end">結末一覧</button><button type="button" role="tab" id="t-doc" aria-controls="collection-panel" aria-selected="false" tabindex="-1" data-tab="doc">回収文書</button></div><div class="collection-grid" role="tabpanel" id="collection-panel" aria-labelledby="t-end"></div><p class="tiny" style="margin-top:.8rem">経験した結末・入手文書はこのブラウザーに保存。<button type="button" id="clear" style="padding:.25rem .5rem;font-size:.8rem">記録を消去</button></p></section>
+<section class="collection" id="collection"><div class="collection-head"><h2>王国公文書保管庫</h2><span id="totals" class="tiny">結末 0/11 ・文書 0/12</span></div><div class="tabs" role="tablist" aria-label="保管庫"><button type="button" role="tab" id="t-end" aria-controls="collection-panel" aria-selected="true" tabindex="0" data-tab="end">結末一覧</button><button type="button" role="tab" id="t-doc" aria-controls="collection-panel" aria-selected="false" tabindex="-1" data-tab="doc">回収文書</button><button type="button" role="tab" id="t-medal" aria-controls="collection-panel" aria-selected="false" tabindex="-1" data-tab="medal">表彰</button></div><div class="collection-grid" role="tabpanel" id="collection-panel" aria-labelledby="t-end"></div><p class="tiny" style="margin-top:.8rem">経験した結末・入手文書はこのブラウザーに保存。<button type="button" id="clear" style="padding:.25rem .5rem;font-size:.8rem">記録を消去</button></p></section>
 <footer class="footer">架空の王国を舞台にした年末の小品。公式設定とは無関係の特別編です。<br>このゲームに登場する業務効率化は、いずれも実現していません。</footer></div>
 <div class="sr-only" id="announce" role="status" aria-live="polite"></div>
+<script src="/leave-office/logic.js"></script>
+<script src="/leave-office/content.js"></script>
+<script src="/leave-office/art.js"></script>
 <script>
 'use strict';
 const ART={office:'/leave-office/art/office.webp',train:'/leave-office/art/station.webp',beer:'/leave-office/art/beer.webp',library:'/leave-office/art/library.webp'};
@@ -83,30 +98,186 @@ const scenes={
  station_unconfirmed:{n:'第5局　追跡',title:'見覚えのある上司がいる。',location:'駅・待合室',art:'train',body:'切符を買ったところで、ホームに見覚えのある顔がいた。課長だ。片手に会議資料を抱えている。\n目が合った。表情はどちらも変わらない。',speaker:'課長',line:'「ちょうどよかった。」',choices:[['同じ列車に乗る','もう発車する。',0,'train_end','d6'],['ここで未達成理由を送信','形式だけは完了させる。',3,'reportscene','d12'],['反対側の改札から醸造所へ','自然な歩行速度で方向転換。',3,'breweryscene','d11']]},
  breweryscene:{n:'最終局　品質確認',title:'麦酒は、正直である。',location:'湖畔・醸造所',art:'beer',body:'銅の釜が温まり、ジョッキに黄金色の麦酒が注がれた。職員が「年末品質確認表」を机に置く。\n香り、泡立ち、味、温度。必要な確認項目は四つだけだ。',speaker:'醸造所の主人',line:'「一杯、どうぞ。」',choices:[['きちんと味を確認する','確認結果の再現性も確かめる。',4,'brewery_end','d11'],['仕事は終わったので普通に飲む','書類なしで一杯。',0,'drink_end','']]},
 };
-const storageKey='tibesuna-year-end-v1';let save={ends:[],docs:[],runs:0,theme:'dark',motion:true};
-try{const p=JSON.parse(localStorage.getItem(storageKey)||'null');if(p&&typeof p==='object'){save={...save,...p};if(!Array.isArray(save.ends))save.ends=[];if(!Array.isArray(save.docs))save.docs=[];}}catch{}
-let state,tab='end';const el=id=>document.getElementById(id);
+// 改正分（logic.js / content.js / modes.js）がなくても、本編だけで動く。
+const rules=globalThis.KaiseiLogic??null,extra=globalThis.Kaisei??null;
+const allScenes={...scenes,...extra?.scenes},allEndings={...endings,...extra?.endings},allDocs={...docs,...extra?.docs};
+const BASE_BOOK={start:'start',time:16*60+32,first:'退庁する意志を確認',prefix:'年退-2026-',unit:'年末',plan:[],goal:17*60,over:'予定を'};
+const storageKey='tibesuna-year-end-v1';
+const EMPTY_STATS={undo:0,streak:0,desk:0,endless:0,dailyClean:0,dailyDate:'',dailyBest:0,nap:0,faces:0};
+let save={ends:[],docs:[],runs:0,theme:'dark',motion:true,sound:false,measure:false,stats:{...EMPTY_STATS},finale:false};
+try{
+  const p=JSON.parse(localStorage.getItem(storageKey)||'null');
+  if(p&&typeof p==='object'){
+    save={...save,...p,stats:{...EMPTY_STATS,...p.stats}};
+    if(!Array.isArray(save.ends))save.ends=[];
+    if(!Array.isArray(save.docs))save.docs=[];
+  }
+}catch{}
+let state,tab='end',past=[];
+const el=id=>document.getElementById(id);
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(save));}catch{}}
 function showTime(t){return String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 function announce(s){el('announce').textContent=s}
 function escape(s){return String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
-function unlock(id){if(id&&docs[id]&&!save.docs.includes(id)){save.docs.push(id);persist();announce('文書を入手：'+docs[id].name)}if(id&&docs[id]&&!state.docs.includes(id))state.docs.push(id)}
-function renderHeader(){el('clock').textContent=showTime(state.time);el('count').textContent=state.count;const d=17*60-state.time;el('remaining').textContent=d>=0?d+'分':'予定を'+(-d)+'分超過';el('beer-status').textContent=state.end?endings[state.end].beer:'未開栓';el('log').innerHTML=state.log.slice().reverse().map(l=>'<li><time>'+showTime(l.t)+'</time><span>'+escape(l.label)+'</span></li>').join('')}
-function visit(id,focus=true){const scene=scenes[id];if(!scene)throw new Error('Unknown scene '+id);state.scene=id;if(id==='certify')state.approved=true;el('hero-img').src=ART[scene.art];el('location').textContent=scene.location;const div=el('scene');div.innerHTML='<div class="chapter">'+escape(scene.n)+'</div><h2 id="scene-title" tabindex="-1">'+escape(scene.title)+'</h2><p class="narrative">'+escape(scene.body)+'</p><div class="quote"><span>'+escape(scene.speaker)+'</span>'+escape(scene.line)+'</div><div class="choices" aria-label="あなたの行動">'+scene.choices.map((ch,i)=>'<button class="choice" type="button" data-choice="'+i+'"><span aria-hidden="true" class="ordinal">'+(i+1)+'</span><span class="desc"><b>'+escape(ch[0])+'</b><small>'+escape(ch[1])+'</small></span><span class="time">'+(ch[2]?' +'+ch[2]+'分':' 時間加算なし')+'</span></button>').join('')+'</div>';
-div.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>choose(Number(btn.dataset.choice))));renderHeader();renderCollection();if(focus)el('scene-title').focus();}
-function choose(i){if(state.end)return;const scene=scenes[state.scene],ch=scene.choices[i];if(!ch)return;state.time+=ch[2];state.count++;state.log.push({t:state.time,label:ch[0]});unlock(ch[4]);const dest=ch[3];
-if(dest==='time_end'){finish(state.time<=17*60+15?'perfect':'train');return}
-if(dest==='drink_end'){finish(state.approved?'perfect':'unofficial');return}
-if(dest.endsWith('_end')){finish(dest.slice(0,-4));return}
-visit(dest)}
-function finish(id){const result=endings[id];if(!result)throw new Error(id);state.end=id;state.scene=null;if(!save.ends.includes(id))save.ends.push(id);save.runs++;persist();el('hero-img').src=ART[result.art];el('location').textContent='年末退庁対策本部・結果通知';el('scene').innerHTML='<div class="chapter">業務終了通知　'+result.code+'</div><h2 id="scene-title" tabindex="-1">'+escape(result.name)+'</h2><div class="end-body"><p class="narrative">'+escape(result.text)+'</p><div class="quote"><span>王国民</span>'+escape(result.line)+'</div><section class="report" id="report"><h3>年末特別業務　実施報告書</h3><dl><dt>案件番号</dt><dd>年退-2026-'+String(save.runs).padStart(4,'0')+'</dd><dt>業務終了時刻</dt><dd>'+showTime(state.time)+'</dd><dt>追加で発生した業務</dt><dd>'+state.count+'件（本人申告）</dd><dt>本日入手した文書</dt><dd>'+state.docs.length+'件</dd><dt>結果</dt><dd>'+escape(result.name)+'</dd><dt>麦酒の状況</dt><dd>'+escape(result.beer)+'</dd><dt>職員の感情</dt><dd>無</dd></dl><div class="sign"><span class="tiny">チベスナ王国 年末退庁対策本部<br>決裁担当：無表情</span><span class="seal">'+escape(result.stamp)+'</span></div></section><div class="actions"><button class="primary" id="again">もう一度、退庁に挑む</button><button id="copy">報告書をコピー</button><button id="download">報告書を保存</button><button id="print">印刷</button></div></div>';
-el('again').onclick=()=>start(true);el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(reportText());announce('報告書をコピーしました');el('copy').textContent='コピー済み'}catch{const ta=document.createElement('textarea');ta.value=reportText();document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();announce('報告書をコピーしました')}};el('download').onclick=()=>{const a=document.createElement('a');a.download='チベスナ王国-年末業務報告-'+result.code+'.txt';const url=URL.createObjectURL(new Blob([reportText()],{type:'text/plain;charset=UTF-8'}));a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);announce('報告書を保存しました')};el('print').onclick=()=>window.print();renderHeader();renderCollection();announce('結末 '+result.name);el('scene-title').focus();}
-function reportText(){const result=endings[state.end];return 'チベスナ王国 年末退庁対策本部\n年末特別業務 実施報告書\n\n案件番号：年退-2026-'+String(save.runs).padStart(4,'0')+'\n業務終了時刻：'+showTime(state.time)+'\n追加業務：'+state.count+'件\n入手文書：'+state.docs.length+'件\n結果：'+result.name+'\n麦酒の状況：'+result.beer+'\n感情：無\n\n'+result.text+'\n\n【業務日誌】\n'+state.log.map(l=>showTime(l.t)+' '+l.label).join('\n')+'\n\n【'+result.stamp+'】\n決裁担当：無表情'}
-function start(focus=false){state={time:16*60+32,count:0,approved:false,docs:[],log:[{t:16*60+32,label:'退庁する意志を確認'}],scene:'start',end:null};visit('start',focus)}
-function setTab(t,focus=false){tab=t;for(const b of document.querySelectorAll('[data-tab]')){const active=b.dataset.tab===t;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;if(active&&focus)b.focus()}el('collection-panel').setAttribute('aria-labelledby','t-'+t);renderCollection()}
-function renderCollection(){el('totals').textContent='結末 '+save.ends.length+'/'+Object.keys(endings).length+' ・文書 '+save.docs.length+'/'+Object.keys(docs).length;const collection=el('collection-panel');if(tab==='end'){collection.innerHTML=Object.entries(endings).sort((a,b)=>a[1].code.localeCompare(b[1].code)).map(([k,v])=>save.ends.includes(k)?'<div class="collect"><small>'+v.code+'｜記録済み</small><b>'+escape(v.name)+'</b><span class="seal">'+escape(v.stamp)+'</span></div>':'<div class="collect locked"><small>'+v.code+'</small><b>未発見の結末</b><span class="tiny">次の退庁で探索可能</span></div>').join('')}else{collection.innerHTML=Object.entries(docs).map(([k,v])=>save.docs.includes(k)?'<details class="collect"><summary><small>'+escape(v.code)+'</small><b>'+escape(v.name)+'</b></summary><p class="file-text">'+escape(v.body)+'</p></details>':'<div class="collect locked"><small>'+escape(v.code)+'</small><b>未回収文書</b></div>').join('')}}
-function theme(){document.documentElement.dataset.theme=save.theme;el('theme').textContent=save.theme==='dark'?'☀ ライト':'☾ ダーク';document.body.classList.toggle('motion-off',!save.motion);el('motion').textContent='演出：'+(save.motion?'ON':'OFF');el('motion').setAttribute('aria-pressed',String(!save.motion))}
-el('theme').onclick=()=>{save.theme=save.theme==='dark'?'light':'dark';theme();persist()};el('motion').onclick=()=>{save.motion=!save.motion;theme();persist()};el('restart').onclick=()=>{if(state.count===0||state.end||confirm('今回の業務を最初からやり直しますか？ 発見済みの記録は残ります。'))start(true)};el('go-files').onclick=()=>{setTab('doc',true);el('collection').scrollIntoView({block:'start',behavior:'auto'})};el('clear').onclick=()=>{if(confirm('保存した全結末・文書の記録を消去しますか？')){save.ends=[];save.docs=[];save.runs=0;persist();renderCollection();announce('保管庫の記録を消去しました')}};document.querySelectorAll('[data-tab]').forEach(b=>{b.addEventListener('click',()=>setTab(b.dataset.tab));b.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();setTab(e.key==='Home'?'end':e.key==='End'?'doc':tab==='end'?'doc':'end',true)}})});
+function keepDoc(id){
+  if(!allDocs[id]||save.docs.includes(id))return false;
+  save.docs.push(id);persist();return true;
+}
+function unlock(id){
+  if(!allDocs[id])return;
+  if(keepDoc(id))announce('文書を入手：'+allDocs[id].name);
+  if(!state.docs.includes(id))state.docs.push(id);
+}
+// 窓が一つ消えたら true。
+function keepEnding(id){
+  const fresh=!save.ends.includes(id);
+  if(fresh)save.ends.push(id);
+  save.runs++;persist();return fresh;
+}
+function caseNumber(prefix){return prefix+String(save.runs).padStart(4,'0')}
+
+const bookOf=()=>extra?.books[state.book]??BASE_BOOK;
+const choicesOf=id=>[...allScenes[id].choices,...(extra?.extraChoices[id]??[])];
+function unseenAhead(choice){
+  if(!rules||save.ends.length===0)return 0;
+  const ahead=rules.endingsAhead({choicesOf,resolve},choice,{time:state.time,approved:state.approved},save.ends);
+  return [...ahead].filter(e=>!save.ends.includes(e)).length;
+}
+function renderHeader(){
+  const book=bookOf(),left=book.goal-state.time;
+  el('clock').textContent=showTime(state.time);el('count').textContent=state.count;
+  el('remaining').textContent=left>=0?left+'分':book.over+(-left)+'分超過';
+  el('beer-status').textContent=state.end?allEndings[state.end].beer:'未開栓';
+  if(book.plan.length)el('plan').innerHTML=book.plan.map(([k,v])=>'<div class="statusline"><span>'+k+'</span><span class="v">'+v+'</span></div>').join('');
+  el('log').innerHTML=state.log.slice().reverse().map(l=>'<li><time>'+showTime(l.t)+'</time><span>'+escape(l.label)+'</span></li>').join('');
+}
+function choiceButton(ch,i){
+  const need=ch[5]?.need;
+  if(need&&!save.ends.includes(need))return '<div class="choice sealed"><span aria-hidden="true" class="ordinal">封</span><span class="desc"><b>封がしてある選択肢</b><small>本編の結末 '+allEndings[need].code+' を見ると開く。手がかり：'+escape(extra.hints[need])+'</small></span></div>';
+  const isExtra=i>=allScenes[state.scene].choices.length,unseen=unseenAhead(ch);
+  return '<button class="choice" type="button" data-choice="'+i+'"><span aria-hidden="true" class="ordinal">'+(i+1)+'</span><span class="desc"><b>'+(isExtra?'<span class="tag">改正</span>':'')+escape(ch[0])+'</b><small>'+escape(ch[1])+'</small>'+(unseen?'<small class="ahead">この先に未発見の結末 '+unseen+'件</small>':'')+'</span><span class="time">'+(ch[2]?' +'+ch[2]+'分':' 時間加算なし')+'</span></button>';
+}
+function showScene(focus){
+  const scene=allScenes[state.scene];
+  el('hero-img').src=ART[scene.art];el('location').textContent=scene.location;
+  const div=el('scene');
+  div.innerHTML='<div class="chapter">'+escape(scene.n)+'</div><h2 id="scene-title" tabindex="-1">'+escape(scene.title)+'</h2><p class="narrative">'+escape(scene.body)+'</p><div class="quote"><span>'+escape(scene.speaker)+'</span>'+escape(scene.line)+'</div><div class="choices" role="group" aria-label="あなたの行動">'+choicesOf(state.scene).map(choiceButton).join('')+'</div>'+(state.news?'<p class="broadcast"><span>庁内放送</span>'+escape(state.news)+'</p>':'')+(past.length?'<div class="actions"><button type="button" id="undo">↩ 一つ前の選択を差し戻す</button></div>':'');
+  div.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>choose(Number(btn.dataset.choice))));
+  if(past.length)el('undo').onclick=undo;
+  renderHeader();renderCollection();if(focus)el('scene-title').focus();
+}
+function visit(id){
+  if(!allScenes[id])throw new Error('Unknown scene '+id);
+  state.scene=id;if(id==='certify')state.approved=true;
+  showScene(true);
+}
+function choose(i){
+  if(state.end)return;
+  const ch=choicesOf(state.scene)[i];
+  if(!ch||(ch[5]?.need&&!save.ends.includes(ch[5].need)))return;
+  past.push(JSON.stringify(state));
+  state.time+=ch[2];state.count++;state.log.push({t:state.time,label:ch[0]});
+  if(extra){const lines=extra.broadcasts.filter(b=>b!==state.news);state.news=lines[Math.floor(Math.random()*lines.length)]}
+  globalThis.KaiseiSound?.('paper');
+  unlock(ch[4]);
+  const dest=resolve(ch[3]);
+  if(dest.endsWith('_end'))finish(dest.slice(0,-4));else visit(dest);
+}
+function resolve(dest,{time,approved}=state){
+  if(dest==='time_end')return time<=17*60+15?'perfect_end':'train_end';
+  if(dest==='drink_end')return approved?'perfect_end':'unofficial_end';
+  return dest;
+}
+function undo(){
+  if(!past.length)return;
+  state=JSON.parse(past.pop());save.stats.undo++;persist();
+  showScene(true);announce('一つ前の選択に戻りました');
+}
+function finish(id){
+  const result=allEndings[id];if(!result)throw new Error(id);
+  const book=bookOf();state.end=id;state.scene=null;
+  const fresh=keepEnding(id);
+  el('hero-img').src=ART[result.art];el('location').textContent='年末退庁対策本部・結果通知';
+  el('scene').innerHTML='<div class="chapter">業務終了通知　'+result.code+(fresh&&extra?'<span class="tag">新しい結末・窓が一つ消えた</span>':'')+'</div><h2 id="scene-title" tabindex="-1">'+escape(result.name)+'</h2><div class="end-body"><p class="narrative">'+escape(result.text)+'</p><div class="quote"><span>王国民</span>'+escape(result.line)+'</div>'+reportCard(result,[['案件番号',caseNumber(book.prefix)],['業務終了時刻',showTime(state.time)],['追加で発生した業務',state.count+'件（本人申告）'],['本日入手した文書',state.docs.length+'件'],['結果',result.name],['麦酒の状況',result.beer],['職員の感情','無']],book.unit+'特別業務　実施報告書')+'<div class="actions"><button type="button" class="primary" id="again">もう一度、'+(state.book==='newyear'?'一月四日を迎える':'退庁に挑む')+'</button>'+(past.length?'<button type="button" id="undo">↩ 直前の選択に戻る</button>':'')+'<button type="button" id="copy">報告書をコピー</button><button type="button" id="download">報告書を保存</button>'+(extra?'<button type="button" id="image">画像で保存</button>':'')+'<button type="button" id="print">印刷</button>'+(extra?'<a class="button" href="#ichiran">業務一覧へ</a>':'')+'</div></div>';
+  el('again').onclick=()=>start(true,state.book);
+  if(past.length)el('undo').onclick=undo;
+  wireReport({text:reportText,file:'チベスナ王国-'+book.unit+'業務報告-'+result.code,image:()=>({title:book.unit+'特別業務　実施報告書',result,rows:[['業務終了時刻',showTime(state.time)],['追加で発生した業務',state.count+'件'],['麦酒の状況',result.beer]]})});
+  globalThis.KaiseiSound?.('stamp');
+  renderHeader();renderCollection();announce('結末 '+result.name);el('scene-title').focus();
+  globalThis.KaiseiAfterEnding?.(fresh);
+}
+function reportCard(result,rows,title){
+  return '<section class="report" id="report"><h3>'+escape(title)+'</h3><dl>'+rows.map(([k,v])=>'<dt>'+escape(k)+'</dt><dd>'+escape(v)+'</dd>').join('')+'</dl><div class="sign"><span class="tiny">チベスナ王国 年末退庁対策本部<br>決裁担当：無表情</span><span class="seal">'+escape(result.stamp)+'</span></div></section>';
+}
+function wireReport({text,file,image}){
+  el('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(text());el('copy').textContent='コピー済み'}
+    catch{const ta=document.createElement('textarea');ta.value=text();document.body.append(ta);ta.select();document.execCommand('copy');ta.remove()}
+    announce('報告書をコピーしました');
+  };
+  el('download').onclick=()=>{saveBlob(new Blob([text()],{type:'text/plain;charset=UTF-8'}),file+'.txt');announce('報告書を保存しました')};
+  if(extra)el('image').onclick=()=>globalThis.KaiseiCertificate(image(),file+'.png');
+  el('print').onclick=()=>window.print();
+}
+function saveBlob(blob,name){
+  const a=document.createElement('a'),url=URL.createObjectURL(blob);
+  a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function reportText(){
+  const result=allEndings[state.end],book=bookOf();
+  return 'チベスナ王国 年末退庁対策本部\n'+book.unit+'特別業務 実施報告書\n\n案件番号：'+caseNumber(book.prefix)+'\n業務終了時刻：'+showTime(state.time)+'\n追加業務：'+state.count+'件\n入手文書：'+state.docs.length+'件\n結果：'+result.name+'\n麦酒の状況：'+result.beer+'\n感情：無\n\n'+result.text+'\n\n【業務日誌】\n'+state.log.map(l=>showTime(l.t)+' '+l.label).join('\n')+'\n\n【'+result.stamp+'】\n決裁担当：無表情';
+}
+function start(focus=false,book='leave'){
+  past=[];
+  const b=extra?.books[book]??BASE_BOOK;
+  state={book,time:b.time,count:0,approved:false,docs:[],log:[{t:b.time,label:b.first}],scene:b.start,end:null,news:''};
+  showScene(focus);
+}
+function setTab(t,focus=false){
+  tab=t;
+  for(const b of document.querySelectorAll('[data-tab]')){const active=b.dataset.tab===t;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;if(active&&focus)b.focus()}
+  el('collection-panel').setAttribute('aria-labelledby','t-'+t);renderCollection();
+}
+const COLLECTIONS={
+  end:()=>Object.entries(allEndings).sort((a,b)=>'EYWNF'.indexOf(a[1].code[0])-'EYWNF'.indexOf(b[1].code[0])||a[1].code.localeCompare(b[1].code)).map(([k,v])=>save.ends.includes(k)
+    ?'<details class="collect"><summary><small>'+v.code+'｜記録済み</small><b>'+escape(v.name)+'</b><span class="seal">'+escape(v.stamp)+'</span></summary><p class="file-text">'+escape(v.text)+'</p></details>'
+    :'<div class="collect locked"><small>'+v.code+'</small><b>未発見の結末</b><span class="tiny">'+escape(extra?'手がかり：'+extra.hints[k]:'次の退庁で探索可能')+'</span></div>').join(''),
+  doc:()=>Object.entries(allDocs).map(([k,v])=>save.docs.includes(k)
+    ?'<details class="collect"><summary><small>'+escape(v.code)+'</small><b>'+escape(v.name)+'</b></summary><p class="file-text">'+escape(v.body)+'</p></details>'
+    :'<div class="collect locked"><small>'+escape(v.code)+'</small><b>未回収文書</b></div>').join(''),
+  medal:()=>{const got=medalsGot();return (extra?.medals??[]).map(m=>'<div class="collect'+(got.has(m.id)?'':' locked')+'"><small>'+(got.has(m.id)?'受章済み':'未受章')+'</small><b>'+escape(m.name)+'</b><span class="tiny">'+escape(m.text)+'</span></div>').join('')},
+};
+function medalsGot(){
+  const seen=save.ends.filter(e=>allEndings[e]);
+  const facts={ends:seen,docs:save.docs.filter(d=>allDocs[d]),stats:save.stats,kinds:new Set(seen.map(e=>allEndings[e].code[0])),beers:seen.filter(e=>allEndings[e].art==='beer').length};
+  return new Set((extra?.medals??[]).filter(m=>m.when(facts)).map(m=>m.id));
+}
+function renderCollection(){
+  const count=(ids,all)=>ids.filter(i=>all[i]).length+'/'+Object.keys(all).length;
+  el('totals').textContent='結末 '+count(save.ends,allEndings)+' ・文書 '+count(save.docs,allDocs)+(extra?' ・表彰 '+medalsGot().size+'/'+extra.medals.length:'');
+  el('collection-panel').innerHTML=COLLECTIONS[tab]();
+}
+function theme(){
+  document.documentElement.dataset.theme=save.theme;el('theme').textContent=save.theme==='dark'?'☀ ライト':'☾ ダーク';
+  document.body.classList.toggle('motion-off',!save.motion);el('motion').textContent='演出：'+(save.motion?'ON':'OFF');el('motion').setAttribute('aria-pressed',String(save.motion));
+}
+el('theme').onclick=()=>{save.theme=save.theme==='dark'?'light':'dark';theme();persist()};
+el('motion').onclick=()=>{save.motion=!save.motion;theme();persist()};
+el('restart').onclick=()=>{if(state.count===0||state.end||confirm('今回の業務を最初からやり直しますか？ 発見済みの記録は残ります。'))start(true,state.book)};
+el('go-files').onclick=()=>{setTab('doc',true);el('collection').scrollIntoView({block:'start',behavior:'auto'})};
+el('clear').onclick=()=>{if(confirm('保存した全結末・文書・成績の記録を消去しますか？')){save.ends=[];save.docs=[];save.runs=0;save.stats={...EMPTY_STATS};save.finale=false;persist();renderCollection();globalThis.KaiseiAfterEnding?.(false);announce('保管庫の記録を消去しました')}};
+const tabButtons=[...document.querySelectorAll('[data-tab]')];
+tabButtons.forEach((b,i)=>{
+  b.addEventListener('click',()=>setTab(b.dataset.tab));
+  b.addEventListener('keydown',e=>{
+    const to={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabButtons.length-1}[e.key];
+    if(to===undefined)return;
+    e.preventDefault();setTab(tabButtons.at(to%tabButtons.length).dataset.tab,true);
+  });
+});
 theme();start();
-window.__tibesunaDebug={scenes,endings,docs,getState:()=>state,choose,start};
-</script></body></html>
+window.__tibesunaDebug={scenes,endings,docs,getState:()=>state,choose,start,undo,choicesOf,resolve,allScenes,allEndings,allDocs};
+window.TibesunaDesk={el,save,medalsGot,persist,announce,escape,keepDoc,keepEnding,caseNumber,reportCard,wireReport,saveBlob,start,allEndings,allDocs,renderCollection,setTab,getState:()=>state};
+</script>
+<script src="/leave-office/modes.js"></script>
+</body></html>
