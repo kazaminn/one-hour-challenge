@@ -111,7 +111,7 @@ a.work:hover{background:var(--card);border-color:var(--accent)}
 .novel>p,.lines>p{font-size:1.09rem;line-height:2;margin-bottom:1rem}
 .novel>.where{float:right;margin:0;font-size:.9rem;line-height:1.75;color:var(--muted)}
 .novel .work-scene{max-width:none}
-.novel img.work-scene{aspect-ratio:2.2;object-position:50% 40%}
+.novel img.work-scene{aspect-ratio:3/2;object-fit:contain}
 .night{aspect-ratio:auto;background:none;border:0}
 .novel .paper{margin:0 0 1.2rem}
 .paper-title{font-size:1.25rem;font-weight:700;line-height:1.6}
@@ -157,8 +157,14 @@ a.work:hover{background:var(--card);border-color:var(--accent)}
   :is(#stats,.panel>.stats){width:100%;flex-wrap:wrap;gap:.35rem}:is(#stats,.panel>.stats) .stat{min-width:0;flex:1 1 4.5rem}
   .face{padding:.35rem}
   .novel>.where{float:none}
-  .say .portrait{width:3rem}
-  .say .quote.mine{margin-left:2.5rem}
+  /* Portrait dialogue and documents must still reflow at 200% zoom. */
+  .say{flex-wrap:wrap;gap:.45rem}
+  .say .portrait{width:3rem;max-width:100%}
+  .say .quote{flex:1 1 min(100%,12rem);overflow-wrap:anywhere}
+  .say .quote.mine{margin-left:min(2.5rem,12%)}
+  .novel .paper dl{grid-template-columns:minmax(0,1fr);gap:.2rem}
+  .novel .paper dl>dd{margin-bottom:.5rem}
+  .novel .paper{overflow-wrap:anywhere}
 }
 @media(min-height:640px) and (max-width:820px){.verdicts{position:sticky;bottom:0;background:var(--panel);padding:.6rem 0;margin-bottom:-.6rem;z-index:3}}
 @media print{.work-art,.work-scene,#hub,#mode .chapter,.orders,.marks,.clue,.broadcast{display:none!important}.panel{border:0;box-shadow:none;background:#fff;padding:0}}

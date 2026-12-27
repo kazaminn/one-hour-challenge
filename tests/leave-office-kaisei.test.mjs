@@ -262,9 +262,9 @@ test('窓のSVGは、結末と同じ数の窓を描く', () => {
 });
 
 
-test('業務一覧と導入：全八枚の挿絵が存在し、新規四業務に対応している', () => {
+test('業務一覧と導入：全十六枚の挿絵が存在し、五業務に対応している', () => {
   const g = boot({ withModes: true });
-  assert.equal(Object.keys(g.game.art).length, 8);
+  assert.equal(Object.keys(g.game.art).length, 16);
   for (const url of Object.values(g.game.art)) {
     const image = fs.readFileSync(new URL(`../public${url}`, import.meta.url));
     assert.equal(image.subarray(0, 4).toString(), 'RIFF', url);
@@ -330,4 +330,26 @@ test('本編：読みかけの場所から再開し、記録が壊れていて�
   g.navigate('monogatari');
   assert.ok(!g.html('mode').includes('data-key="resume"'));
   assert.ok(g.html('mode').includes('data-key="new"'));
+});
+
+
+test('新規挿絵：本編の事件と寄り道の挿絵に使われ、窓の情報や麦酒判定は残る', () => {
+  const { S, game } = boot();
+  const scenes = {
+    c2b: 'potato', c4a: 'audit', c5a: 'corridor', c6b: 'keeper',
+    c7a: 'switch', c7d: 'feast', c8a: 'epilogue',
+  };
+  for (const [id, art] of Object.entries(scenes)) assert.equal(S.scenes[id].art, art);
+  assert.equal(game.allScenes.k_pantry.art, 'coffee');
+  assert.equal(game.allEndings.coffee.art, 'coffee');
+  assert.equal(game.allEndings.imo.art, 'potato');
+  assert.equal(game.allEndings.audit.art, 'audit');
+  assert.equal(game.allEndings.audit_home.art, 'beer');
+  for (const id of ['c1leave', 'c6a', 'c7b']) {
+    assert.equal(S.scenes[id].lit.length, 50);
+    assert.ok(S.scenes[id].alt);
+    assert.equal(S.scenes[id].art, undefined);
+  }
+  assert.equal(S.scenes.c1leave.lit.filter(Boolean).length, 1);
+  assert.equal(S.scenes.c7b.lit.filter(Boolean).length, 0);
 });
