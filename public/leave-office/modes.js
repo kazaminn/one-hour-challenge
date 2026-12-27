@@ -20,6 +20,8 @@
     `<button type="button" class="choice" data-key="${key}"><span class="ordinal" aria-hidden="true">${i + 1}</span><span class="desc"><b>${label}</b>${note ? `<small>${note}</small>` : ''}</span></button>`).join('');
   const stat = (label, value) => `<div class="stat"><small>${label}</small><b>${value}</b></div>`;
   const head = (chapter, title) => `<div class="chapter">${chapter}</div><h2 tabindex="-1">${title}</h2>`;
+  // Illustrations are decorative: adjacent work titles and text convey the information.
+  const illustration = (name, className = 'work-scene') => `<img class="${className}" src="${T.art[name]}" alt="" decoding="async"${className === 'work-art' ? ' loading="lazy"' : ''}>`;
 
   // ── 音 ── 既定は切。入れた人にだけ鳴らす。
   let audio;
@@ -139,7 +141,7 @@
     const fresh = T.keepEnding(id);
     const all = [['案件番号', T.caseNumber('年特-2026-')], ...rows, ['結果', result.name], ['麦酒の状況', result.beer], ['職員の感情', '無']];
     mode.innerHTML = `<div class="panel">${head(`${chapter}　${result.code}${fresh ? '<span class="tag">新しい結末・窓が一つ消えた</span>' : ''}`, escape(result.name))}
-      <div class="end-body"><p class="narrative">${escape(result.text)}</p><div class="quote"><span>王国民</span>${escape(result.line)}</div>
+      <div class="end-body">${illustration(result.art)}<p class="narrative">${escape(result.text)}</p><div class="quote"><span>王国民</span>${escape(result.line)}</div>
       ${note}${T.reportCard(result, all, title)}
       <div class="actions"><button type="button" class="primary" id="again">もう一度</button><button type="button" id="copy">報告書をコピー</button><button type="button" id="download">報告書を保存</button><button type="button" id="image">画像で保存</button><button type="button" id="print">印刷</button><a class="button" href="#ichiran">業務一覧へ</a></div></div></div>`;
     el('again').onclick = again;
@@ -159,6 +161,7 @@
   const deskMenu = () => {
     const done = save.stats.dailyDate === today();
     mode.innerHTML = `<div class="panel">${head('第二号業務', '窓口を、閉めさせてください。')}
+      ${illustration('counter')}
       <div class="counter"><div class="portrait">${fox({ look: 1, trait: '眼鏡' })}</div><div class="quote"><span>前任者の引継ぎメモ</span>「書類を見て、規程を見て、判を押す。それだけです。規程は、増えます。」</div></div>
       <p class="narrative">持ち込まれた書類を「受理」「差戻し」「よそへ回す」に分ける仕事です。規程は四件ごとに改正され、新しい規程ほど強くなります。間違えると始末書。三枚で、窓口ごと反省します。\n制限時間はありません。</p>
       <div class="choices" role="group" aria-label="受付の種類">
@@ -257,6 +260,7 @@
   // ── 昼寝 ──
   const napMenu = () => {
     mode.innerHTML = `<div class="panel">${head('第三号業務', '昼寝を、させてください。')}
+      ${illustration('nap')}
       <div class="counter"><div class="portrait">${fox({ asleep: true, look: 2 })}</div><div class="quote"><span>昼寝課</span>「休憩は六十分です。寝る場所は、各自でご用意ください。」</div></div>
       <p class="narrative">場所を選び、「あと五分」を何回言えるかの勝負です。起きて移動すれば、そこまでの昼寝が記録されます。物音が二回で目が覚め、その場所のぶんは記録されません。課長に二度見つかると、異動です。\n次に何が起きるかの割合は、いつも画面に出ています。</p>
       <div class="choices">${buttons([['go', '休憩に入る', save.stats.nap ? `最高記録 ${save.stats.nap}分` : 'まだ、誰も寝ていない。']])}</div></div>`;
@@ -325,6 +329,7 @@
   // ── 顔色 ──
   const faceMenu = () => {
     mode.innerHTML = `<div class="panel">${head('第四号業務', '顔色を、うかがわせてください。')}
+      ${illustration('faces')}
       <div class="counter"><div class="portrait">${fox({ look: 3 })}</div><div class="quote"><span>表情計測係</span>「こちらが、満面の笑みです。」</div></div>
       <p class="narrative">王国民の表情は、ほとんど変わりません。変わるのは、〇コンマ数ミリです。四名の中から、言われた気持ちの一名を見つけてください。全八問。\n見た目で難しければ「計測値を表示」を押すと、数字でも見分けられます。</p>
       <div class="choices">${buttons([['go', '計測を始める', save.stats.faces ? `最高 ${save.stats.faces}/8問` : '']])}</div></div>`;
@@ -383,11 +388,11 @@
 
   // ── 業務一覧 ──
   const WORKS = [
-    { hash: 'honpen', kind: 'E', no: '第一号業務', title: '退庁させてください。', text: '最後の出勤日、最後の封筒。改正で、寄り道が増えました。', face: { look: 0 } },
-    { hash: 'madoguchi', kind: 'W', no: '第二号業務', title: '窓口を、閉めさせてください。', text: '増えていく規程を見ながら、書類をさばく。', face: { look: 1, trait: '眼鏡' } },
-    { hash: 'hirune', kind: 'N', no: '第三号業務', title: '昼寝を、させてください。', text: '休憩六十分。「あと五分」を何回言えるか。', face: { look: 2, asleep: true } },
-    { hash: 'kaoiro', kind: 'F', no: '第四号業務', title: '顔色を、うかがわせてください。', text: '全員、無表情。一人だけ、怒っている。', face: { look: 3 } },
-    { hash: 'shigotohajime', kind: 'Y', no: '第五号業務', title: '登庁したくありません。', text: '一月四日の朝。去年の結末が、机の上で待っている。', face: { look: 4, trait: 'マフラー' }, locked: () => !save.ends.some((e) => T.allEndings[e]?.code[0] === 'E') },
+    { hash: 'honpen', kind: 'E', no: '第一号業務', title: '退庁させてください。', text: '最後の出勤日、最後の封筒。改正で、寄り道が増えました。', art: 'office' },
+    { hash: 'madoguchi', kind: 'W', no: '第二号業務', title: '窓口を、閉めさせてください。', text: '増えていく規程を見ながら、書類をさばく。', art: 'counter' },
+    { hash: 'hirune', kind: 'N', no: '第三号業務', title: '昼寝を、させてください。', text: '休憩六十分。「あと五分」を何回言えるか。', art: 'nap' },
+    { hash: 'kaoiro', kind: 'F', no: '第四号業務', title: '顔色を、うかがわせてください。', text: '全員、無表情。一人だけ、怒っている。', art: 'faces' },
+    { hash: 'shigotohajime', kind: 'Y', no: '第五号業務', title: '登庁したくありません。', text: '一月四日の朝。去年の結末が、机の上で待っている。', art: 'newyear', locked: () => !save.ends.some((e) => T.allEndings[e]?.code[0] === 'E') },
   ];
   const showHub = () => {
     const n = seen();
@@ -404,7 +409,7 @@
         ${done ? `<div class="quote"><span>課長</span>${escape(K.finale.line)}</div>` : ''}
         <div class="stats">${stat('消灯', `${n}/${TOTAL}`)}${stat('現在の役職', L.rankOf(n))}${next ? stat('次の辞令まで', `あと${next[0] - n}`) : ''}</div></div></div>
       <ul class="works">${WORKS.map((w) => {
-        const inner = `<div class="portrait">${fox(w.face)}</div><div><small>${w.no}　結末 ${progress(w.kind)}</small><h3>${w.title}</h3>`;
+        const inner = `${illustration(w.art, 'work-art')}<div><small>${w.no}　結末 ${progress(w.kind)}</small><h3>${w.title}</h3>`;
         return w.locked?.()
           ? `<li class="work locked">${inner}<p>第一号業務の結末を、一つ見ると始まります。</p></div></li>`
           : `<li><a class="work" href="#${w.hash}">${inner}<p>${w.text}</p></div></a></li>`;
