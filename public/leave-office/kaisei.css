@@ -44,13 +44,14 @@ body:not([data-view=main]) #restart{display:none}
 .office{display:block;width:100%;height:auto;border-radius:.7rem;border:1px solid var(--line)}
 .works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.8rem}
 .works>li{display:flex}
-.work{display:flex;align-items:center;gap:1rem;width:100%;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:.9rem;background:var(--panel);padding:.9rem 1.1rem;transition:background .15s,border-color .15s}
+.work{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;width:100%;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:.9rem;background:var(--panel);padding:.9rem 1.1rem;transition:background .15s,border-color .15s}
 a.work:hover{background:var(--card);border-color:var(--accent)}
-.work .portrait{width:5.4rem}
+.work-art{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:.55rem;background:var(--card)}
+.work-scene{display:block;width:100%;max-width:42rem;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:.7rem;background:var(--card);margin:0 auto 1rem}
 .work small{color:var(--accent);font-weight:700}
 .work p{color:var(--muted);font-size:.97rem;margin-top:.2rem}
 .work.locked{border-style:dashed}
-.work.locked .portrait{filter:grayscale(1);opacity:.5}
+.work.locked .work-art{filter:grayscale(1);opacity:.5}
 
 .desk-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.1rem;align-items:start}
 .desk .counter .quote{margin:.4rem 0}
@@ -120,8 +121,12 @@ a.work:hover{background:var(--card);border-color:var(--accent)}
   .paper{padding:.8rem .9rem}
   .paper h3{font-size:1.15rem}
   .verdicts .choice{padding:.7rem .3rem;gap:.35rem;font-size:1rem}
-  :is(#stats,.panel>.stats){flex-wrap:nowrap;gap:.35rem}:is(#stats,.panel>.stats) .stat{min-width:0;flex:1}
+  /* Keep text and portraits readable even when browser text is enlarged. */
+  .counter{flex-wrap:wrap}
+  .counter>.portrait{max-width:100%}
+  .counter>.quote,.counter>.narrative,.counter>div:last-child{flex:1 1 min(100%,12rem)}
+  :is(#stats,.panel>.stats){width:100%;flex-wrap:wrap;gap:.35rem}:is(#stats,.panel>.stats) .stat{min-width:0;flex:1 1 4.5rem}
   .face{padding:.35rem}
 }
 @media(min-height:640px) and (max-width:820px){.verdicts{position:sticky;bottom:0;background:var(--panel);padding:.6rem 0;margin-bottom:-.6rem;z-index:3}}
-@media print{#hub,#mode .chapter,.orders,.marks,.clue,.broadcast{display:none!important}.panel{border:0;box-shadow:none;background:#fff;padding:0}}
+@media print{.work-art,.work-scene,#hub,#mode .chapter,.orders,.marks,.clue,.broadcast{display:none!important}.panel{border:0;box-shadow:none;background:#fff;padding:0}}

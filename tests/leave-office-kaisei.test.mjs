@@ -7,11 +7,11 @@ const read = (name) => fs.readFileSync(new URL(`../public/leave-office/${name}`,
 const html = read('index.html');
 const inline = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
-const boot = () => {
+const boot = ({ withModes = false } = {}) => {
   const elements = new Map();
   const make = (id) => ({
     id, innerHTML: '', textContent: '', dataset: {}, classList: { toggle() {} }, setAttribute() {}, focus() {},
-    querySelectorAll: () => [], addEventListener() {},
+    querySelectorAll: () => [], querySelector: () => make('child'), addEventListener() {},
   });
   const document = {
     documentElement: make('html'), body: make('body'), querySelectorAll: () => [], createElement: make,
@@ -21,12 +21,17 @@ const boot = () => {
     },
   };
   const storage = {};
+  const location = { hash: '' };
+  const listeners = {};
   const context = vm.createContext({
     document, localStorage: { getItem: (k) => storage[k] ?? null, setItem: (k, v) => { storage[k] = v; } },
-    window: {}, confirm: () => true, console,
+    window: { addEventListener: (name, fn) => { listeners[name] = fn; }, scrollTo() {} }, location, confirm: () => true, console,
   });
   for (const code of [read('logic.js'), read('content.js'), read('art.js'), inline]) vm.runInContext(code, context);
+  if (withModes) vm.runInContext(read('modes.js'), context);
   return {
+    navigate: (hash) => { location.hash = '#' + hash; listeners.hashchange(); },
+    element: (id) => document.getElementById(id),
     L: context.KaiseiLogic, K: context.Kaisei, art: context.KaiseiArt, game: context.window.__tibesunaDebug,
     desk: context.window.TibesunaDesk, html: (id) => document.getElementById(id).innerHTML,
   };
@@ -124,9 +129,12 @@ test('文章のデータに欠けがない', () => {
       if (c[5]) assert.ok(BASE.includes(c[5].need), `${id}: ${c[5].need}`);
       assert.ok(Number.isInteger(c[2]) && c[2] >= 0);
     }
-    assert.ok(['office', 'train', 'beer', 'library'].includes(scene.art));
+    assert.ok(Object.hasOwn(game.art, scene.art), `${id}: ${scene.art}`);
   }
-  for (const e of Object.values(game.allEndings)) for (const k of ['name', 'stamp', 'text', 'line', 'beer', 'art']) assert.ok(e[k], `${e.code}: ${k}`);
+  for (const e of Object.values(game.allEndings)) {
+    for (const k of ['name', 'stamp', 'text', 'line', 'beer', 'art']) assert.ok(e[k], `${e.code}: ${k}`);
+    assert.ok(Object.hasOwn(game.art, e.art), `${e.code}: ${e.art}`);
+  }
 });
 
 const playDesk = (L, K, mode, seed, choose) => {
@@ -251,4 +259,29 @@ test('窓のSVGは、結末と同じ数の窓を描く', () => {
   const svg = art.office(Array.from({ length: 50 }, (_, i) => i >= 20));
   assert.equal(svg.match(/#f3c566/g).length, 30);
   assert.equal(svg.match(/fill="#16202a"/g).length, 20);
+});
+
+
+test('業務一覧と導入：全八枚の挿絵が存在し、新規四業務に対応している', () => {
+  const g = boot({ withModes: true });
+  assert.equal(Object.keys(g.game.art).length, 8);
+  for (const url of Object.values(g.game.art)) {
+    const image = fs.readFileSync(new URL(`../public${url}`, import.meta.url));
+    assert.equal(image.subarray(0, 4).toString(), 'RIFF', url);
+    assert.equal(image.subarray(8, 12).toString(), 'WEBP', url);
+  }
+  const hub = g.html('hub');
+  // The five cards are distinct; the locked work remains non-interactive.
+  assert.equal((hub.match(/class="work-art"/g) ?? []).length, 5);
+  for (const art of ['office', 'counter', 'nap', 'faces', 'newyear']) assert.ok(hub.includes(g.game.art[art]));
+  assert.ok(hub.includes('class="work locked"'));
+  assert.ok(!hub.includes('href="#shigotohajime"'));
+  assert.equal((hub.match(/#f3c566/g) ?? []).length, 50);
+  for (const [hash, art] of [['madoguchi', 'counter'], ['hirune', 'nap'], ['kaoiro', 'faces']]) {
+    g.navigate(hash);
+    assert.ok(g.html('mode').includes(`class="work-scene" src="${g.game.art[art]}" alt=""`));
+  }
+  g.desk.save.ends.push('perfect');
+  g.navigate('shigotohajime');
+  assert.equal(g.element('hero-img').src, g.game.art.newyear);
 });

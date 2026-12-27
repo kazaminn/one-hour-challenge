@@ -49,7 +49,8 @@ h1,h2,h3,p{margin:0}small{font-size:.85rem}h2{font-size:clamp(1.35rem,3vw,2rem);
 <script src="/leave-office/art.js"></script>
 <script>
 'use strict';
-const ART={office:'/leave-office/art/office.webp',train:'/leave-office/art/station.webp',beer:'/leave-office/art/beer.webp',library:'/leave-office/art/library.webp'};
+const ART={office:'/leave-office/art/office.webp',train:'/leave-office/art/station.webp',beer:'/leave-office/art/beer.webp',library:'/leave-office/art/library.webp',
+  counter:'/leave-office/art/counter.webp',nap:'/leave-office/art/nap.webp',faces:'/leave-office/art/faces.webp',newyear:'/leave-office/art/newyear.webp'};
 const docs={
  d1:{code:'年退様式 第01号',name:'年末閉庁確認書',body:'閉庁の確認は、閉庁を確認したことを確認する者による確認を経て、確認済みとする。なお、閉庁している庁舎においては確認を受け付けない。'},
  d2:{code:'印章様式 第04号',name:'公印使用申請書',body:'公印を使用する場合は公印使用申請書に公印を押印すること。押印前の申請書は未申請とする。'},
@@ -276,8 +277,8 @@ tabButtons.forEach((b,i)=>{
   });
 });
 theme();start();
-window.__tibesunaDebug={scenes,endings,docs,getState:()=>state,choose,start,undo,choicesOf,resolve,allScenes,allEndings,allDocs};
-window.TibesunaDesk={el,save,medalsGot,persist,announce,escape,keepDoc,keepEnding,caseNumber,reportCard,wireReport,saveBlob,start,allEndings,allDocs,renderCollection,setTab,getState:()=>state};
+window.__tibesunaDebug={art:ART,scenes,endings,docs,getState:()=>state,choose,start,undo,choicesOf,resolve,allScenes,allEndings,allDocs};
+window.TibesunaDesk={art:ART,el,save,medalsGot,persist,announce,escape,keepDoc,keepEnding,caseNumber,reportCard,wireReport,saveBlob,start,allEndings,allDocs,renderCollection,setTab,getState:()=>state};
 </script>
 <script src="/leave-office/modes.js"></script>
 </body></html>
