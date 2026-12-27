@@ -212,16 +212,18 @@
 
     const press = (verdict) => {
       const r = L.stamp(s, verdict);
-      marks.push(r.ok ? '○' : '×');
+      marks.push(r.ok ? '◯' : '✕');
       const why = r.rule ? `${article(r.rule)}「${r.rule.text}」` : 'どの規程にも当てはまらない書類';
       last = r.ok
-        ? `<p class="ok"><b>○ 適正</b>　${verdict}。${pickAny(K.desk.thanks[verdict])}</p>`
-        : `<p class="ng"><b>× 始末書</b>　正しくは「${r.expected}」。${why}でした。</p>`;
+        ? `<p class="ok"><b>◯ 適正</b>　${verdict}。${pickAny(K.desk.thanks[verdict])}</p>`
+        : `<p class="ng"><b>✕ 始末書</b>　正しくは「${r.expected}」。${why}でした。</p>`;
       play(r.ok ? 'stamp' : 'bad');
       if (!r.ok) T.keepDoc('d20');
       if (s.wave >= 4) T.keepDoc('d19');
       if (s.over) return finishDesk(kind, s, marks);
       paint();
+      // 規程まで読み進めた位置のままだと、次の書類が画面の上に隠れる。
+      if (el('desk-last').getBoundingClientRect().top < 0) el('desk-last').scrollIntoView({ block: 'start' });
       const outcome = r.ok ? '適正。' : `始末書。正しくは${r.expected}。${why}。`;
       if (s.notice) el('notice-title').focus();
       announce(s.notice ? `${outcome}規程が改正されました。` : `${outcome}次の書類、${s.doc.subject}。`);
@@ -361,7 +363,7 @@
         b.querySelector('.measure').hidden = false;
         b.querySelector('.face-no').textContent = `${n + 1}番　${f.id ? K.faces.emotions[f.id].word : '平常'}`;
       });
-      el('face-feedback').innerHTML = `<p class="${r.ok ? 'ok' : 'ng'}"><b>${r.ok ? '○' : '×'}</b>　${text}</p>`;
+      el('face-feedback').innerHTML = `<p class="${r.ok ? 'ok' : 'ng'}"><b>${r.ok ? '◯' : '✕'}</b>　${text}</p>`;
       el('measure').parentElement.innerHTML = `<button type="button" class="primary" id="face-next">${s.over ? '結果を見る' : '次の問題へ'}</button>`;
       el('face-next').onclick = () => {
         if (!s.over) return ask();

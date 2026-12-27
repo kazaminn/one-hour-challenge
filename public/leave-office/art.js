@@ -46,7 +46,7 @@ globalThis.KaiseiArt = (() => {
       <path d="M87 134 Q100 126 113 134 Q110 147 100 149 Q90 147 87 134Z" fill="${INK}"/><path d="M95 134 Q100 131 104 134" stroke="#8d7a6c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
       <path d="M100 149V158M78 ${160 - m} Q90 ${160 + m * 0.4} 100 158 Q110 ${160 + m * 0.4} 122 ${160 - m}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
       ${TRAITS[trait] ?? ''}
-      ${asleep ? `<g fill="currentColor" font-family="serif" font-weight="700"><text x="160" y="44" font-size="26">z</text><text x="178" y="24" font-size="18">z</text></g>` : ''}
+      ${asleep ? `<g fill="currentColor" font-family="serif" font-weight="700"><text x="168" y="66" font-size="28">z</text><text x="184" y="44" font-size="20">z</text></g>` : ''}
     </svg>`;
   };
 
