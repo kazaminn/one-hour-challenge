@@ -102,7 +102,36 @@ a.work:hover{background:var(--card);border-color:var(--accent)}
 .measure{display:block;font-size:.9rem;color:var(--muted);font-feature-settings:"tnum"}
 .reference{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
 
+/* 本編 */
+.main-story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:1.4rem;border:2px solid var(--gold);margin-bottom:1.1rem}
+.main-story h2{margin:.2rem 0 .4rem}
+.main-story .go{margin-top:1rem;background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:800}
+.main-story .go:hover{filter:brightness(1.06)}
+.novel{max-width:46rem;margin:0 auto}
+.novel>p,.lines>p{font-size:1.09rem;line-height:2;margin-bottom:1rem}
+.novel>.where{float:right;margin:0;font-size:.9rem;line-height:1.75;color:var(--muted)}
+.novel .work-scene{max-width:none}
+.novel img.work-scene{aspect-ratio:2.2;object-position:50% 40%}
+.night{aspect-ratio:auto;background:none;border:0}
+.novel .paper{margin:0 0 1.2rem}
+.paper-title{font-size:1.25rem;font-weight:700;line-height:1.6}
+.paper-title:not(:last-child){border-bottom:2px solid #25353a;padding-bottom:.4rem;margin-bottom:.6rem}
+.novel .paper dl>:last-child{min-height:0}
+.paper-text{white-space:pre-line;line-height:2.1}
+.paper-foot{text-align:right;margin-top:.5rem}
+.say{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:1rem}
+.say .portrait{width:3.8rem}
+.say .quote{flex:1;min-width:0;margin:0}
+.say .quote p+p{margin-top:.5rem}
+.say .quote.mine{border-left:0;border-right:3px solid var(--gold);border-radius:.45rem 0 0 .45rem;margin-left:4.6rem}
+.gauge{margin-bottom:1rem}
+.gauge b{font-feature-settings:"tnum"}
+.novel .choices,.novel .verdicts{margin-top:1.4rem}
+.chapters{margin-top:1.2rem}
+.chapters summary{cursor:pointer;padding:.5rem 0}
+
 @media(max-width:820px){
+  .main-story{grid-template-columns:1fr}
   .hub-top,.desk-grid{grid-template-columns:1fr}
   .lineup{grid-template-columns:1fr 1fr}
   .scene-hero{aspect-ratio:2.1}
@@ -127,6 +156,9 @@ a.work:hover{background:var(--card);border-color:var(--accent)}
   .counter>.quote,.counter>.narrative,.counter>div:last-child{flex:1 1 min(100%,12rem)}
   :is(#stats,.panel>.stats){width:100%;flex-wrap:wrap;gap:.35rem}:is(#stats,.panel>.stats) .stat{min-width:0;flex:1 1 4.5rem}
   .face{padding:.35rem}
+  .novel>.where{float:none}
+  .say .portrait{width:3rem}
+  .say .quote.mine{margin-left:2.5rem}
 }
 @media(min-height:640px) and (max-width:820px){.verdicts{position:sticky;bottom:0;background:var(--panel);padding:.6rem 0;margin-bottom:-.6rem;z-index:3}}
 @media print{.work-art,.work-scene,#hub,#mode .chapter,.orders,.marks,.clue,.broadcast{display:none!important}.panel{border:0;box-shadow:none;background:#fff;padding:0}}

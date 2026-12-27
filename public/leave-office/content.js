@@ -391,7 +391,7 @@ globalThis.Kaisei = (() => {
 
   const medals = [
     { id: 'first', name: '初退庁賞', text: '初めて、どこかにたどり着いた。', when: (s) => s.ends.length >= 1 },
-    { id: 'original', name: '本編修了', text: '年末の本編で、最初からある十一の結末を全部見た。', when: (s) => ['perfect', 'silent', 'meeting', 'file', 'train', 'monarch', 'brewery', 'overtime', 'key', 'report', 'unofficial'].every((e) => s.ends.includes(e)) },
+    { id: 'original', name: '第一号業務、修了', text: '第一号業務で、最初からある十一の結末を全部見た。', when: (s) => ['perfect', 'silent', 'meeting', 'file', 'train', 'monarch', 'brewery', 'overtime', 'key', 'report', 'unofficial'].every((e) => s.ends.includes(e)) },
     { id: 'every', name: '兼務の達人', text: '五つの業務すべてで、結末を見た。', when: (s) => ['E', 'Y', 'W', 'N', 'F'].every((k) => s.kinds.has(k)) },
     { id: 'undo', name: '差し戻しの常連', text: '選択を十回、差し戻した。', when: (s) => s.stats.undo >= 10 },
     { id: 'streak', name: '淡々', text: '窓口で、十件続けて正しくさばいた。', when: (s) => s.stats.streak >= 10 },

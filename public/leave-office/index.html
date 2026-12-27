@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>退庁させてください。｜チベスナ王国・年末特別業務</title>
-<meta name="description" content="仕事が終われば、麦酒が待っている。チベスナ王国の庁舎から退庁する、五つの業務と五十の結末。">
+<meta name="description" content="毎年、仕事納めの日に渡される茶色い封筒。承認欄の四番目は誰なのか。チベスナ王国の庁舎から退庁する物語と、五つの業務と五十の結末。">
 <meta property="og:title" content="退庁させてください。">
-<meta property="og:description" content="仕事が終われば、麦酒が待っている。五つの業務と五十の結末。">
+<meta property="og:description" content="毎年、仕事納めの日に渡される茶色い封筒。承認欄の四番目は、誰なのか。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://one-hour-challenge.vercel.app/leave-office">
 <meta property="og:image" content="https://one-hour-challenge.vercel.app/leave-office/ogp.jpg">
@@ -47,6 +47,7 @@ h1,h2,h3,p{margin:0}small{font-size:.85rem}h2{font-size:clamp(1.35rem,3vw,2rem);
 <script src="/leave-office/logic.js"></script>
 <script src="/leave-office/content.js"></script>
 <script src="/leave-office/art.js"></script>
+<script src="/leave-office/story.js"></script>
 <script>
 'use strict';
 const ART={office:'/leave-office/art/office.webp',train:'/leave-office/art/station.webp',beer:'/leave-office/art/beer.webp',library:'/leave-office/art/library.webp',
@@ -154,7 +155,7 @@ function renderHeader(){
 }
 function choiceButton(ch,i){
   const need=ch[5]?.need;
-  if(need&&!save.ends.includes(need))return '<div class="choice sealed"><span aria-hidden="true" class="ordinal">封</span><span class="desc"><b>封がしてある選択肢</b><small>本編の結末 '+allEndings[need].code+' を見ると開く。手がかり：'+escape(extra.hints[need])+'</small></span></div>';
+  if(need&&!save.ends.includes(need))return '<div class="choice sealed"><span aria-hidden="true" class="ordinal">封</span><span class="desc"><b>封がしてある選択肢</b><small>第一号業務の結末 '+allEndings[need].code+' を見ると開く。手がかり：'+escape(extra.hints[need])+'</small></span></div>';
   const isExtra=i>=allScenes[state.scene].choices.length,unseen=unseenAhead(ch);
   return '<button class="choice" type="button" data-choice="'+i+'"><span aria-hidden="true" class="ordinal">'+(i+1)+'</span><span class="desc"><b>'+(isExtra?'<span class="tag">改正</span>':'')+escape(ch[0])+'</b><small>'+escape(ch[1])+'</small>'+(unseen?'<small class="ahead">この先に未発見の結末 '+unseen+'件</small>':'')+'</span><span class="time">'+(ch[2]?' +'+ch[2]+'分':' 時間加算なし')+'</span></button>';
 }
@@ -266,7 +267,7 @@ el('theme').onclick=()=>{save.theme=save.theme==='dark'?'light':'dark';theme();p
 el('motion').onclick=()=>{save.motion=!save.motion;theme();persist()};
 el('restart').onclick=()=>{if(state.count===0||state.end||confirm('今回の業務を最初からやり直しますか？ 発見済みの記録は残ります。'))start(true,state.book)};
 el('go-files').onclick=()=>{setTab('doc',true);el('collection').scrollIntoView({block:'start',behavior:'auto'})};
-el('clear').onclick=()=>{if(confirm('保存した全結末・文書・成績の記録を消去しますか？')){save.ends=[];save.docs=[];save.runs=0;save.stats={...EMPTY_STATS};save.finale=false;persist();renderCollection();globalThis.KaiseiAfterEnding?.(false);announce('保管庫の記録を消去しました')}};
+el('clear').onclick=()=>{if(confirm('保存した本編の続き・全結末・文書・成績の記録を消去しますか？')){save.ends=[];save.docs=[];save.runs=0;save.stats={...EMPTY_STATS};save.finale=false;save.story=null;persist();renderCollection();globalThis.KaiseiAfterEnding?.(false);announce('保管庫の記録を消去しました')}};
 const tabButtons=[...document.querySelectorAll('[data-tab]')];
 tabButtons.forEach((b,i)=>{
   b.addEventListener('click',()=>setTab(b.dataset.tab));

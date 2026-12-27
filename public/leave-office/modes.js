@@ -1,8 +1,9 @@
 'use strict';
-// 業務一覧と、窓口・昼寝・顔色の画面。物語の進行は index.html、判定は logic.js が受け持つ。
+// 業務一覧と、本編・窓口・昼寝・顔色の画面。物語の進行は index.html、判定は logic.js が受け持つ。
 (() => {
   const L = globalThis.KaiseiLogic;
   const K = globalThis.Kaisei;
+  const S = globalThis.KaiseiStory;
   const { fox, office } = globalThis.KaiseiArt;
   const T = window.TibesunaDesk;
   const { el, escape, announce, persist, save } = T;
@@ -386,9 +387,95 @@
     ask();
   };
 
+  // ── 本編 ── 場面を移るたびに保存するので、途中で閉じても続きから読める。
+  const CHAPTER_NO = ['第一章', '第二章', '第三章', '第四章', '第五章', '第六章', '第七章', '終章'];
+  const NEW_STORY = { at: null, f: {}, past: [], marks: [], done: false };
+  const bookmark = () => {
+    const p = { ...NEW_STORY, ...save.story };
+    return p.at === null || S.scenes[p.at] ? p : { ...NEW_STORY, done: p.done };
+  };
+  const keepStory = (p) => { save.story = p; persist(); };
+  const chapterName = (n) => `${CHAPTER_NO[n]}「${S.chapters[n]}」`;
+  const windows = ({ lit, alt }) => `<div class="work-scene night" role="img" aria-label="${alt}">${office(lit)}</div>`;
+  const sheet = ({ head: top, title, rows = [], text = '', foot = '' }) => `<div class="paper"><div class="paper-head"><span>${top}</span></div><p class="paper-title">${title}</p>
+    ${rows.length ? `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}${text ? `<p class="paper-text">${text}</p>` : ''}${foot ? `<p class="paper-foot">${foot}</p>` : ''}</div>`;
+  const gaugeOf = ({ who, ...face }) => `<div class="counter gauge"><div class="portrait">${fox({ ...S.cast[who], ...face })}</div><p>${who}の計測値<br><b>${measured(face)}</b><br><span class="tiny">平常時は ${measured(L.REST)}</span></p></div>`;
+  const talk = ({ who, said }) => `<div class="say">${S.cast[who] ? `<div class="portrait">${fox(S.cast[who])}</div>` : ''}<div class="quote${who === 'あなた' ? ' mine' : ''}"><span>${who}</span>${said.map((t) => `<p>${t}</p>`).join('')}</div></div>`;
+  const novel = (lines) => {
+    const blocks = [];
+    for (const line of lines) {
+      if (typeof line === 'string') blocks.push(`<p>${line}</p>`);
+      else if (line.paper) blocks.push(sheet(line.paper));
+      else if (line.gauge) blocks.push(gaugeOf(line.gauge));
+      else {
+        const last = blocks.at(-1);
+        if (last?.who === line[0]) last.said.push(line[1]);
+        else blocks.push({ who: line[0], said: [line[1]] });
+      }
+    }
+    return blocks.map((b) => (typeof b === 'string' ? b : talk(b))).join('');
+  };
+  const storyMenu = () => {
+    const p = bookmark();
+    const reading = p.at !== null;
+    const reached = p.marks.map((m, n) => m && ['mark' + n, chapterName(n), 'ここから読み直す。選んだことは、そのときのまま。']).filter(Boolean);
+    mode.innerHTML = `<div class="panel novel">${head('本編', S.title)}${windows(S.scenes.c1leave)}
+      <p>${S.lead}</p><p>${S.note}</p>
+      <div class="choices">${buttons([...(reading ? [['resume', '続きから読む', chapterName(S.scenes[p.at].ch)]] : []), ['new', reading || p.done ? '最初から読む' : '読みはじめる', reading ? '読みかけの続きは、消えます。' : '']])}</div>
+      ${reached.length > 1 ? `<details class="chapters"><summary>章を選ぶ</summary><div class="choices">${buttons(reached)}</div></details>` : ''}</div>`;
+    if (reading) mode.querySelector('[data-key="resume"]').onclick = () => page(p);
+    mode.querySelector('[data-key="new"]').onclick = () => enter({ ...NEW_STORY, done: p.done, marks: p.marks }, S.first);
+    p.marks.forEach((m, n) => {
+      const b = mode.querySelector(`[data-key="mark${n}"]`);
+      if (b) b.onclick = () => page({ ...p, at: m.at, f: m.f, past: [] });
+    });
+  };
+  const enter = (p, to) => {
+    const { ch } = S.scenes[to];
+    const marks = [...p.marks];
+    if (p.at === null || S.scenes[p.at].ch !== ch) marks[ch] = { at: to, f: p.f };
+    page({ ...p, at: to, marks });
+  };
+  const page = (p) => {
+    keepStory(p);
+    const { at, f, past } = p;
+    const s = S.scenes[at];
+    const before = S.scenes[past.at(-1)?.at];
+    const picture = s.lit ? windows(s) : s.art && s.art !== before?.art ? illustration(s.art) : '';
+    const time = typeof s.time === 'function' ? s.time(f) : s.time;
+    mode.innerHTML = `<div class="panel novel"><p class="where">${[time, s.place].filter(Boolean).join('　')}</p>${head(`本編　${chapterName(s.ch)}`, s.title)}${picture}
+      <div class="lines">${novel(s.lines(f))}</div>
+      <div class="${s.verdict ? 'verdicts' : 'choices'}" role="group" aria-label="${s.verdict ? '判定' : 'あなたの行動'}">${buttons(s.choices.map(([label, note], i) => [i, label, s.verdict ? '' : note]))}</div>
+      ${past.length ? '<div class="actions"><button type="button" id="story-back">↩ 一つ前の場面に戻る</button></div>' : ''}</div>`;
+    s.choices.forEach(([, , to, set], i) => {
+      mode.querySelector(`[data-key="${i}"]`).onclick = () => {
+        play(s.verdict ? 'stamp' : 'paper');
+        const next = { ...p, f: { ...f, ...set }, past: [...past, { at, f }] };
+        if (to === S.end) closeStory(next);
+        else enter(next, to);
+      };
+    });
+    if (past.length) el('story-back').onclick = () => page({ ...p, ...past.at(-1), past: past.slice(0, -1) });
+    turnPage();
+  };
+  const closeStory = (p) => {
+    keepStory({ ...NEW_STORY, marks: p.marks, done: true });
+    const c = S.closing;
+    mode.innerHTML = `<div class="panel novel">${head(`本編　${S.title}`, 'おわり')}${windows(c)}${sheet({ head: '庁舎管理 第50号', title: c.title, text: c.text })}
+      <p>お疲れさまでした。</p>
+      <div class="actions"><a class="button" href="#ichiran">業務一覧へ</a><button type="button" id="story-again">章を選んで読み直す</button></div></div>`;
+    el('story-again').onclick = () => { storyMenu(); turnPage(); };
+    play('stamp');
+    turnPage();
+  };
+  const turnPage = () => {
+    focusHeading(mode);
+    window.scrollTo(0, 0);
+  };
+
   // ── 業務一覧 ──
   const WORKS = [
-    { hash: 'honpen', kind: 'E', no: '第一号業務', title: '退庁させてください。', text: '最後の出勤日、最後の封筒。改正で、寄り道が増えました。', art: 'office' },
+    { hash: 'honpen', kind: 'E', no: '第一号業務', title: '退庁させてください。', text: 'もしも、あの日に別の道を選んでいたら。寄り道だらけの二十の結末。', art: 'office' },
     { hash: 'madoguchi', kind: 'W', no: '第二号業務', title: '窓口を、閉めさせてください。', text: '増えていく規程を見ながら、書類をさばく。', art: 'counter' },
     { hash: 'hirune', kind: 'N', no: '第三号業務', title: '昼寝を、させてください。', text: '休憩六十分。「あと五分」を何回言えるか。', art: 'nap' },
     { hash: 'kaoiro', kind: 'F', no: '第四号業務', title: '顔色を、うかがわせてください。', text: '全員、無表情。一人だけ、怒っている。', art: 'faces' },
@@ -403,7 +490,10 @@
       const mine = all.filter(([, v]) => v.code[0] === kind);
       return `${mine.filter(([k]) => save.ends.includes(k)).length}/${mine.length}`;
     };
-    hub.innerHTML = `<div class="panel hub-top"><div class="hub-office" role="img" aria-label="庁舎の窓。${TOTAL}のうち${n}が消灯">${office(all.map(([k]) => !save.ends.includes(k)))}</div>
+    const p = bookmark();
+    const reading = p.at === null ? (p.done ? '読了' : '全八章') : `読みかけ　${chapterName(S.scenes[p.at].ch)}`;
+    hub.innerHTML = `<div class="panel main-story">${illustration('office', 'work-art')}<div><div class="chapter">本編　${reading}</div><h2 tabindex="-1">${S.title}</h2><p>${S.lead}</p><a class="button go" href="#monogatari">${p.at !== null ? '続きを読む' : p.done ? '読み直す' : '読みはじめる'}</a></div></div>
+      <div class="panel hub-top"><div class="hub-office" role="img" aria-label="庁舎の窓。${TOTAL}のうち${n}が消灯">${office(all.map(([k]) => !save.ends.includes(k)))}</div>
       <div><div class="chapter">年末特別業務　大改正</div><h2 tabindex="-1">${done ? K.finale.title : 'まだ、明かりがついている。'}</h2>
         <p class="narrative">${done ? escape(K.finale.text) : `庁舎の窓は${TOTAL}。結末を一つ見つけるたびに、誰かが帰って一つ消えます。どの業務からでも、飲みながらでも、できます。`}</p>
         ${done ? `<div class="quote"><span>課長</span>${escape(K.finale.line)}</div>` : ''}
@@ -420,6 +510,7 @@
   const story = (book) => () => { if (T.getState().book !== book) T.start(false, book); };
   const VIEWS = {
     ichiran: { sub: '最後の出勤日。仕事が終われば、ビールが待っている。', open: showHub, root: hub },
+    monogatari: { sub: S.lead, open: storyMenu, root: mode },
     honpen: { sub: '最後の出勤日。仕事が終われば、ビールが待っている。', open: story('leave'), root: el('main') },
     shigotohajime: { sub: '一月四日。まだ、行かなくてもよいのでは。', open: story('newyear'), root: el('main') },
     madoguchi: { sub: '規程は、増えます。', open: deskMenu, root: mode },
