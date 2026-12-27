@@ -1,0 +1,920 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="1250" viewBox="0 0 1344 1250"><style><![CDATA[.P0{
+.R{color-scheme:dark;--bg:#131b21;--panel:#223036;--card:#19262c;--ink:#f1eadc;--muted:#c8c2b3;--line:#48585b;--accent:#e1bc76;--gold:#a98246;--good:#b9cfac;--red:#e9af99;--shadow:#070b0d88;--hero:linear-gradient(135deg,#251e20,#3b494b)}.R[data-theme=light]{color-scheme:light;--bg:#e9e5dc;--panel:#f8f3e9;--card:#eee8dc;--ink:#25353a;--muted:#4b5656;--line:#a4a29a;--accent:#755323;--gold:#a17a3e;--good:#365e38;--red:#8f3c2c;--shadow:#493c2620}
+*{box-sizing:border-box}.B{margin:0;background:radial-gradient(ellipse at 50% 0,#51626339 0,transparent 55%),var(--bg);font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;color:var(--ink);font-size:1.05rem;line-height:1.75}
+button{font:inherit;color:inherit;cursor:pointer;line-height:1.5;border:1px solid var(--line);background:var(--panel);border-radius:.6rem;padding:.7rem 1rem;transition:background .15s,border-color .15s}
+button:hover{background:var(--card);border-color:var(--accent)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{cursor:default;opacity:.65}button.primary{background:var(--accent);color:var(--bg);font-weight:800;border-color:var(--accent)}button.primary:hover{filter:brightness(1.06)}
+h1,h2,h3,p{margin:0}small{font-size:.85rem}h2{font-size:clamp(1.35rem,9.6px,2rem);line-height:1.45}h3{font-size:1.15rem}a{color:var(--accent)}.shell{max-width:1190px;margin:0 auto;padding:1.5rem clamp(.75rem,9.6px,2rem) 2.5rem}.mast{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.15rem}.ministry{display:flex;align-items:center;gap:.85rem;min-width:0;max-width:100%}.ministry>div:last-child{min-width:0;overflow-wrap:anywhere}.sigil{display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;width:3rem;height:3rem;color:var(--accent);font-family:serif;flex-shrink:0}.eyebrow{font-size:.85rem;color:var(--muted);letter-spacing:.085em;overflow-wrap:anywhere}.ministry b{font-size:1.05rem}.controls{display:flex;gap:.4rem;flex-wrap:wrap}.controls button{font-size:.9rem;padding:.5rem .75rem}
+.title{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;font-weight:800;line-height:1.22;font-size:clamp(2.1rem,22.4px,4.25rem);letter-spacing:-.04em}.title .period{color:var(--accent)}.subtitle{font-size:1rem;color:var(--muted);margin-top:.4rem}.progressline{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1rem 0 1.2rem;align-items:center}.progressline h1{flex:1}.stats{display:flex;gap:.5rem;flex-wrap:wrap}.stat{padding:.5rem .9rem;min-width:7rem;border:1px solid var(--line);background:var(--card);border-radius:.5rem}.stat small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.04em}.stat b{font-size:1.3rem;font-feature-settings:"tnum";line-height:1.25}.stat #clock{color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(17rem,1fr);gap:1.1rem;align-items:start}.main{min-width:0;border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:var(--panel);box-shadow:0 12px 30px var(--shadow)}.scene-hero{position:relative;aspect-ratio:2.2;overflow:hidden;background:var(--hero)}.scene-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block}.badge{position:absolute;left:1rem;bottom:1rem;background:#172127e8;color:#fff8e8;border:1px solid #e1bc7680;padding:.4rem .75rem;border-radius:.3rem;font-size:.9rem}.scene-content{padding:clamp(1rem,9.6px,1.8rem)}.chapter{color:var(--accent);font-size:.85rem;font-weight:700;letter-spacing:.08em;margin-bottom:.35rem}.scene-content h2{margin-bottom:1rem}.narrative{font-size:1.09rem;white-space:pre-line;line-height:1.95}.quote{margin:1rem 0;border-left:3px solid var(--gold);padding:.7rem 1rem;background:var(--card);border-radius:0 .45rem .45rem 0}.quote span{display:block;font-size:.84rem;color:var(--muted);margin-bottom:.2rem}.choices{display:grid;gap:.6rem;margin-top:1.2rem}.choice{text-align:left;background:var(--card);display:flex;align-items:center;gap:1rem;padding:.95rem 1rem;border-radius:.65rem;min-height:3.5rem}.choice .ordinal{border:1px solid var(--line);font-feature-settings:"tnum";font-size:.84rem;flex-shrink:0;width:1.8rem;height:1.8rem;display:grid;place-items:center;color:var(--accent);border-radius:.3rem}.choice .desc{flex:1;min-width:0}.choice .desc b{font-weight:750;display:block}.choice .desc small{color:var(--muted);display:block;margin-top:.3rem;font-size:.85rem}.choice .time{color:var(--muted);font-feature-settings:"tnum";font-size:.85rem;white-space:nowrap}.sidebar{display:grid;gap:.9rem}.side-card{border:1px solid var(--line);background:var(--card);border-radius:.75rem;padding:1rem}.side-card h2{font-size:1.1rem;margin-bottom:.6rem}.side-card p{color:var(--muted);font-size:.95rem}.statusline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:.45rem 0;gap:1rem}.statusline:last-child{border:0}.statusline .v{color:var(--accent);text-align:right}.log{max-height:20rem;overflow:auto;padding:0 .25rem 0 0;margin:0;list-style:none}.log li{border-bottom:1px solid var(--line);padding:.5rem 0;font-size:.93rem;display:grid;grid-template-columns:3rem 1fr;gap:.5rem}.log time{color:var(--accent);font-feature-settings:"tnum"}.log li:last-child{border:0}.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:.5rem;margin-bottom:1rem}.tabs button{border:0;border-radius:.4rem .4rem 0 0;background:none}.tabs button[aria-selected=true]{border-bottom:3px solid var(--accent);color:var(--accent);font-weight:750}.collection{margin-top:1.15rem;border:1px solid var(--line);border-radius:.8rem;padding:1.15rem;background:var(--panel)}.collection-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}.collection h2{font-size:1.2rem}.collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem}.collect{padding:.8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);min-width:0}.collect b{display:block;line-height:1.45}.collect small{display:block;color:var(--muted);margin:.3rem 0}.collect.locked{opacity:.6}.seal{border:3px double var(--red);border-radius:.45rem;padding:.3rem .6rem;color:var(--red);display:inline-block;transform:rotate(-4deg);font-weight:800;letter-spacing:.07em;margin:.6rem 0 0}.end-body{display:grid;gap:1rem}.report{border:1px solid var(--line);border-radius:.6rem;padding:1rem;background:var(--card)}.report h3{border-bottom:1px solid var(--line);padding-bottom:.6rem}.report dl{display:grid;grid-template-columns:minmax(6rem,auto) 1fr;gap:.5rem 1rem;margin:.8rem 0}.report dt{color:var(--muted)}.report dd{margin:0;min-width:0;overflow-wrap:anywhere}.report .sign{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.5rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}.actions{display:flex;gap:.5rem;flex-wrap:wrap}.footer{font-size:.85rem;color:var(--muted);text-align:center;padding:1.5rem 0 0}.file-text{padding:0.8rem 0 0;color:var(--muted);font-size:.93rem}.file-text[hidden]{display:none}.tiny{font-size:.85rem;color:var(--muted)}.skiptxt{position:absolute;left:-10000px}.skiptxt:focus{left:1rem;top:1rem;background:var(--bg);padding:.75rem;z-index:5}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}#scene-title:focus{outline:none}.motion-off *{transition:none!important;animation:none!important}.B:not(.motion-off) .scene-content{animation:fade .13s ease-out}
+.grid{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.title{font-size:clamp(2rem,25.6px,3.5rem)}.scene-hero{aspect-ratio:1.72}.stat{min-width:6rem}.progressline{align-items:flex-start}.log{max-height:12rem}
+.shell{padding:.8rem .65rem 1.4rem}.sidebar{grid-template-columns:1fr}.scene-content{padding:1rem}.choice{gap:.5rem;padding:.8rem .65rem}.choice .time{display:none}.stat b{font-size:1.12rem}.stat{padding:.4rem .6rem;min-width:4.8rem}.report dl{grid-template-columns:1fr;gap:.1rem}.report dd{margin-bottom:.6rem}.mast .controls{width:100%}.scene-hero{aspect-ratio:1.55}
+
+
+[hidden]{display:none!important}
+.R{scroll-padding-top:4.5rem}
+.B{min-height:100vh}
+#content:focus,h2:focus,h3:focus{outline:none}
+a.button{display:inline-block;color:inherit;text-decoration:none;line-height:1.5;border:1px solid var(--line);background:var(--panel);border-radius:.6rem;padding:.7rem 1rem}
+a.button:hover{background:var(--card);border-color:var(--accent)}
+.controls a.button{font-size:.9rem;padding:.5rem .75rem}
+button:focus-visible,a:focus-visible,summary:focus-visible{position:relative;z-index:1}
+.B:not([data-view=main]) #stats{display:none}
+.B[data-view=mode] .title{font-size:clamp(1.3rem,12.8px,1.9rem)}
+.B[data-view=mode] .progressline{margin:.6rem 0 .8rem}
+.B[data-view=mode] .collection{display:none}
+.B:not([data-view=main]) #restart{display:none}
+
+.panel{border:1px solid var(--line);border-radius:1rem;background:var(--panel);box-shadow:0 12px 30px var(--shadow);padding:clamp(1rem,9.6px,1.8rem)}
+.panel>.stats{margin:0 0 1rem}
+.panel h2{margin-bottom:.9rem}
+.tag{display:inline-block;background:var(--accent);color:var(--bg);font-size:.78rem;font-weight:800;line-height:1.4;border-radius:.3rem;padding:.1rem .45rem;margin-right:.45rem;letter-spacing:0;vertical-align:.1em}
+.chapter .tag{margin:0 0 0 .7rem}
+.tag.gone{background:none;color:var(--red);border:1px solid var(--red)}
+.choice .ahead{color:var(--good)!important;font-weight:700}
+.choice.sealed{border:1px dashed var(--line);background:none}
+.choice[data-key]{width:100%}
+.choice .desc small:empty{display:none}
+.broadcast{margin-top:1.1rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.95rem;color:var(--muted)}
+.broadcast span{display:inline-block;border:1px solid var(--line);border-radius:.3rem;font-size:.8rem;padding:0 .45rem;margin-right:.6rem}
+.scene-content>.actions{margin-top:1rem}
+.orders{list-style:none;margin:0;padding:.8rem 1rem;border:2px solid var(--gold);border-radius:.6rem;background:var(--card);display:grid;gap:.4rem;font-weight:700}
+.collect summary{cursor:pointer}
+.collect.locked{opacity:1;border-style:dashed}
+.collect.locked b{color:var(--muted);font-weight:600}
+
+.fox{display:block;width:100%;height:auto}
+.portrait{width:clamp(6.5rem,70.4px,9.5rem);flex-shrink:0;color:var(--accent)}
+.portrait.small{width:4.6rem}
+.counter{display:flex;align-items:center;gap:1rem}
+.counter>.quote,.counter>.narrative,.counter>div:last-child{flex:1;min-width:0}
+.clue{margin-top:.7rem;padding:.6rem .9rem;border:1px solid var(--line);border-radius:.45rem;background:var(--card);font-weight:700}
+.ok b{color:var(--good)}.ng b{color:var(--red)}
+.feedback{min-height:3.6rem;padding:.6rem .9rem;border-radius:.5rem;background:var(--card);border:1px solid var(--line);margin-bottom:1rem;font-size:1rem}
+
+.hub-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.6rem;align-items:center;margin-bottom:1.1rem}
+.hub-top .stats{margin-top:1rem}
+.office{display:block;width:100%;height:auto;border-radius:.7rem;border:1px solid var(--line)}
+.works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.8rem}
+.works>li{display:flex}
+.work{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;width:100%;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:.9rem;background:var(--panel);padding:.9rem 1.1rem;transition:background .15s,border-color .15s}
+a.work:hover{background:var(--card);border-color:var(--accent)}
+.work-art{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:.55rem;background:var(--card)}
+.work-scene{display:block;width:100%;max-width:42rem;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:.7rem;background:var(--card);margin:0 auto 1rem}
+.work small{color:var(--accent);font-weight:700}
+.work p{color:var(--muted);font-size:.97rem;margin-top:.2rem}
+.work.locked{border-style:dashed}
+.work.locked .work-art{filter:grayscale(1);opacity:.5}
+
+.desk-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.1rem;align-items:start}
+.desk .counter .quote{margin:.4rem 0}
+.desk .portrait{width:clamp(5rem,48px,7.5rem)}
+.paper{position:relative;background:#f7f1e3;color:#25353a;border:1px solid #a4a29a;border-radius:.3rem;padding:1rem 1.2rem;box-shadow:0 6px 16px var(--shadow)}
+.paper-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:2rem;font-size:.9rem;color:#4b5656}
+.paper h3{font-size:1.3rem;line-height:1.5;border-bottom:2px solid #25353a;padding-bottom:.4rem;margin-bottom:.6rem}
+.paper dl{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.35rem .8rem;margin:0}
+.paper dl>:last-child{min-height:4.1rem}
+.paper dt{color:#4b5656}.paper dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.urgent{border:2px solid #8f3c2c;color:#8f3c2c;padding:0 .6rem;border-radius:.2rem;transform:rotate(-3deg);font-size:1.05rem}
+.sheets{display:inline-flex;gap:.2rem;margin-left:.6rem;vertical-align:-.2em}
+.sheets i{width:.8rem;height:1.05rem;background:#fff;border:1.5px solid #4b5656;border-radius:.1rem}
+.seal-box{position:absolute;right:1.1rem;bottom:1rem;width:4.2rem;height:4.2rem;border:1px dashed #6d7473;display:grid;place-items:center}
+.ink{display:grid;place-items:center;color:#a02c1c;border:3px solid #a02c1c;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:800;line-height:1.15;font-size:.9rem;transform:rotate(-6deg)}
+.ink.round{width:3.5rem;height:3.5rem;border-radius:.25rem;text-align:center}
+.ink.oval{width:2.5rem;height:2.9rem;border-radius:50%;font-size:1.15rem}
+.ink.paw{border:0;width:3.2rem;height:3.2rem}.ink.paw svg{fill:#a02c1c;width:100%}
+.ink.blank{border:0}
+.rules{border:1px solid var(--line);border-radius:.7rem;background:var(--card);padding:1rem}
+.rules ol{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.1rem}
+.rules li{border-top:1px solid var(--line);padding:.5rem 0;line-height:1.6}
+.rules li>b{color:var(--accent);font-weight:700}
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1.1rem}
+.verdicts .choice{justify-content:center;border-width:2px;font-size:1.1rem}
+.verdicts .desc{flex:0 1 auto}
+.verdicts .choice:active{transform:translateY(2px)}
+.notice{border:2px solid var(--gold);border-radius:.7rem;background:var(--card);padding:1.1rem 1.2rem}
+.notice h3{font-size:1.35rem}
+.notice ul{padding:0;margin:.8rem 0 1.1rem;list-style:none;display:grid;gap:.5rem}
+.notice .choice{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.notice .choice .ordinal{color:inherit;border-color:currentColor}
+.marks{font-size:1.25rem;letter-spacing:.12em;overflow-wrap:anywhere;color:var(--accent)}
+
+.odds{margin:1rem 0 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card)}
+.odds>p:first-child{font-weight:700}
+.odds-bar{display:flex;height:1rem;border-radius:.3rem;overflow:hidden;margin:.5rem 0;gap:2px}
+.odds-bar i{min-width:0}
+.odds-bar .calm{background:var(--good)}.odds-bar .noise{background:var(--accent)}.odds-bar .boss{background:var(--red)}
+.panel>.actions{margin-top:1rem}
+
+.lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.face{padding:.6rem;background:var(--card);border-width:2px;display:block;text-align:center}
+.face:disabled{opacity:1}
+.face:disabled:not(.answer){border-style:dashed}
+.face.answer{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+.face-no{display:block;font-weight:700;margin-top:.3rem}
+.measure{display:block;font-size:.9rem;color:var(--muted);font-feature-settings:"tnum"}
+.reference{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
+
+/* 本編 */
+.main-story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:1.4rem;border:2px solid var(--gold);margin-bottom:1.1rem}
+.main-story h2{margin:.2rem 0 .4rem}
+.main-story .go{margin-top:1rem;background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:800}
+.main-story .go:hover{filter:brightness(1.06)}
+.novel{max-width:46rem;margin:0 auto}
+.novel>p,.lines>p{font-size:1.09rem;line-height:2;margin-bottom:1rem}
+.novel>.where{float:right;margin:0;font-size:.9rem;line-height:1.75;color:var(--muted)}
+.novel .work-scene{max-width:none}
+.novel img.work-scene{aspect-ratio:2.2;object-position:50% 40%}
+.night{aspect-ratio:auto;background:none;border:0}
+.novel .paper{margin:0 0 1.2rem}
+.paper-title{font-size:1.25rem;font-weight:700;line-height:1.6}
+.paper-title:not(:last-child){border-bottom:2px solid #25353a;padding-bottom:.4rem;margin-bottom:.6rem}
+.novel .paper dl>:last-child{min-height:0}
+.paper-text{white-space:pre-line;line-height:2.1}
+.paper-foot{text-align:right;margin-top:.5rem}
+.say{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:1rem}
+.say .portrait{width:3.8rem}
+.say .quote{flex:1;min-width:0;margin:0}
+.say .quote p+p{margin-top:.5rem}
+.say .quote.mine{border-left:0;border-right:3px solid var(--gold);border-radius:.45rem 0 0 .45rem;margin-left:4.6rem}
+.gauge{margin-bottom:1rem}
+.gauge b{font-feature-settings:"tnum"}
+.novel .choices,.novel .verdicts{margin-top:1.4rem}
+.chapters{margin-top:1.2rem}
+.chapters summary{cursor:pointer;padding:.5rem 0}
+
+
+  .main-story{grid-template-columns:1fr}
+  .hub-top,.desk-grid{grid-template-columns:1fr}
+  .lineup{grid-template-columns:1fr 1fr}
+  .scene-hero{aspect-ratio:2.1}
+  .B:not([data-view=hub]) :is(.ministry,.subtitle){display:none}
+  .B:not([data-view=hub]) .mast{padding-bottom:.6rem;margin-bottom:.4rem}
+  .B[data-view=main] .title{font-size:1.5rem}
+  .B[data-view=main] .progressline{margin:.6rem 0;gap:.5rem}
+  .B[data-view=main] #stats{position:sticky;top:0;z-index:4}
+
+
+  .controls button,.controls a.button{padding:.45rem .6rem;font-size:.85rem}
+  .eyebrow{display:none}
+  .report dl{grid-template-columns:minmax(6rem,auto) 1fr;gap:.4rem .9rem}
+  .report dd{margin:0}
+  .choice .time{display:block;font-size:.8rem}
+  .paper{padding:.8rem .9rem}
+  .paper h3{font-size:1.15rem}
+  .verdicts .choice{padding:.7rem .3rem;gap:.35rem;font-size:1rem}
+  /* Keep text and portraits readable even when browser text is enlarged. */
+  .counter{flex-wrap:wrap}
+  .counter>.portrait{max-width:100%}
+  .counter>.quote,.counter>.narrative,.counter>div:last-child{flex:1 1 min(100%,12rem)}
+  :is(#stats,.panel>.stats){width:100%;flex-wrap:wrap;gap:.35rem}:is(#stats,.panel>.stats) .stat{min-width:0;flex:1 1 4.5rem}
+  .face{padding:.35rem}
+  .novel>.where{float:none}
+  .say .portrait{width:3rem}
+  .say .quote.mine{margin-left:2.5rem}
+
+.verdicts{position:sticky;bottom:0;background:var(--panel);padding:.6rem 0;margin-bottom:-.6rem;z-index:3}
+
+}
+.P1{
+.R{color-scheme:dark;--bg:#131b21;--panel:#223036;--card:#19262c;--ink:#f1eadc;--muted:#c8c2b3;--line:#48585b;--accent:#e1bc76;--gold:#a98246;--good:#b9cfac;--red:#e9af99;--shadow:#070b0d88;--hero:linear-gradient(135deg,#251e20,#3b494b)}.R[data-theme=light]{color-scheme:light;--bg:#e9e5dc;--panel:#f8f3e9;--card:#eee8dc;--ink:#25353a;--muted:#4b5656;--line:#a4a29a;--accent:#755323;--gold:#a17a3e;--good:#365e38;--red:#8f3c2c;--shadow:#493c2620}
+*{box-sizing:border-box}.B{margin:0;background:radial-gradient(ellipse at 50% 0,#51626339 0,transparent 55%),var(--bg);font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;color:var(--ink);font-size:1.05rem;line-height:1.75}
+button{font:inherit;color:inherit;cursor:pointer;line-height:1.5;border:1px solid var(--line);background:var(--panel);border-radius:.6rem;padding:.7rem 1rem;transition:background .15s,border-color .15s}
+button:hover{background:var(--card);border-color:var(--accent)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{cursor:default;opacity:.65}button.primary{background:var(--accent);color:var(--bg);font-weight:800;border-color:var(--accent)}button.primary:hover{filter:brightness(1.06)}
+h1,h2,h3,p{margin:0}small{font-size:.85rem}h2{font-size:clamp(1.35rem,9.6px,2rem);line-height:1.45}h3{font-size:1.15rem}a{color:var(--accent)}.shell{max-width:1190px;margin:0 auto;padding:1.5rem clamp(.75rem,9.6px,2rem) 2.5rem}.mast{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.15rem}.ministry{display:flex;align-items:center;gap:.85rem;min-width:0;max-width:100%}.ministry>div:last-child{min-width:0;overflow-wrap:anywhere}.sigil{display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;width:3rem;height:3rem;color:var(--accent);font-family:serif;flex-shrink:0}.eyebrow{font-size:.85rem;color:var(--muted);letter-spacing:.085em;overflow-wrap:anywhere}.ministry b{font-size:1.05rem}.controls{display:flex;gap:.4rem;flex-wrap:wrap}.controls button{font-size:.9rem;padding:.5rem .75rem}
+.title{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;font-weight:800;line-height:1.22;font-size:clamp(2.1rem,22.4px,4.25rem);letter-spacing:-.04em}.title .period{color:var(--accent)}.subtitle{font-size:1rem;color:var(--muted);margin-top:.4rem}.progressline{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1rem 0 1.2rem;align-items:center}.progressline h1{flex:1}.stats{display:flex;gap:.5rem;flex-wrap:wrap}.stat{padding:.5rem .9rem;min-width:7rem;border:1px solid var(--line);background:var(--card);border-radius:.5rem}.stat small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.04em}.stat b{font-size:1.3rem;font-feature-settings:"tnum";line-height:1.25}.stat #clock{color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(17rem,1fr);gap:1.1rem;align-items:start}.main{min-width:0;border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:var(--panel);box-shadow:0 12px 30px var(--shadow)}.scene-hero{position:relative;aspect-ratio:2.2;overflow:hidden;background:var(--hero)}.scene-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block}.badge{position:absolute;left:1rem;bottom:1rem;background:#172127e8;color:#fff8e8;border:1px solid #e1bc7680;padding:.4rem .75rem;border-radius:.3rem;font-size:.9rem}.scene-content{padding:clamp(1rem,9.6px,1.8rem)}.chapter{color:var(--accent);font-size:.85rem;font-weight:700;letter-spacing:.08em;margin-bottom:.35rem}.scene-content h2{margin-bottom:1rem}.narrative{font-size:1.09rem;white-space:pre-line;line-height:1.95}.quote{margin:1rem 0;border-left:3px solid var(--gold);padding:.7rem 1rem;background:var(--card);border-radius:0 .45rem .45rem 0}.quote span{display:block;font-size:.84rem;color:var(--muted);margin-bottom:.2rem}.choices{display:grid;gap:.6rem;margin-top:1.2rem}.choice{text-align:left;background:var(--card);display:flex;align-items:center;gap:1rem;padding:.95rem 1rem;border-radius:.65rem;min-height:3.5rem}.choice .ordinal{border:1px solid var(--line);font-feature-settings:"tnum";font-size:.84rem;flex-shrink:0;width:1.8rem;height:1.8rem;display:grid;place-items:center;color:var(--accent);border-radius:.3rem}.choice .desc{flex:1;min-width:0}.choice .desc b{font-weight:750;display:block}.choice .desc small{color:var(--muted);display:block;margin-top:.3rem;font-size:.85rem}.choice .time{color:var(--muted);font-feature-settings:"tnum";font-size:.85rem;white-space:nowrap}.sidebar{display:grid;gap:.9rem}.side-card{border:1px solid var(--line);background:var(--card);border-radius:.75rem;padding:1rem}.side-card h2{font-size:1.1rem;margin-bottom:.6rem}.side-card p{color:var(--muted);font-size:.95rem}.statusline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:.45rem 0;gap:1rem}.statusline:last-child{border:0}.statusline .v{color:var(--accent);text-align:right}.log{max-height:20rem;overflow:auto;padding:0 .25rem 0 0;margin:0;list-style:none}.log li{border-bottom:1px solid var(--line);padding:.5rem 0;font-size:.93rem;display:grid;grid-template-columns:3rem 1fr;gap:.5rem}.log time{color:var(--accent);font-feature-settings:"tnum"}.log li:last-child{border:0}.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:.5rem;margin-bottom:1rem}.tabs button{border:0;border-radius:.4rem .4rem 0 0;background:none}.tabs button[aria-selected=true]{border-bottom:3px solid var(--accent);color:var(--accent);font-weight:750}.collection{margin-top:1.15rem;border:1px solid var(--line);border-radius:.8rem;padding:1.15rem;background:var(--panel)}.collection-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}.collection h2{font-size:1.2rem}.collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem}.collect{padding:.8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);min-width:0}.collect b{display:block;line-height:1.45}.collect small{display:block;color:var(--muted);margin:.3rem 0}.collect.locked{opacity:.6}.seal{border:3px double var(--red);border-radius:.45rem;padding:.3rem .6rem;color:var(--red);display:inline-block;transform:rotate(-4deg);font-weight:800;letter-spacing:.07em;margin:.6rem 0 0}.end-body{display:grid;gap:1rem}.report{border:1px solid var(--line);border-radius:.6rem;padding:1rem;background:var(--card)}.report h3{border-bottom:1px solid var(--line);padding-bottom:.6rem}.report dl{display:grid;grid-template-columns:minmax(6rem,auto) 1fr;gap:.5rem 1rem;margin:.8rem 0}.report dt{color:var(--muted)}.report dd{margin:0;min-width:0;overflow-wrap:anywhere}.report .sign{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.5rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}.actions{display:flex;gap:.5rem;flex-wrap:wrap}.footer{font-size:.85rem;color:var(--muted);text-align:center;padding:1.5rem 0 0}.file-text{padding:0.8rem 0 0;color:var(--muted);font-size:.93rem}.file-text[hidden]{display:none}.tiny{font-size:.85rem;color:var(--muted)}.skiptxt{position:absolute;left:-10000px}.skiptxt:focus{left:1rem;top:1rem;background:var(--bg);padding:.75rem;z-index:5}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}#scene-title:focus{outline:none}.motion-off *{transition:none!important;animation:none!important}.B:not(.motion-off) .scene-content{animation:fade .13s ease-out}
+.grid{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.title{font-size:clamp(2rem,25.6px,3.5rem)}.scene-hero{aspect-ratio:1.72}.stat{min-width:6rem}.progressline{align-items:flex-start}.log{max-height:12rem}
+.shell{padding:.8rem .65rem 1.4rem}.sidebar{grid-template-columns:1fr}.scene-content{padding:1rem}.choice{gap:.5rem;padding:.8rem .65rem}.choice .time{display:none}.stat b{font-size:1.12rem}.stat{padding:.4rem .6rem;min-width:4.8rem}.report dl{grid-template-columns:1fr;gap:.1rem}.report dd{margin-bottom:.6rem}.mast .controls{width:100%}.scene-hero{aspect-ratio:1.55}
+
+
+[hidden]{display:none!important}
+.R{scroll-padding-top:4.5rem}
+.B{min-height:100vh}
+#content:focus,h2:focus,h3:focus{outline:none}
+a.button{display:inline-block;color:inherit;text-decoration:none;line-height:1.5;border:1px solid var(--line);background:var(--panel);border-radius:.6rem;padding:.7rem 1rem}
+a.button:hover{background:var(--card);border-color:var(--accent)}
+.controls a.button{font-size:.9rem;padding:.5rem .75rem}
+button:focus-visible,a:focus-visible,summary:focus-visible{position:relative;z-index:1}
+.B:not([data-view=main]) #stats{display:none}
+.B[data-view=mode] .title{font-size:clamp(1.3rem,12.8px,1.9rem)}
+.B[data-view=mode] .progressline{margin:.6rem 0 .8rem}
+.B[data-view=mode] .collection{display:none}
+.B:not([data-view=main]) #restart{display:none}
+
+.panel{border:1px solid var(--line);border-radius:1rem;background:var(--panel);box-shadow:0 12px 30px var(--shadow);padding:clamp(1rem,9.6px,1.8rem)}
+.panel>.stats{margin:0 0 1rem}
+.panel h2{margin-bottom:.9rem}
+.tag{display:inline-block;background:var(--accent);color:var(--bg);font-size:.78rem;font-weight:800;line-height:1.4;border-radius:.3rem;padding:.1rem .45rem;margin-right:.45rem;letter-spacing:0;vertical-align:.1em}
+.chapter .tag{margin:0 0 0 .7rem}
+.tag.gone{background:none;color:var(--red);border:1px solid var(--red)}
+.choice .ahead{color:var(--good)!important;font-weight:700}
+.choice.sealed{border:1px dashed var(--line);background:none}
+.choice[data-key]{width:100%}
+.choice .desc small:empty{display:none}
+.broadcast{margin-top:1.1rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.95rem;color:var(--muted)}
+.broadcast span{display:inline-block;border:1px solid var(--line);border-radius:.3rem;font-size:.8rem;padding:0 .45rem;margin-right:.6rem}
+.scene-content>.actions{margin-top:1rem}
+.orders{list-style:none;margin:0;padding:.8rem 1rem;border:2px solid var(--gold);border-radius:.6rem;background:var(--card);display:grid;gap:.4rem;font-weight:700}
+.collect summary{cursor:pointer}
+.collect.locked{opacity:1;border-style:dashed}
+.collect.locked b{color:var(--muted);font-weight:600}
+
+.fox{display:block;width:100%;height:auto}
+.portrait{width:clamp(6.5rem,70.4px,9.5rem);flex-shrink:0;color:var(--accent)}
+.portrait.small{width:4.6rem}
+.counter{display:flex;align-items:center;gap:1rem}
+.counter>.quote,.counter>.narrative,.counter>div:last-child{flex:1;min-width:0}
+.clue{margin-top:.7rem;padding:.6rem .9rem;border:1px solid var(--line);border-radius:.45rem;background:var(--card);font-weight:700}
+.ok b{color:var(--good)}.ng b{color:var(--red)}
+.feedback{min-height:3.6rem;padding:.6rem .9rem;border-radius:.5rem;background:var(--card);border:1px solid var(--line);margin-bottom:1rem;font-size:1rem}
+
+.hub-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.6rem;align-items:center;margin-bottom:1.1rem}
+.hub-top .stats{margin-top:1rem}
+.office{display:block;width:100%;height:auto;border-radius:.7rem;border:1px solid var(--line)}
+.works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.8rem}
+.works>li{display:flex}
+.work{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;width:100%;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:.9rem;background:var(--panel);padding:.9rem 1.1rem;transition:background .15s,border-color .15s}
+a.work:hover{background:var(--card);border-color:var(--accent)}
+.work-art{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:.55rem;background:var(--card)}
+.work-scene{display:block;width:100%;max-width:42rem;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:.7rem;background:var(--card);margin:0 auto 1rem}
+.work small{color:var(--accent);font-weight:700}
+.work p{color:var(--muted);font-size:.97rem;margin-top:.2rem}
+.work.locked{border-style:dashed}
+.work.locked .work-art{filter:grayscale(1);opacity:.5}
+
+.desk-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.1rem;align-items:start}
+.desk .counter .quote{margin:.4rem 0}
+.desk .portrait{width:clamp(5rem,48px,7.5rem)}
+.paper{position:relative;background:#f7f1e3;color:#25353a;border:1px solid #a4a29a;border-radius:.3rem;padding:1rem 1.2rem;box-shadow:0 6px 16px var(--shadow)}
+.paper-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:2rem;font-size:.9rem;color:#4b5656}
+.paper h3{font-size:1.3rem;line-height:1.5;border-bottom:2px solid #25353a;padding-bottom:.4rem;margin-bottom:.6rem}
+.paper dl{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.35rem .8rem;margin:0}
+.paper dl>:last-child{min-height:4.1rem}
+.paper dt{color:#4b5656}.paper dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.urgent{border:2px solid #8f3c2c;color:#8f3c2c;padding:0 .6rem;border-radius:.2rem;transform:rotate(-3deg);font-size:1.05rem}
+.sheets{display:inline-flex;gap:.2rem;margin-left:.6rem;vertical-align:-.2em}
+.sheets i{width:.8rem;height:1.05rem;background:#fff;border:1.5px solid #4b5656;border-radius:.1rem}
+.seal-box{position:absolute;right:1.1rem;bottom:1rem;width:4.2rem;height:4.2rem;border:1px dashed #6d7473;display:grid;place-items:center}
+.ink{display:grid;place-items:center;color:#a02c1c;border:3px solid #a02c1c;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:800;line-height:1.15;font-size:.9rem;transform:rotate(-6deg)}
+.ink.round{width:3.5rem;height:3.5rem;border-radius:.25rem;text-align:center}
+.ink.oval{width:2.5rem;height:2.9rem;border-radius:50%;font-size:1.15rem}
+.ink.paw{border:0;width:3.2rem;height:3.2rem}.ink.paw svg{fill:#a02c1c;width:100%}
+.ink.blank{border:0}
+.rules{border:1px solid var(--line);border-radius:.7rem;background:var(--card);padding:1rem}
+.rules ol{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.1rem}
+.rules li{border-top:1px solid var(--line);padding:.5rem 0;line-height:1.6}
+.rules li>b{color:var(--accent);font-weight:700}
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1.1rem}
+.verdicts .choice{justify-content:center;border-width:2px;font-size:1.1rem}
+.verdicts .desc{flex:0 1 auto}
+.verdicts .choice:active{transform:translateY(2px)}
+.notice{border:2px solid var(--gold);border-radius:.7rem;background:var(--card);padding:1.1rem 1.2rem}
+.notice h3{font-size:1.35rem}
+.notice ul{padding:0;margin:.8rem 0 1.1rem;list-style:none;display:grid;gap:.5rem}
+.notice .choice{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.notice .choice .ordinal{color:inherit;border-color:currentColor}
+.marks{font-size:1.25rem;letter-spacing:.12em;overflow-wrap:anywhere;color:var(--accent)}
+
+.odds{margin:1rem 0 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card)}
+.odds>p:first-child{font-weight:700}
+.odds-bar{display:flex;height:1rem;border-radius:.3rem;overflow:hidden;margin:.5rem 0;gap:2px}
+.odds-bar i{min-width:0}
+.odds-bar .calm{background:var(--good)}.odds-bar .noise{background:var(--accent)}.odds-bar .boss{background:var(--red)}
+.panel>.actions{margin-top:1rem}
+
+.lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.face{padding:.6rem;background:var(--card);border-width:2px;display:block;text-align:center}
+.face:disabled{opacity:1}
+.face:disabled:not(.answer){border-style:dashed}
+.face.answer{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+.face-no{display:block;font-weight:700;margin-top:.3rem}
+.measure{display:block;font-size:.9rem;color:var(--muted);font-feature-settings:"tnum"}
+.reference{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
+
+/* 本編 */
+.main-story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:1.4rem;border:2px solid var(--gold);margin-bottom:1.1rem}
+.main-story h2{margin:.2rem 0 .4rem}
+.main-story .go{margin-top:1rem;background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:800}
+.main-story .go:hover{filter:brightness(1.06)}
+.novel{max-width:46rem;margin:0 auto}
+.novel>p,.lines>p{font-size:1.09rem;line-height:2;margin-bottom:1rem}
+.novel>.where{float:right;margin:0;font-size:.9rem;line-height:1.75;color:var(--muted)}
+.novel .work-scene{max-width:none}
+.novel img.work-scene{aspect-ratio:2.2;object-position:50% 40%}
+.night{aspect-ratio:auto;background:none;border:0}
+.novel .paper{margin:0 0 1.2rem}
+.paper-title{font-size:1.25rem;font-weight:700;line-height:1.6}
+.paper-title:not(:last-child){border-bottom:2px solid #25353a;padding-bottom:.4rem;margin-bottom:.6rem}
+.novel .paper dl>:last-child{min-height:0}
+.paper-text{white-space:pre-line;line-height:2.1}
+.paper-foot{text-align:right;margin-top:.5rem}
+.say{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:1rem}
+.say .portrait{width:3.8rem}
+.say .quote{flex:1;min-width:0;margin:0}
+.say .quote p+p{margin-top:.5rem}
+.say .quote.mine{border-left:0;border-right:3px solid var(--gold);border-radius:.45rem 0 0 .45rem;margin-left:4.6rem}
+.gauge{margin-bottom:1rem}
+.gauge b{font-feature-settings:"tnum"}
+.novel .choices,.novel .verdicts{margin-top:1.4rem}
+.chapters{margin-top:1.2rem}
+.chapters summary{cursor:pointer;padding:.5rem 0}
+
+
+  .main-story{grid-template-columns:1fr}
+  .hub-top,.desk-grid{grid-template-columns:1fr}
+  .lineup{grid-template-columns:1fr 1fr}
+  .scene-hero{aspect-ratio:2.1}
+  .B:not([data-view=hub]) :is(.ministry,.subtitle){display:none}
+  .B:not([data-view=hub]) .mast{padding-bottom:.6rem;margin-bottom:.4rem}
+  .B[data-view=main] .title{font-size:1.5rem}
+  .B[data-view=main] .progressline{margin:.6rem 0;gap:.5rem}
+  .B[data-view=main] #stats{position:sticky;top:0;z-index:4}
+
+
+  .controls button,.controls a.button{padding:.45rem .6rem;font-size:.85rem}
+  .eyebrow{display:none}
+  .report dl{grid-template-columns:minmax(6rem,auto) 1fr;gap:.4rem .9rem}
+  .report dd{margin:0}
+  .choice .time{display:block;font-size:.8rem}
+  .paper{padding:.8rem .9rem}
+  .paper h3{font-size:1.15rem}
+  .verdicts .choice{padding:.7rem .3rem;gap:.35rem;font-size:1rem}
+  /* Keep text and portraits readable even when browser text is enlarged. */
+  .counter{flex-wrap:wrap}
+  .counter>.portrait{max-width:100%}
+  .counter>.quote,.counter>.narrative,.counter>div:last-child{flex:1 1 min(100%,12rem)}
+  :is(#stats,.panel>.stats){width:100%;flex-wrap:wrap;gap:.35rem}:is(#stats,.panel>.stats) .stat{min-width:0;flex:1 1 4.5rem}
+  .face{padding:.35rem}
+  .novel>.where{float:none}
+  .say .portrait{width:3rem}
+  .say .quote.mine{margin-left:2.5rem}
+
+.verdicts{position:sticky;bottom:0;background:var(--panel);padding:.6rem 0;margin-bottom:-.6rem;z-index:3}
+
+}
+.P2{
+.R{color-scheme:dark;--bg:#131b21;--panel:#223036;--card:#19262c;--ink:#f1eadc;--muted:#c8c2b3;--line:#48585b;--accent:#e1bc76;--gold:#a98246;--good:#b9cfac;--red:#e9af99;--shadow:#070b0d88;--hero:linear-gradient(135deg,#251e20,#3b494b)}.R[data-theme=light]{color-scheme:light;--bg:#e9e5dc;--panel:#f8f3e9;--card:#eee8dc;--ink:#25353a;--muted:#4b5656;--line:#a4a29a;--accent:#755323;--gold:#a17a3e;--good:#365e38;--red:#8f3c2c;--shadow:#493c2620}
+*{box-sizing:border-box}.B{margin:0;background:radial-gradient(ellipse at 50% 0,#51626339 0,transparent 55%),var(--bg);font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;color:var(--ink);font-size:1.05rem;line-height:1.75}
+button{font:inherit;color:inherit;cursor:pointer;line-height:1.5;border:1px solid var(--line);background:var(--panel);border-radius:.6rem;padding:.7rem 1rem;transition:background .15s,border-color .15s}
+button:hover{background:var(--card);border-color:var(--accent)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{cursor:default;opacity:.65}button.primary{background:var(--accent);color:var(--bg);font-weight:800;border-color:var(--accent)}button.primary:hover{filter:brightness(1.06)}
+h1,h2,h3,p{margin:0}small{font-size:.85rem}h2{font-size:clamp(1.35rem,9.6px,2rem);line-height:1.45}h3{font-size:1.15rem}a{color:var(--accent)}.shell{max-width:1190px;margin:0 auto;padding:1.5rem clamp(.75rem,9.6px,2rem) 2.5rem}.mast{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.15rem}.ministry{display:flex;align-items:center;gap:.85rem;min-width:0;max-width:100%}.ministry>div:last-child{min-width:0;overflow-wrap:anywhere}.sigil{display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;width:3rem;height:3rem;color:var(--accent);font-family:serif;flex-shrink:0}.eyebrow{font-size:.85rem;color:var(--muted);letter-spacing:.085em;overflow-wrap:anywhere}.ministry b{font-size:1.05rem}.controls{display:flex;gap:.4rem;flex-wrap:wrap}.controls button{font-size:.9rem;padding:.5rem .75rem}
+.title{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;font-weight:800;line-height:1.22;font-size:clamp(2.1rem,22.4px,4.25rem);letter-spacing:-.04em}.title .period{color:var(--accent)}.subtitle{font-size:1rem;color:var(--muted);margin-top:.4rem}.progressline{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1rem 0 1.2rem;align-items:center}.progressline h1{flex:1}.stats{display:flex;gap:.5rem;flex-wrap:wrap}.stat{padding:.5rem .9rem;min-width:7rem;border:1px solid var(--line);background:var(--card);border-radius:.5rem}.stat small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.04em}.stat b{font-size:1.3rem;font-feature-settings:"tnum";line-height:1.25}.stat #clock{color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(17rem,1fr);gap:1.1rem;align-items:start}.main{min-width:0;border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:var(--panel);box-shadow:0 12px 30px var(--shadow)}.scene-hero{position:relative;aspect-ratio:2.2;overflow:hidden;background:var(--hero)}.scene-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block}.badge{position:absolute;left:1rem;bottom:1rem;background:#172127e8;color:#fff8e8;border:1px solid #e1bc7680;padding:.4rem .75rem;border-radius:.3rem;font-size:.9rem}.scene-content{padding:clamp(1rem,9.6px,1.8rem)}.chapter{color:var(--accent);font-size:.85rem;font-weight:700;letter-spacing:.08em;margin-bottom:.35rem}.scene-content h2{margin-bottom:1rem}.narrative{font-size:1.09rem;white-space:pre-line;line-height:1.95}.quote{margin:1rem 0;border-left:3px solid var(--gold);padding:.7rem 1rem;background:var(--card);border-radius:0 .45rem .45rem 0}.quote span{display:block;font-size:.84rem;color:var(--muted);margin-bottom:.2rem}.choices{display:grid;gap:.6rem;margin-top:1.2rem}.choice{text-align:left;background:var(--card);display:flex;align-items:center;gap:1rem;padding:.95rem 1rem;border-radius:.65rem;min-height:3.5rem}.choice .ordinal{border:1px solid var(--line);font-feature-settings:"tnum";font-size:.84rem;flex-shrink:0;width:1.8rem;height:1.8rem;display:grid;place-items:center;color:var(--accent);border-radius:.3rem}.choice .desc{flex:1;min-width:0}.choice .desc b{font-weight:750;display:block}.choice .desc small{color:var(--muted);display:block;margin-top:.3rem;font-size:.85rem}.choice .time{color:var(--muted);font-feature-settings:"tnum";font-size:.85rem;white-space:nowrap}.sidebar{display:grid;gap:.9rem}.side-card{border:1px solid var(--line);background:var(--card);border-radius:.75rem;padding:1rem}.side-card h2{font-size:1.1rem;margin-bottom:.6rem}.side-card p{color:var(--muted);font-size:.95rem}.statusline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:.45rem 0;gap:1rem}.statusline:last-child{border:0}.statusline .v{color:var(--accent);text-align:right}.log{max-height:20rem;overflow:auto;padding:0 .25rem 0 0;margin:0;list-style:none}.log li{border-bottom:1px solid var(--line);padding:.5rem 0;font-size:.93rem;display:grid;grid-template-columns:3rem 1fr;gap:.5rem}.log time{color:var(--accent);font-feature-settings:"tnum"}.log li:last-child{border:0}.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:.5rem;margin-bottom:1rem}.tabs button{border:0;border-radius:.4rem .4rem 0 0;background:none}.tabs button[aria-selected=true]{border-bottom:3px solid var(--accent);color:var(--accent);font-weight:750}.collection{margin-top:1.15rem;border:1px solid var(--line);border-radius:.8rem;padding:1.15rem;background:var(--panel)}.collection-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}.collection h2{font-size:1.2rem}.collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem}.collect{padding:.8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);min-width:0}.collect b{display:block;line-height:1.45}.collect small{display:block;color:var(--muted);margin:.3rem 0}.collect.locked{opacity:.6}.seal{border:3px double var(--red);border-radius:.45rem;padding:.3rem .6rem;color:var(--red);display:inline-block;transform:rotate(-4deg);font-weight:800;letter-spacing:.07em;margin:.6rem 0 0}.end-body{display:grid;gap:1rem}.report{border:1px solid var(--line);border-radius:.6rem;padding:1rem;background:var(--card)}.report h3{border-bottom:1px solid var(--line);padding-bottom:.6rem}.report dl{display:grid;grid-template-columns:minmax(6rem,auto) 1fr;gap:.5rem 1rem;margin:.8rem 0}.report dt{color:var(--muted)}.report dd{margin:0;min-width:0;overflow-wrap:anywhere}.report .sign{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.5rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}.actions{display:flex;gap:.5rem;flex-wrap:wrap}.footer{font-size:.85rem;color:var(--muted);text-align:center;padding:1.5rem 0 0}.file-text{padding:0.8rem 0 0;color:var(--muted);font-size:.93rem}.file-text[hidden]{display:none}.tiny{font-size:.85rem;color:var(--muted)}.skiptxt{position:absolute;left:-10000px}.skiptxt:focus{left:1rem;top:1rem;background:var(--bg);padding:.75rem;z-index:5}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}#scene-title:focus{outline:none}.motion-off *{transition:none!important;animation:none!important}.B:not(.motion-off) .scene-content{animation:fade .13s ease-out}
+.grid{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.title{font-size:clamp(2rem,25.6px,3.5rem)}.scene-hero{aspect-ratio:1.72}.stat{min-width:6rem}.progressline{align-items:flex-start}.log{max-height:12rem}
+.shell{padding:.8rem .65rem 1.4rem}.sidebar{grid-template-columns:1fr}.scene-content{padding:1rem}.choice{gap:.5rem;padding:.8rem .65rem}.choice .time{display:none}.stat b{font-size:1.12rem}.stat{padding:.4rem .6rem;min-width:4.8rem}.report dl{grid-template-columns:1fr;gap:.1rem}.report dd{margin-bottom:.6rem}.mast .controls{width:100%}.scene-hero{aspect-ratio:1.55}
+
+
+[hidden]{display:none!important}
+.R{scroll-padding-top:4.5rem}
+.B{min-height:100vh}
+#content:focus,h2:focus,h3:focus{outline:none}
+a.button{display:inline-block;color:inherit;text-decoration:none;line-height:1.5;border:1px solid var(--line);background:var(--panel);border-radius:.6rem;padding:.7rem 1rem}
+a.button:hover{background:var(--card);border-color:var(--accent)}
+.controls a.button{font-size:.9rem;padding:.5rem .75rem}
+button:focus-visible,a:focus-visible,summary:focus-visible{position:relative;z-index:1}
+.B:not([data-view=main]) #stats{display:none}
+.B[data-view=mode] .title{font-size:clamp(1.3rem,12.8px,1.9rem)}
+.B[data-view=mode] .progressline{margin:.6rem 0 .8rem}
+.B[data-view=mode] .collection{display:none}
+.B:not([data-view=main]) #restart{display:none}
+
+.panel{border:1px solid var(--line);border-radius:1rem;background:var(--panel);box-shadow:0 12px 30px var(--shadow);padding:clamp(1rem,9.6px,1.8rem)}
+.panel>.stats{margin:0 0 1rem}
+.panel h2{margin-bottom:.9rem}
+.tag{display:inline-block;background:var(--accent);color:var(--bg);font-size:.78rem;font-weight:800;line-height:1.4;border-radius:.3rem;padding:.1rem .45rem;margin-right:.45rem;letter-spacing:0;vertical-align:.1em}
+.chapter .tag{margin:0 0 0 .7rem}
+.tag.gone{background:none;color:var(--red);border:1px solid var(--red)}
+.choice .ahead{color:var(--good)!important;font-weight:700}
+.choice.sealed{border:1px dashed var(--line);background:none}
+.choice[data-key]{width:100%}
+.choice .desc small:empty{display:none}
+.broadcast{margin-top:1.1rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.95rem;color:var(--muted)}
+.broadcast span{display:inline-block;border:1px solid var(--line);border-radius:.3rem;font-size:.8rem;padding:0 .45rem;margin-right:.6rem}
+.scene-content>.actions{margin-top:1rem}
+.orders{list-style:none;margin:0;padding:.8rem 1rem;border:2px solid var(--gold);border-radius:.6rem;background:var(--card);display:grid;gap:.4rem;font-weight:700}
+.collect summary{cursor:pointer}
+.collect.locked{opacity:1;border-style:dashed}
+.collect.locked b{color:var(--muted);font-weight:600}
+
+.fox{display:block;width:100%;height:auto}
+.portrait{width:clamp(6.5rem,70.4px,9.5rem);flex-shrink:0;color:var(--accent)}
+.portrait.small{width:4.6rem}
+.counter{display:flex;align-items:center;gap:1rem}
+.counter>.quote,.counter>.narrative,.counter>div:last-child{flex:1;min-width:0}
+.clue{margin-top:.7rem;padding:.6rem .9rem;border:1px solid var(--line);border-radius:.45rem;background:var(--card);font-weight:700}
+.ok b{color:var(--good)}.ng b{color:var(--red)}
+.feedback{min-height:3.6rem;padding:.6rem .9rem;border-radius:.5rem;background:var(--card);border:1px solid var(--line);margin-bottom:1rem;font-size:1rem}
+
+.hub-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.6rem;align-items:center;margin-bottom:1.1rem}
+.hub-top .stats{margin-top:1rem}
+.office{display:block;width:100%;height:auto;border-radius:.7rem;border:1px solid var(--line)}
+.works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.8rem}
+.works>li{display:flex}
+.work{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;width:100%;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:.9rem;background:var(--panel);padding:.9rem 1.1rem;transition:background .15s,border-color .15s}
+a.work:hover{background:var(--card);border-color:var(--accent)}
+.work-art{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:.55rem;background:var(--card)}
+.work-scene{display:block;width:100%;max-width:42rem;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:.7rem;background:var(--card);margin:0 auto 1rem}
+.work small{color:var(--accent);font-weight:700}
+.work p{color:var(--muted);font-size:.97rem;margin-top:.2rem}
+.work.locked{border-style:dashed}
+.work.locked .work-art{filter:grayscale(1);opacity:.5}
+
+.desk-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.1rem;align-items:start}
+.desk .counter .quote{margin:.4rem 0}
+.desk .portrait{width:clamp(5rem,48px,7.5rem)}
+.paper{position:relative;background:#f7f1e3;color:#25353a;border:1px solid #a4a29a;border-radius:.3rem;padding:1rem 1.2rem;box-shadow:0 6px 16px var(--shadow)}
+.paper-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:2rem;font-size:.9rem;color:#4b5656}
+.paper h3{font-size:1.3rem;line-height:1.5;border-bottom:2px solid #25353a;padding-bottom:.4rem;margin-bottom:.6rem}
+.paper dl{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.35rem .8rem;margin:0}
+.paper dl>:last-child{min-height:4.1rem}
+.paper dt{color:#4b5656}.paper dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.urgent{border:2px solid #8f3c2c;color:#8f3c2c;padding:0 .6rem;border-radius:.2rem;transform:rotate(-3deg);font-size:1.05rem}
+.sheets{display:inline-flex;gap:.2rem;margin-left:.6rem;vertical-align:-.2em}
+.sheets i{width:.8rem;height:1.05rem;background:#fff;border:1.5px solid #4b5656;border-radius:.1rem}
+.seal-box{position:absolute;right:1.1rem;bottom:1rem;width:4.2rem;height:4.2rem;border:1px dashed #6d7473;display:grid;place-items:center}
+.ink{display:grid;place-items:center;color:#a02c1c;border:3px solid #a02c1c;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:800;line-height:1.15;font-size:.9rem;transform:rotate(-6deg)}
+.ink.round{width:3.5rem;height:3.5rem;border-radius:.25rem;text-align:center}
+.ink.oval{width:2.5rem;height:2.9rem;border-radius:50%;font-size:1.15rem}
+.ink.paw{border:0;width:3.2rem;height:3.2rem}.ink.paw svg{fill:#a02c1c;width:100%}
+.ink.blank{border:0}
+.rules{border:1px solid var(--line);border-radius:.7rem;background:var(--card);padding:1rem}
+.rules ol{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.1rem}
+.rules li{border-top:1px solid var(--line);padding:.5rem 0;line-height:1.6}
+.rules li>b{color:var(--accent);font-weight:700}
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1.1rem}
+.verdicts .choice{justify-content:center;border-width:2px;font-size:1.1rem}
+.verdicts .desc{flex:0 1 auto}
+.verdicts .choice:active{transform:translateY(2px)}
+.notice{border:2px solid var(--gold);border-radius:.7rem;background:var(--card);padding:1.1rem 1.2rem}
+.notice h3{font-size:1.35rem}
+.notice ul{padding:0;margin:.8rem 0 1.1rem;list-style:none;display:grid;gap:.5rem}
+.notice .choice{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.notice .choice .ordinal{color:inherit;border-color:currentColor}
+.marks{font-size:1.25rem;letter-spacing:.12em;overflow-wrap:anywhere;color:var(--accent)}
+
+.odds{margin:1rem 0 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card)}
+.odds>p:first-child{font-weight:700}
+.odds-bar{display:flex;height:1rem;border-radius:.3rem;overflow:hidden;margin:.5rem 0;gap:2px}
+.odds-bar i{min-width:0}
+.odds-bar .calm{background:var(--good)}.odds-bar .noise{background:var(--accent)}.odds-bar .boss{background:var(--red)}
+.panel>.actions{margin-top:1rem}
+
+.lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.face{padding:.6rem;background:var(--card);border-width:2px;display:block;text-align:center}
+.face:disabled{opacity:1}
+.face:disabled:not(.answer){border-style:dashed}
+.face.answer{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+.face-no{display:block;font-weight:700;margin-top:.3rem}
+.measure{display:block;font-size:.9rem;color:var(--muted);font-feature-settings:"tnum"}
+.reference{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
+
+/* 本編 */
+.main-story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:1.4rem;border:2px solid var(--gold);margin-bottom:1.1rem}
+.main-story h2{margin:.2rem 0 .4rem}
+.main-story .go{margin-top:1rem;background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:800}
+.main-story .go:hover{filter:brightness(1.06)}
+.novel{max-width:46rem;margin:0 auto}
+.novel>p,.lines>p{font-size:1.09rem;line-height:2;margin-bottom:1rem}
+.novel>.where{float:right;margin:0;font-size:.9rem;line-height:1.75;color:var(--muted)}
+.novel .work-scene{max-width:none}
+.novel img.work-scene{aspect-ratio:2.2;object-position:50% 40%}
+.night{aspect-ratio:auto;background:none;border:0}
+.novel .paper{margin:0 0 1.2rem}
+.paper-title{font-size:1.25rem;font-weight:700;line-height:1.6}
+.paper-title:not(:last-child){border-bottom:2px solid #25353a;padding-bottom:.4rem;margin-bottom:.6rem}
+.novel .paper dl>:last-child{min-height:0}
+.paper-text{white-space:pre-line;line-height:2.1}
+.paper-foot{text-align:right;margin-top:.5rem}
+.say{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:1rem}
+.say .portrait{width:3.8rem}
+.say .quote{flex:1;min-width:0;margin:0}
+.say .quote p+p{margin-top:.5rem}
+.say .quote.mine{border-left:0;border-right:3px solid var(--gold);border-radius:.45rem 0 0 .45rem;margin-left:4.6rem}
+.gauge{margin-bottom:1rem}
+.gauge b{font-feature-settings:"tnum"}
+.novel .choices,.novel .verdicts{margin-top:1.4rem}
+.chapters{margin-top:1.2rem}
+.chapters summary{cursor:pointer;padding:.5rem 0}
+
+
+  .main-story{grid-template-columns:1fr}
+  .hub-top,.desk-grid{grid-template-columns:1fr}
+  .lineup{grid-template-columns:1fr 1fr}
+  .scene-hero{aspect-ratio:2.1}
+  .B:not([data-view=hub]) :is(.ministry,.subtitle){display:none}
+  .B:not([data-view=hub]) .mast{padding-bottom:.6rem;margin-bottom:.4rem}
+  .B[data-view=main] .title{font-size:1.5rem}
+  .B[data-view=main] .progressline{margin:.6rem 0;gap:.5rem}
+  .B[data-view=main] #stats{position:sticky;top:0;z-index:4}
+
+
+  .controls button,.controls a.button{padding:.45rem .6rem;font-size:.85rem}
+  .eyebrow{display:none}
+  .report dl{grid-template-columns:minmax(6rem,auto) 1fr;gap:.4rem .9rem}
+  .report dd{margin:0}
+  .choice .time{display:block;font-size:.8rem}
+  .paper{padding:.8rem .9rem}
+  .paper h3{font-size:1.15rem}
+  .verdicts .choice{padding:.7rem .3rem;gap:.35rem;font-size:1rem}
+  /* Keep text and portraits readable even when browser text is enlarged. */
+  .counter{flex-wrap:wrap}
+  .counter>.portrait{max-width:100%}
+  .counter>.quote,.counter>.narrative,.counter>div:last-child{flex:1 1 min(100%,12rem)}
+  :is(#stats,.panel>.stats){width:100%;flex-wrap:wrap;gap:.35rem}:is(#stats,.panel>.stats) .stat{min-width:0;flex:1 1 4.5rem}
+  .face{padding:.35rem}
+  .novel>.where{float:none}
+  .say .portrait{width:3rem}
+  .say .quote.mine{margin-left:2.5rem}
+
+.verdicts{position:sticky;bottom:0;background:var(--panel);padding:.6rem 0;margin-bottom:-.6rem;z-index:3}
+
+}
+.P3{
+.R{color-scheme:dark;--bg:#131b21;--panel:#223036;--card:#19262c;--ink:#f1eadc;--muted:#c8c2b3;--line:#48585b;--accent:#e1bc76;--gold:#a98246;--good:#b9cfac;--red:#e9af99;--shadow:#070b0d88;--hero:linear-gradient(135deg,#251e20,#3b494b)}.R[data-theme=light]{color-scheme:light;--bg:#e9e5dc;--panel:#f8f3e9;--card:#eee8dc;--ink:#25353a;--muted:#4b5656;--line:#a4a29a;--accent:#755323;--gold:#a17a3e;--good:#365e38;--red:#8f3c2c;--shadow:#493c2620}
+*{box-sizing:border-box}.B{margin:0;background:radial-gradient(ellipse at 50% 0,#51626339 0,transparent 55%),var(--bg);font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;color:var(--ink);font-size:1.05rem;line-height:1.75}
+button{font:inherit;color:inherit;cursor:pointer;line-height:1.5;border:1px solid var(--line);background:var(--panel);border-radius:.6rem;padding:.7rem 1rem;transition:background .15s,border-color .15s}
+button:hover{background:var(--card);border-color:var(--accent)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{cursor:default;opacity:.65}button.primary{background:var(--accent);color:var(--bg);font-weight:800;border-color:var(--accent)}button.primary:hover{filter:brightness(1.06)}
+h1,h2,h3,p{margin:0}small{font-size:.85rem}h2{font-size:clamp(1.35rem,9.6px,2rem);line-height:1.45}h3{font-size:1.15rem}a{color:var(--accent)}.shell{max-width:1190px;margin:0 auto;padding:1.5rem clamp(.75rem,9.6px,2rem) 2.5rem}.mast{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.15rem}.ministry{display:flex;align-items:center;gap:.85rem;min-width:0;max-width:100%}.ministry>div:last-child{min-width:0;overflow-wrap:anywhere}.sigil{display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;width:3rem;height:3rem;color:var(--accent);font-family:serif;flex-shrink:0}.eyebrow{font-size:.85rem;color:var(--muted);letter-spacing:.085em;overflow-wrap:anywhere}.ministry b{font-size:1.05rem}.controls{display:flex;gap:.4rem;flex-wrap:wrap}.controls button{font-size:.9rem;padding:.5rem .75rem}
+.title{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;font-weight:800;line-height:1.22;font-size:clamp(2.1rem,22.4px,4.25rem);letter-spacing:-.04em}.title .period{color:var(--accent)}.subtitle{font-size:1rem;color:var(--muted);margin-top:.4rem}.progressline{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1rem 0 1.2rem;align-items:center}.progressline h1{flex:1}.stats{display:flex;gap:.5rem;flex-wrap:wrap}.stat{padding:.5rem .9rem;min-width:7rem;border:1px solid var(--line);background:var(--card);border-radius:.5rem}.stat small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.04em}.stat b{font-size:1.3rem;font-feature-settings:"tnum";line-height:1.25}.stat #clock{color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(17rem,1fr);gap:1.1rem;align-items:start}.main{min-width:0;border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:var(--panel);box-shadow:0 12px 30px var(--shadow)}.scene-hero{position:relative;aspect-ratio:2.2;overflow:hidden;background:var(--hero)}.scene-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block}.badge{position:absolute;left:1rem;bottom:1rem;background:#172127e8;color:#fff8e8;border:1px solid #e1bc7680;padding:.4rem .75rem;border-radius:.3rem;font-size:.9rem}.scene-content{padding:clamp(1rem,9.6px,1.8rem)}.chapter{color:var(--accent);font-size:.85rem;font-weight:700;letter-spacing:.08em;margin-bottom:.35rem}.scene-content h2{margin-bottom:1rem}.narrative{font-size:1.09rem;white-space:pre-line;line-height:1.95}.quote{margin:1rem 0;border-left:3px solid var(--gold);padding:.7rem 1rem;background:var(--card);border-radius:0 .45rem .45rem 0}.quote span{display:block;font-size:.84rem;color:var(--muted);margin-bottom:.2rem}.choices{display:grid;gap:.6rem;margin-top:1.2rem}.choice{text-align:left;background:var(--card);display:flex;align-items:center;gap:1rem;padding:.95rem 1rem;border-radius:.65rem;min-height:3.5rem}.choice .ordinal{border:1px solid var(--line);font-feature-settings:"tnum";font-size:.84rem;flex-shrink:0;width:1.8rem;height:1.8rem;display:grid;place-items:center;color:var(--accent);border-radius:.3rem}.choice .desc{flex:1;min-width:0}.choice .desc b{font-weight:750;display:block}.choice .desc small{color:var(--muted);display:block;margin-top:.3rem;font-size:.85rem}.choice .time{color:var(--muted);font-feature-settings:"tnum";font-size:.85rem;white-space:nowrap}.sidebar{display:grid;gap:.9rem}.side-card{border:1px solid var(--line);background:var(--card);border-radius:.75rem;padding:1rem}.side-card h2{font-size:1.1rem;margin-bottom:.6rem}.side-card p{color:var(--muted);font-size:.95rem}.statusline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:.45rem 0;gap:1rem}.statusline:last-child{border:0}.statusline .v{color:var(--accent);text-align:right}.log{max-height:20rem;overflow:auto;padding:0 .25rem 0 0;margin:0;list-style:none}.log li{border-bottom:1px solid var(--line);padding:.5rem 0;font-size:.93rem;display:grid;grid-template-columns:3rem 1fr;gap:.5rem}.log time{color:var(--accent);font-feature-settings:"tnum"}.log li:last-child{border:0}.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:.5rem;margin-bottom:1rem}.tabs button{border:0;border-radius:.4rem .4rem 0 0;background:none}.tabs button[aria-selected=true]{border-bottom:3px solid var(--accent);color:var(--accent);font-weight:750}.collection{margin-top:1.15rem;border:1px solid var(--line);border-radius:.8rem;padding:1.15rem;background:var(--panel)}.collection-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}.collection h2{font-size:1.2rem}.collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem}.collect{padding:.8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);min-width:0}.collect b{display:block;line-height:1.45}.collect small{display:block;color:var(--muted);margin:.3rem 0}.collect.locked{opacity:.6}.seal{border:3px double var(--red);border-radius:.45rem;padding:.3rem .6rem;color:var(--red);display:inline-block;transform:rotate(-4deg);font-weight:800;letter-spacing:.07em;margin:.6rem 0 0}.end-body{display:grid;gap:1rem}.report{border:1px solid var(--line);border-radius:.6rem;padding:1rem;background:var(--card)}.report h3{border-bottom:1px solid var(--line);padding-bottom:.6rem}.report dl{display:grid;grid-template-columns:minmax(6rem,auto) 1fr;gap:.5rem 1rem;margin:.8rem 0}.report dt{color:var(--muted)}.report dd{margin:0;min-width:0;overflow-wrap:anywhere}.report .sign{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.5rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}.actions{display:flex;gap:.5rem;flex-wrap:wrap}.footer{font-size:.85rem;color:var(--muted);text-align:center;padding:1.5rem 0 0}.file-text{padding:0.8rem 0 0;color:var(--muted);font-size:.93rem}.file-text[hidden]{display:none}.tiny{font-size:.85rem;color:var(--muted)}.skiptxt{position:absolute;left:-10000px}.skiptxt:focus{left:1rem;top:1rem;background:var(--bg);padding:.75rem;z-index:5}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}#scene-title:focus{outline:none}.motion-off *{transition:none!important;animation:none!important}.B:not(.motion-off) .scene-content{animation:fade .13s ease-out}
+.grid{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.title{font-size:clamp(2rem,25.6px,3.5rem)}.scene-hero{aspect-ratio:1.72}.stat{min-width:6rem}.progressline{align-items:flex-start}.log{max-height:12rem}
+.shell{padding:.8rem .65rem 1.4rem}.sidebar{grid-template-columns:1fr}.scene-content{padding:1rem}.choice{gap:.5rem;padding:.8rem .65rem}.choice .time{display:none}.stat b{font-size:1.12rem}.stat{padding:.4rem .6rem;min-width:4.8rem}.report dl{grid-template-columns:1fr;gap:.1rem}.report dd{margin-bottom:.6rem}.mast .controls{width:100%}.scene-hero{aspect-ratio:1.55}
+
+
+[hidden]{display:none!important}
+.R{scroll-padding-top:4.5rem}
+.B{min-height:100vh}
+#content:focus,h2:focus,h3:focus{outline:none}
+a.button{display:inline-block;color:inherit;text-decoration:none;line-height:1.5;border:1px solid var(--line);background:var(--panel);border-radius:.6rem;padding:.7rem 1rem}
+a.button:hover{background:var(--card);border-color:var(--accent)}
+.controls a.button{font-size:.9rem;padding:.5rem .75rem}
+button:focus-visible,a:focus-visible,summary:focus-visible{position:relative;z-index:1}
+.B:not([data-view=main]) #stats{display:none}
+.B[data-view=mode] .title{font-size:clamp(1.3rem,12.8px,1.9rem)}
+.B[data-view=mode] .progressline{margin:.6rem 0 .8rem}
+.B[data-view=mode] .collection{display:none}
+.B:not([data-view=main]) #restart{display:none}
+
+.panel{border:1px solid var(--line);border-radius:1rem;background:var(--panel);box-shadow:0 12px 30px var(--shadow);padding:clamp(1rem,9.6px,1.8rem)}
+.panel>.stats{margin:0 0 1rem}
+.panel h2{margin-bottom:.9rem}
+.tag{display:inline-block;background:var(--accent);color:var(--bg);font-size:.78rem;font-weight:800;line-height:1.4;border-radius:.3rem;padding:.1rem .45rem;margin-right:.45rem;letter-spacing:0;vertical-align:.1em}
+.chapter .tag{margin:0 0 0 .7rem}
+.tag.gone{background:none;color:var(--red);border:1px solid var(--red)}
+.choice .ahead{color:var(--good)!important;font-weight:700}
+.choice.sealed{border:1px dashed var(--line);background:none}
+.choice[data-key]{width:100%}
+.choice .desc small:empty{display:none}
+.broadcast{margin-top:1.1rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.95rem;color:var(--muted)}
+.broadcast span{display:inline-block;border:1px solid var(--line);border-radius:.3rem;font-size:.8rem;padding:0 .45rem;margin-right:.6rem}
+.scene-content>.actions{margin-top:1rem}
+.orders{list-style:none;margin:0;padding:.8rem 1rem;border:2px solid var(--gold);border-radius:.6rem;background:var(--card);display:grid;gap:.4rem;font-weight:700}
+.collect summary{cursor:pointer}
+.collect.locked{opacity:1;border-style:dashed}
+.collect.locked b{color:var(--muted);font-weight:600}
+
+.fox{display:block;width:100%;height:auto}
+.portrait{width:clamp(6.5rem,70.4px,9.5rem);flex-shrink:0;color:var(--accent)}
+.portrait.small{width:4.6rem}
+.counter{display:flex;align-items:center;gap:1rem}
+.counter>.quote,.counter>.narrative,.counter>div:last-child{flex:1;min-width:0}
+.clue{margin-top:.7rem;padding:.6rem .9rem;border:1px solid var(--line);border-radius:.45rem;background:var(--card);font-weight:700}
+.ok b{color:var(--good)}.ng b{color:var(--red)}
+.feedback{min-height:3.6rem;padding:.6rem .9rem;border-radius:.5rem;background:var(--card);border:1px solid var(--line);margin-bottom:1rem;font-size:1rem}
+
+.hub-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.6rem;align-items:center;margin-bottom:1.1rem}
+.hub-top .stats{margin-top:1rem}
+.office{display:block;width:100%;height:auto;border-radius:.7rem;border:1px solid var(--line)}
+.works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.8rem}
+.works>li{display:flex}
+.work{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;width:100%;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:.9rem;background:var(--panel);padding:.9rem 1.1rem;transition:background .15s,border-color .15s}
+a.work:hover{background:var(--card);border-color:var(--accent)}
+.work-art{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:.55rem;background:var(--card)}
+.work-scene{display:block;width:100%;max-width:42rem;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line);border-radius:.7rem;background:var(--card);margin:0 auto 1rem}
+.work small{color:var(--accent);font-weight:700}
+.work p{color:var(--muted);font-size:.97rem;margin-top:.2rem}
+.work.locked{border-style:dashed}
+.work.locked .work-art{filter:grayscale(1);opacity:.5}
+
+.desk-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.1rem;align-items:start}
+.desk .counter .quote{margin:.4rem 0}
+.desk .portrait{width:clamp(5rem,48px,7.5rem)}
+.paper{position:relative;background:#f7f1e3;color:#25353a;border:1px solid #a4a29a;border-radius:.3rem;padding:1rem 1.2rem;box-shadow:0 6px 16px var(--shadow)}
+.paper-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:2rem;font-size:.9rem;color:#4b5656}
+.paper h3{font-size:1.3rem;line-height:1.5;border-bottom:2px solid #25353a;padding-bottom:.4rem;margin-bottom:.6rem}
+.paper dl{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.35rem .8rem;margin:0}
+.paper dl>:last-child{min-height:4.1rem}
+.paper dt{color:#4b5656}.paper dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.urgent{border:2px solid #8f3c2c;color:#8f3c2c;padding:0 .6rem;border-radius:.2rem;transform:rotate(-3deg);font-size:1.05rem}
+.sheets{display:inline-flex;gap:.2rem;margin-left:.6rem;vertical-align:-.2em}
+.sheets i{width:.8rem;height:1.05rem;background:#fff;border:1.5px solid #4b5656;border-radius:.1rem}
+.seal-box{position:absolute;right:1.1rem;bottom:1rem;width:4.2rem;height:4.2rem;border:1px dashed #6d7473;display:grid;place-items:center}
+.ink{display:grid;place-items:center;color:#a02c1c;border:3px solid #a02c1c;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:800;line-height:1.15;font-size:.9rem;transform:rotate(-6deg)}
+.ink.round{width:3.5rem;height:3.5rem;border-radius:.25rem;text-align:center}
+.ink.oval{width:2.5rem;height:2.9rem;border-radius:50%;font-size:1.15rem}
+.ink.paw{border:0;width:3.2rem;height:3.2rem}.ink.paw svg{fill:#a02c1c;width:100%}
+.ink.blank{border:0}
+.rules{border:1px solid var(--line);border-radius:.7rem;background:var(--card);padding:1rem}
+.rules ol{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.1rem}
+.rules li{border-top:1px solid var(--line);padding:.5rem 0;line-height:1.6}
+.rules li>b{color:var(--accent);font-weight:700}
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1.1rem}
+.verdicts .choice{justify-content:center;border-width:2px;font-size:1.1rem}
+.verdicts .desc{flex:0 1 auto}
+.verdicts .choice:active{transform:translateY(2px)}
+.notice{border:2px solid var(--gold);border-radius:.7rem;background:var(--card);padding:1.1rem 1.2rem}
+.notice h3{font-size:1.35rem}
+.notice ul{padding:0;margin:.8rem 0 1.1rem;list-style:none;display:grid;gap:.5rem}
+.notice .choice{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.notice .choice .ordinal{color:inherit;border-color:currentColor}
+.marks{font-size:1.25rem;letter-spacing:.12em;overflow-wrap:anywhere;color:var(--accent)}
+
+.odds{margin:1rem 0 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card)}
+.odds>p:first-child{font-weight:700}
+.odds-bar{display:flex;height:1rem;border-radius:.3rem;overflow:hidden;margin:.5rem 0;gap:2px}
+.odds-bar i{min-width:0}
+.odds-bar .calm{background:var(--good)}.odds-bar .noise{background:var(--accent)}.odds-bar .boss{background:var(--red)}
+.panel>.actions{margin-top:1rem}
+
+.lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.face{padding:.6rem;background:var(--card);border-width:2px;display:block;text-align:center}
+.face:disabled{opacity:1}
+.face:disabled:not(.answer){border-style:dashed}
+.face.answer{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+.face-no{display:block;font-weight:700;margin-top:.3rem}
+.measure{display:block;font-size:.9rem;color:var(--muted);font-feature-settings:"tnum"}
+.reference{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
+
+/* 本編 */
+.main-story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:1.4rem;border:2px solid var(--gold);margin-bottom:1.1rem}
+.main-story h2{margin:.2rem 0 .4rem}
+.main-story .go{margin-top:1rem;background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:800}
+.main-story .go:hover{filter:brightness(1.06)}
+.novel{max-width:46rem;margin:0 auto}
+.novel>p,.lines>p{font-size:1.09rem;line-height:2;margin-bottom:1rem}
+.novel>.where{float:right;margin:0;font-size:.9rem;line-height:1.75;color:var(--muted)}
+.novel .work-scene{max-width:none}
+.novel img.work-scene{aspect-ratio:2.2;object-position:50% 40%}
+.night{aspect-ratio:auto;background:none;border:0}
+.novel .paper{margin:0 0 1.2rem}
+.paper-title{font-size:1.25rem;font-weight:700;line-height:1.6}
+.paper-title:not(:last-child){border-bottom:2px solid #25353a;padding-bottom:.4rem;margin-bottom:.6rem}
+.novel .paper dl>:last-child{min-height:0}
+.paper-text{white-space:pre-line;line-height:2.1}
+.paper-foot{text-align:right;margin-top:.5rem}
+.say{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:1rem}
+.say .portrait{width:3.8rem}
+.say .quote{flex:1;min-width:0;margin:0}
+.say .quote p+p{margin-top:.5rem}
+.say .quote.mine{border-left:0;border-right:3px solid var(--gold);border-radius:.45rem 0 0 .45rem;margin-left:4.6rem}
+.gauge{margin-bottom:1rem}
+.gauge b{font-feature-settings:"tnum"}
+.novel .choices,.novel .verdicts{margin-top:1.4rem}
+.chapters{margin-top:1.2rem}
+.chapters summary{cursor:pointer;padding:.5rem 0}
+
+
+  .main-story{grid-template-columns:1fr}
+  .hub-top,.desk-grid{grid-template-columns:1fr}
+  .lineup{grid-template-columns:1fr 1fr}
+  .scene-hero{aspect-ratio:2.1}
+  .B:not([data-view=hub]) :is(.ministry,.subtitle){display:none}
+  .B:not([data-view=hub]) .mast{padding-bottom:.6rem;margin-bottom:.4rem}
+  .B[data-view=main] .title{font-size:1.5rem}
+  .B[data-view=main] .progressline{margin:.6rem 0;gap:.5rem}
+  .B[data-view=main] #stats{position:sticky;top:0;z-index:4}
+
+
+  .controls button,.controls a.button{padding:.45rem .6rem;font-size:.85rem}
+  .eyebrow{display:none}
+  .report dl{grid-template-columns:minmax(6rem,auto) 1fr;gap:.4rem .9rem}
+  .report dd{margin:0}
+  .choice .time{display:block;font-size:.8rem}
+  .paper{padding:.8rem .9rem}
+  .paper h3{font-size:1.15rem}
+  .verdicts .choice{padding:.7rem .3rem;gap:.35rem;font-size:1rem}
+  /* Keep text and portraits readable even when browser text is enlarged. */
+  .counter{flex-wrap:wrap}
+  .counter>.portrait{max-width:100%}
+  .counter>.quote,.counter>.narrative,.counter>div:last-child{flex:1 1 min(100%,12rem)}
+  :is(#stats,.panel>.stats){width:100%;flex-wrap:wrap;gap:.35rem}:is(#stats,.panel>.stats) .stat{min-width:0;flex:1 1 4.5rem}
+  .face{padding:.35rem}
+  .novel>.where{float:none}
+  .say .portrait{width:3rem}
+  .say .quote.mine{margin-left:2.5rem}
+
+.verdicts{position:sticky;bottom:0;background:var(--panel);padding:.6rem 0;margin-bottom:-.6rem;z-index:3}
+
+}]]></style><rect width="100%" height="100%" fill="#777"/><foreignObject x="0" y="0" width="320" height="3400"><div xmlns="http://www.w3.org/1999/xhtml" class="P0"><div class="R" data-theme="dark" style="background:var(--bg);height:3400px;overflow:hidden"><div class="B" data-view="hub" style="background:var(--bg);min-height:100%"><div class="shell">
+<header class="mast"><div class="ministry"><div class="sigil" aria-hidden="true">無</div><div><div class="eyebrow">TIBESUNA · END-OF-YEAR OPERATIONS</div><b>チベスナ王国　年末退庁対策本部</b></div></div><div class="controls"><a class="button" id="to-hub" href="#ichiran" hidden="">業務一覧</a><button id="sound" type="button" aria-pressed="false">音：OFF</button><button id="theme" type="button">☀ ライト</button><button id="motion" type="button" aria-pressed="true">演出：ON</button><button id="restart" type="button">最初から</button></div></header>
+<div class="progressline"><div><h1 class="title">退庁させてください<span class="period">。</span></h1><p class="subtitle" id="subtitle">最後の出勤日。仕事が終われば、ビールが待っている。</p></div><div class="stats" id="stats" role="group" aria-label="現在の状況"><div class="stat"><small>王国標準時</small><b id="clock">16:32</b></div><div class="stat"><small>業務を増やした数</small><b id="count">0</b></div><div class="stat"><small>感情</small><b>無</b></div></div></div>
+<main id="content" tabindex="-1">
+<section id="hub"><div class="panel main-story"><div style="width:100%;height:100%;background:#456"></div><div><div class="chapter">本編　全8章</div><h2 tabindex="-1">四番目の承認者</h2><p>毎年、仕事納めの日に渡される茶色い封筒。承認欄の四番目は、誰なのか。</p><a class="button go" href="#monogatari">読みはじめる</a></div></div>
+      <div class="panel hub-top"><div class="hub-office" role="img" aria-label="庁舎の窓。50のうち2が消灯"><svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 400 282" aria-hidden="true" focusable="false">
+      <rect width="400" height="282" fill="#1d2b3a"></rect><path d="M0 186 L70 92 L130 152 L230 52 L320 142 L400 82 V282 H0Z" fill="#26394b"></path>
+      <g fill="#dfe7ee"><circle cx="24" cy="40" r="2.4"></circle><circle cx="66" cy="96" r="2.4"></circle><circle cx="110" cy="22" r="2.4"></circle><circle cx="300" cy="30" r="2.4"></circle><circle cx="352" cy="78" r="2.4"></circle><circle cx="380" cy="26" r="2.4"></circle><circle cx="20" cy="160" r="2.4"></circle><circle cx="386" cy="170" r="2.4"></circle></g>
+      <path d="M150 58 L200 14 L250 58Z" fill="#3a2d2a" stroke="#0c1217" stroke-width="2"></path><circle cx="200" cy="44" r="10" fill="#f4efe4" stroke="#0c1217" stroke-width="2"></circle><path d="M200 44V37M200 44L205 47" stroke="#0c1217" stroke-width="2" stroke-linecap="round"></path>
+      <rect x="30" y="58" width="340" height="224" fill="#5b4a41" stroke="#0c1217" stroke-width="2"></rect><rect x="24" y="54" width="352" height="12" fill="#3a2d2a" stroke="#0c1217" stroke-width="2"></rect><g><rect x="43" y="78" width="22" height="22" rx="2" fill="#16202a" stroke="#0c1217" stroke-width="2"></rect></g><g><rect x="75" y="78" width="22" height="22" rx="2" fill="#16202a" stroke="#0c1217" stroke-width="2"></rect></g><g><rect x="107" y="78" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M109 100l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="139" y="78" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M141 100l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="171" y="78" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M173 100l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="203" y="78" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M205 100l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="235" y="78" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M237 100l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="267" y="78" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M269 100l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="299" y="78" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M301 100l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="331" y="78" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M333 100l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="43" y="110" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M45 132l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="75" y="110" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M77 132l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="107" y="110" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M109 132l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="139" y="110" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M141 132l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="171" y="110" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M173 132l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="203" y="110" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M205 132l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="235" y="110" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M237 132l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="267" y="110" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M269 132l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="299" y="110" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M301 132l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="331" y="110" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M333 132l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="43" y="142" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M45 164l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="75" y="142" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M77 164l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="107" y="142" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M109 164l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="139" y="142" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M141 164l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="171" y="142" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M173 164l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="203" y="142" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M205 164l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="235" y="142" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M237 164l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="267" y="142" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M269 164l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="299" y="142" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M301 164l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="331" y="142" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M333 164l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="43" y="174" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M45 196l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="75" y="174" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M77 196l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="107" y="174" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M109 196l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="139" y="174" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M141 196l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="171" y="174" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M173 196l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="203" y="174" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M205 196l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="235" y="174" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M237 196l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="267" y="174" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M269 196l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="299" y="174" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M301 196l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="331" y="174" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M333 196l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="43" y="206" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M45 228l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="75" y="206" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M77 228l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="107" y="206" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M109 228l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="139" y="206" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M141 228l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="171" y="206" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M173 228l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="203" y="206" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M205 228l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="235" y="206" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M237 228l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="267" y="206" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M269 228l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="299" y="206" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M301 228l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g><g><rect x="331" y="206" width="22" height="22" rx="2" fill="#f3c566" stroke="#0c1217" stroke-width="2"></rect><path d="M333 228l2-10 4 4h6l4-4 2 10z" fill="#5a4123" opacity=".75"></path></g>
+      <path d="M178 282 V252 Q200 236 222 252 V282Z" fill="#2a1d19" stroke="#0c1217" stroke-width="2"></path>
+      <path d="M0 282 Q60 270 130 277 T270 277 T400 274 V282Z" fill="#e9eef2"></path></svg></div>
+      <div><div class="chapter">年末特別業務　大改正</div><h2 tabindex="-1">まだ、明かりがついている。</h2>
+        <p class="narrative">庁舎の窓は50。結末を一つ見つけるたびに、誰かが帰って一つ消えます。どの業務からでも、飲みながらでも、できます。</p>
+        
+        <div class="stats"><div class="stat"><small>消灯</small><b>2/50</b></div><div class="stat"><small>現在の役職</small><b>見習い退庁者</b></div><div class="stat"><small>次の辞令まで</small><b>あと1</b></div></div></div></div>
+      <ul class="works"><li><a class="work" href="#honpen"><div style="width:100%;height:100%;background:#456"></div><div><small>第一号業務　結末 2/20</small><h3>退庁させてください。</h3><p>もしも、あの日に別の道を選んでいたら。寄り道だらけの二十の結末。</p></div></a></li><li><a class="work" href="#madoguchi"><div style="width:100%;height:100%;background:#456"></div><div><small>第二号業務　結末 0/7</small><h3>窓口を、閉めさせてください。</h3><p>増えていく規程を見ながら、書類をさばく。</p></div></a></li><li><a class="work" href="#hirune"><div style="width:100%;height:100%;background:#456"></div><div><small>第三号業務　結末 0/6</small><h3>昼寝を、させてください。</h3><p>休憩六十分。「あと五分」を何回言えるか。</p></div></a></li><li><a class="work" href="#kaoiro"><div style="width:100%;height:100%;background:#456"></div><div><small>第四号業務　結末 0/3</small><h3>顔色を、うかがわせてください。</h3><p>全員、無表情。一人だけ、怒っている。</p></div></a></li><li><a class="work" href="#shigotohajime"><div style="width:100%;height:100%;background:#456"></div><div><small>第五号業務　結末 0/14</small><h3>登庁したくありません。</h3><p>一月四日の朝。去年の結末が、机の上で待っている。</p></div></a></li></ul></section>
+<section id="mode" hidden=""></section>
+<div class="grid" id="main" hidden="">
+<article class="main"><div class="scene-hero" id="hero"><div style="width:100%;height:100%;background:#456"></div><div id="location" class="badge">王国庁舎・総務課</div></div><div class="scene-content" id="scene" aria-live="off"><div class="chapter">第1局　業務終了準備</div><h2 id="scene-title" tabindex="-1">16時32分、最後の封筒。</h2><p class="narrative">今年の業務は終わった。机の上を片付け、暖房を切り、ジャケットを着た。湖畔の最終便まであと43分。
+そこへ、上司が無表情のまま、茶色い封筒を置いていった。</p><div class="quote"><span>課長</span>「今日中で大丈夫です。」</div><div class="choices" role="group" aria-label="あなたの行動"><button class="choice" type="button" data-choice="0"><span aria-hidden="true" class="ordinal">1</span><span class="desc"><b>封筒を開ける</b><small>最後の仕事なら、終わらせてから帰ろう。</small><small class="ahead">この先に未発見の結末 12件</small></span><span class="time"> +3分</span></button><button class="choice" type="button" data-choice="1"><span aria-hidden="true" class="ordinal">2</span><span class="desc"><b>先にロッカーへ</b><small>コートと鍵だけ確保する。</small><small class="ahead">この先に未発見の結末 11件</small></span><span class="time"> +2分</span></button><button class="choice" type="button" data-choice="2"><span aria-hidden="true" class="ordinal">3</span><span class="desc"><b>庁内メールを確認</b><small>最後の連絡が届いていないか確認する。</small><small class="ahead">この先に未発見の結末 12件</small></span><span class="time"> +3分</span></button><button class="choice" type="button" data-choice="3"><span aria-hidden="true" class="ordinal">4</span><span class="desc"><b><span class="tag">改正</span>給湯室に寄る</b><small>最後に一杯だけ。封筒は逃げない。</small><small class="ahead">この先に未発見の結末 17件</small></span><span class="time"> +4分</span></button></div></div></article>
+<aside class="sidebar" aria-label="庁内情報">
+<section class="side-card"><h2>現在の業務予定</h2><div id="plan"><div class="statusline"><span>退庁予定</span><span class="v">17:00</span></div><div class="statusline"><span>湖畔行き最終便</span><span class="v">17:15</span></div></div><div class="statusline"><span>ビール</span><span class="v" id="beer-status">未開栓</span></div><div class="statusline"><span>実際の残り時間</span><span class="v" id="remaining">28分</span></div><p class="tiny" style="margin-top:.55rem">※時間は選択したときだけ進みます。画面を見ながらのんびり考えても大丈夫。</p></section>
+<section class="side-card"><h2>業務日誌</h2><ol class="log" id="log"><li><time>16:32</time><span>退庁する意志を確認</span></li></ol></section>
+<section class="side-card"><h2>本部の申し送り</h2><p>最終退庁に際し、最終退庁者の確認をもって、最終退庁を確認した旨を確認してください。</p><button id="go-files" type="button" style="margin-top:.7rem">庁内資料を見る</button></section>
+</aside>
+</div>
+</main>
+<section class="collection" id="collection"><div class="collection-head"><h2>王国公文書保管庫</h2><span id="totals" class="tiny">結末 2/50 ・文書 0/30 ・表彰 1/12</span></div><div class="tabs" role="tablist" aria-label="保管庫"><button type="button" role="tab" id="t-end" aria-controls="collection-panel" aria-selected="true" tabindex="0" data-tab="end">結末一覧</button><button type="button" role="tab" id="t-doc" aria-controls="collection-panel" aria-selected="false" tabindex="-1" data-tab="doc">回収文書</button><button type="button" role="tab" id="t-medal" aria-controls="collection-panel" aria-selected="false" tabindex="-1" data-tab="medal">表彰</button></div><div class="collection-grid" role="tabpanel" id="collection-panel" aria-labelledby="t-end"><details class="collect"><summary><small>E01｜記録済み</small><b>制度上も物理的にも退庁</b><span class="seal">正式退庁</span></summary><p class="file-text">あなたの提出物は受理され、部署の明かりが落ちた。最終便には間に合い、湖畔の酒場で麦酒を注文した。公印を押す必要のない世界が、まだ残っていた。</p></details><details class="collect"><summary><small>E02｜記録済み</small><b>全員返信による王国非常事態</b><span class="seal">通信障害</span></summary><p class="file-text">あなたの「返信不要です」に、127名が「承知しました」と返信した。通知は隣接省庁にも転送され、王国は返信不要の通知を停止する暫定措置を発動した。年明けの再発防止委員会が決まった。</p></details><div class="collect locked"><small>E03</small><b>未発見の結末</b><span class="tiny">手がかり：議題を増やしてみる。</span></div><div class="collect locked"><small>E04</small><b>未発見の結末</b><span class="tiny">手がかり：自分より先に、帰るものがある。</span></div><div class="collect locked"><small>E05</small><b>未発見の結末</b><span class="tiny">手がかり：見覚えのある顔と、同じ列車に。</span></div><div class="collect locked"><small>E06</small><b>未発見の結末</b><span class="tiny">手がかり：古い冊子に、よいことが書いてある。</span></div><div class="collect locked"><small>E07</small><b>未発見の結末</b><span class="tiny">手がかり：味を、きちんと確認する。</span></div><div class="collect locked"><small>E08</small><b>未発見の結末</b><span class="tiny">手がかり：予定を取り下げるか、借り直すか。</span></div><div class="collect locked"><small>E09</small><b>未発見の結末</b><span class="tiny">手がかり：鍵を、規程どおりに戻す。</span></div><div class="collect locked"><small>E10</small><b>未発見の結末</b><span class="tiny">手がかり：できなかったことを、報告する。</span></div><div class="collect locked"><small>E11</small><b>未発見の結末</b><span class="tiny">手がかり：確認を飛ばして、普通に飲む。</span></div><div class="collect locked"><small>E12</small><b>未発見の結末</b><span class="tiny">手がかり：給湯室の機械に、辞令を。</span></div><div class="collect locked"><small>E13</small><b>未発見の結末</b><span class="tiny">手がかり：確認書に、小さな紙を貼る。</span></div><div class="collect locked"><small>E14</small><b>未発見の結末</b><span class="tiny">手がかり：印章担当に、冬の野菜を。</span></div><div class="collect locked"><small>E15</small><b>未発見の結末</b><span class="tiny">手がかり：電卓の音のほうへ。正直に。</span></div><div class="collect locked"><small>E16</small><b>未発見の結末</b><span class="tiny">手がかり：検査官の本音を聞く。</span></div><div class="collect locked"><small>E17</small><b>未発見の結末</b><span class="tiny">手がかり：給湯室のとなりで、五分。</span></div><div class="collect locked"><small>E18</small><b>未発見の結末</b><span class="tiny">手がかり：最後の日に、階段を使わない。</span></div><div class="collect locked"><small>E19</small><b>未発見の結末</b><span class="tiny">手がかり：外へ出て、空を見上げる。</span></div><div class="collect locked"><small>E20</small><b>未発見の結末</b><span class="tiny">手がかり：駅で会った課長に、言うべき一言。</span></div><div class="collect locked"><small>Y01</small><b>未発見の結末</b><span class="tiny">手がかり：去年の正式な退庁を、主張する。</span></div><div class="collect locked"><small>Y02</small><b>未発見の結末</b><span class="tiny">手がかり：列車の前例を、布団に。</span></div><div class="collect locked"><small>Y03</small><b>未発見の結末</b><span class="tiny">手がかり：目を閉じて検討する。</span></div><div class="collect locked"><small>Y04</small><b>未発見の結末</b><span class="tiny">手がかり：理由は、一行で。</span></div><div class="collect locked"><small>Y05</small><b>未発見の結末</b><span class="tiny">手がかり：反対側の扉が、開いている。</span></div><div class="collect locked"><small>Y06</small><b>未発見の結末</b><span class="tiny">手がかり：去年の鍵の件が、続いている。</span></div><div class="collect locked"><small>Y07</small><b>未発見の結末</b><span class="tiny">手がかり：期間内の全員返信。</span></div><div class="collect locked"><small>Y08</small><b>未発見の結末</b><span class="tiny">手がかり：去年の全員返信には、続きがある。</span></div><div class="collect locked"><small>Y09</small><b>未発見の結末</b><span class="tiny">手がかり：去年の席が、空いている。</span></div><div class="collect locked"><small>Y10</small><b>未発見の結末</b><span class="tiny">手がかり：会議室で、御達を読む。</span></div><div class="collect locked"><small>Y11</small><b>未発見の結末</b><span class="tiny">手がかり：麦酒の伝票が、二枚ある。</span></div><div class="collect locked"><small>Y12</small><b>未発見の結末</b><span class="tiny">手がかり：封筒を、その日のうちに。</span></div><div class="collect locked"><small>Y13</small><b>未発見の結末</b><span class="tiny">手がかり：課長の言葉に、甘える。</span></div><div class="collect locked"><small>Y14</small><b>未発見の結末</b><span class="tiny">手がかり：封筒の持ち主は、誰か。</span></div><div class="collect locked"><small>W01</small><b>未発見の結末</b><span class="tiny">手がかり：始末書を二枚までに抑えて、窓口を閉める。</span></div><div class="collect locked"><small>W02</small><b>未発見の結末</b><span class="tiny">手がかり：始末書なしで、窓口を閉める。</span></div><div class="collect locked"><small>W03</small><b>未発見の結末</b><span class="tiny">手がかり：いろいろ間違える。</span></div><div class="collect locked"><small>W04</small><b>未発見の結末</b><span class="tiny">手がかり：何でも受理し続ける。</span></div><div class="collect locked"><small>W05</small><b>未発見の結末</b><span class="tiny">手がかり：何でも差し戻し続ける。</span></div><div class="collect locked"><small>W06</small><b>未発見の結末</b><span class="tiny">手がかり：何でもよそへ回し続ける。</span></div><div class="collect locked"><small>W07</small><b>未発見の結末</b><span class="tiny">手がかり：無限残業で、三十件を正しくさばく。</span></div><div class="collect locked"><small>N01</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を合計四十分以上。</span></div><div class="collect locked"><small>N02</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を合計二十分以上。</span></div><div class="collect locked"><small>N03</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を少しだけ。</span></div><div class="collect locked"><small>N04</small><b>未発見の結末</b><span class="tiny">手がかり：一分も寝ない。</span></div><div class="collect locked"><small>N05</small><b>未発見の結末</b><span class="tiny">手がかり：課長に、二度見つかる。</span></div><div class="collect locked"><small>N06</small><b>未発見の結末</b><span class="tiny">手がかり：眠そうな課長を、誘う。</span></div><div class="collect locked"><small>F01</small><b>未発見の結末</b><span class="tiny">手がかり：全問、見分ける。</span></div><div class="collect locked"><small>F02</small><b>未発見の結末</b><span class="tiny">手がかり：半分くらい、見分ける。</span></div><div class="collect locked"><small>F03</small><b>未発見の結末</b><span class="tiny">手がかり：ほとんど、見分けられない。</span></div></div><p class="tiny" style="margin-top:.8rem">経験した結末・入手文書はこのブラウザーに保存。<button type="button" id="clear" style="padding:.25rem .5rem;font-size:.8rem">記録を消去</button></p></section>
+<footer class="footer">架空の王国を舞台にした年末の小品。公式設定とは無関係の特別編です。<br/>このゲームに登場する業務効率化は、いずれも実現していません。</footer></div></div></div></div></foreignObject><foreignObject x="336" y="0" width="320" height="3400"><div xmlns="http://www.w3.org/1999/xhtml" class="P1"><div class="R" data-theme="dark" style="background:var(--bg);height:3400px;overflow:hidden"><div class="B" data-view="mode" style="background:var(--bg);min-height:100%"><div class="shell">
+<header class="mast"><div class="ministry"><div class="sigil" aria-hidden="true">無</div><div><div class="eyebrow">TIBESUNA · END-OF-YEAR OPERATIONS</div><b>チベスナ王国　年末退庁対策本部</b></div></div><div class="controls"><a class="button" id="to-hub" href="#ichiran">業務一覧</a><button id="sound" type="button" aria-pressed="false">音：OFF</button><button id="theme" type="button">☀ ライト</button><button id="motion" type="button" aria-pressed="true">演出：ON</button><button id="restart" type="button">最初から</button></div></header>
+<div class="progressline"><div><h1 class="title">退庁させてください<span class="period">。</span></h1><p class="subtitle" id="subtitle">毎年、仕事納めの日に渡される茶色い封筒。承認欄の四番目は、誰なのか。</p></div><div class="stats" id="stats" role="group" aria-label="現在の状況"><div class="stat"><small>王国標準時</small><b id="clock">16:32</b></div><div class="stat"><small>業務を増やした数</small><b id="count">0</b></div><div class="stat"><small>感情</small><b>無</b></div></div></div>
+<main id="content" tabindex="-1">
+<section id="hub" hidden=""></section>
+<section id="mode"><div class="panel novel"><p class="where">16:50　印章管理窓口</p><div class="chapter">本編　第二章「芋の印」</div><h2 tabindex="-1">二通め。湖畔から。</h2><div style="width:100%;height:100%;background:#456"></div>
+      <div class="lines"><div class="say"><div class="portrait"><svg xmlns="http://www.w3.org/2000/svg" class="fox" viewBox="0 0 200 222" aria-hidden="true" focusable="false">
+      <path d="M22 222 Q30 178 68 172 L132 172 Q170 178 178 222Z" fill="#2f4a58" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M74 172 L100 206 L126 172Z" fill="#f4efe4" stroke="#2b211b" stroke-width="2.5"></path><path d="M94 186 L106 186 L110 222 L90 222Z" fill="#8f3c2c"></path>
+      
+      <path d="M100 36 C70 36 50 48 42 74 C36 94 10 116 13 136 C16 154 44 164 62 168 Q82 184 100 184 T138 168 C156 164 184 154 187 136 C190 116 164 94 158 74 C150 48 130 36 100 36Z" fill="#b99873" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M16 134 Q38 118 60 128 Q78 140 66 160 Q42 162 24 150Z M184 134 Q162 118 140 128 Q122 140 134 160 Q158 162 176 150Z" fill="#e6d8c0"></path>
+      <path d="M100 82 Q84 112 74 138 Q70 170 100 178 Q130 170 126 138 Q116 112 100 82Z" fill="#e6d8c0"></path>
+      <path d="M20 140l-8 5M26 149l-7 7M180 140l8 5M174 149l7 7" stroke="#2b211b" stroke-width="3" stroke-linecap="round"></path>
+      <path d="M42 82 L86 86M158 82 L114 86" stroke="#6b4f38" stroke-width="5" stroke-linecap="round"></path>
+      <clipPath id="lid0"><path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z"></path></clipPath>
+      <path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z" fill="#f0d9a0"></path><g clip-path="url(#lid0)"><circle cx="64" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M42 98 Q64 92.41 86 102" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path><clipPath id="lid1"><path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z"></path></clipPath>
+      <path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z" fill="#f0d9a0"></path><g clip-path="url(#lid1)"><circle cx="136" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M114 102 Q136 92.41 158 98" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path>
+      <path d="M87 134 Q100 126 113 134 Q110 147 100 149 Q90 147 87 134Z" fill="#2b211b"></path><path d="M95 134 Q100 131 104 134" stroke="#8d7a6c" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+      <path d="M100 149V158M78 160 Q90 160 100 158 Q110 160 122 160" fill="none" stroke="#2b211b" stroke-width="3.5" stroke-linecap="round"></path>
+      <path d="M44 52 Q48 14 100 14 T156 52Z" fill="#31465a" stroke="#2b211b" stroke-width="3"></path><path d="M34 54 Q100 38 166 54 Q100 70 34 54Z" fill="#22313f" stroke="#2b211b" stroke-width="3"></path><circle cx="100" cy="34" r="7" fill="#e1bc76"></circle>
+      
+    </svg></div><div class="quote"><span>警備担当</span><p>「……通りました。三十一年で、初めてです。」</p></div></div><p>黒い靴はその場で一度、足ぶみをしてから去っていった。</p><div class="paper"><div class="paper-head"><span>様式 第3号</span></div><p class="paper-title">お席の取り置きを延ばす願（三年目）</p>
+    <dl><dt>届出人</dt><dd>湖畔の酒場の主人</dd><dt>内容</dt><dd>総務課の方のお席を、今年も窓ぎわに取ってあります。泡の都合がありますので、今日のうちにお越しください。</dd></dl></div><p>宛名は、自分だった。</p></div>
+      <div class="verdicts" role="group" aria-label="判定"><button type="button" class="choice" data-key="0"><span class="ordinal" aria-hidden="true">1</span><span class="desc"><b>受理</b></span></button><button type="button" class="choice" data-key="1"><span class="ordinal" aria-hidden="true">2</span><span class="desc"><b>差戻し</b></span></button><button type="button" class="choice" data-key="2"><span class="ordinal" aria-hidden="true">3</span><span class="desc"><b>よそへ回す</b></span></button></div>
+      <div class="actions"><button type="button" id="story-back">↩ 一つ前の場面に戻る</button></div></div></section>
+<div class="grid" id="main" hidden="">
+<article class="main"><div class="scene-hero" id="hero"><div style="width:100%;height:100%;background:#456"></div><div id="location" class="badge">王国庁舎・総務課</div></div><div class="scene-content" id="scene" aria-live="off"><div class="chapter">第1局　業務終了準備</div><h2 id="scene-title" tabindex="-1">16時32分、最後の封筒。</h2><p class="narrative">今年の業務は終わった。机の上を片付け、暖房を切り、ジャケットを着た。湖畔の最終便まであと43分。
+そこへ、上司が無表情のまま、茶色い封筒を置いていった。</p><div class="quote"><span>課長</span>「今日中で大丈夫です。」</div><div class="choices" role="group" aria-label="あなたの行動"><button class="choice" type="button" data-choice="0"><span aria-hidden="true" class="ordinal">1</span><span class="desc"><b>封筒を開ける</b><small>最後の仕事なら、終わらせてから帰ろう。</small><small class="ahead">この先に未発見の結末 12件</small></span><span class="time"> +3分</span></button><button class="choice" type="button" data-choice="1"><span aria-hidden="true" class="ordinal">2</span><span class="desc"><b>先にロッカーへ</b><small>コートと鍵だけ確保する。</small><small class="ahead">この先に未発見の結末 11件</small></span><span class="time"> +2分</span></button><button class="choice" type="button" data-choice="2"><span aria-hidden="true" class="ordinal">3</span><span class="desc"><b>庁内メールを確認</b><small>最後の連絡が届いていないか確認する。</small><small class="ahead">この先に未発見の結末 12件</small></span><span class="time"> +3分</span></button><button class="choice" type="button" data-choice="3"><span aria-hidden="true" class="ordinal">4</span><span class="desc"><b><span class="tag">改正</span>給湯室に寄る</b><small>最後に一杯だけ。封筒は逃げない。</small><small class="ahead">この先に未発見の結末 17件</small></span><span class="time"> +4分</span></button></div></div></article>
+<aside class="sidebar" aria-label="庁内情報">
+<section class="side-card"><h2>現在の業務予定</h2><div id="plan"><div class="statusline"><span>退庁予定</span><span class="v">17:00</span></div><div class="statusline"><span>湖畔行き最終便</span><span class="v">17:15</span></div></div><div class="statusline"><span>ビール</span><span class="v" id="beer-status">未開栓</span></div><div class="statusline"><span>実際の残り時間</span><span class="v" id="remaining">28分</span></div><p class="tiny" style="margin-top:.55rem">※時間は選択したときだけ進みます。画面を見ながらのんびり考えても大丈夫。</p></section>
+<section class="side-card"><h2>業務日誌</h2><ol class="log" id="log"><li><time>16:32</time><span>退庁する意志を確認</span></li></ol></section>
+<section class="side-card"><h2>本部の申し送り</h2><p>最終退庁に際し、最終退庁者の確認をもって、最終退庁を確認した旨を確認してください。</p><button id="go-files" type="button" style="margin-top:.7rem">庁内資料を見る</button></section>
+</aside>
+</div>
+</main>
+<section class="collection" id="collection"><div class="collection-head"><h2>王国公文書保管庫</h2><span id="totals" class="tiny">結末 2/50 ・文書 0/30 ・表彰 1/12</span></div><div class="tabs" role="tablist" aria-label="保管庫"><button type="button" role="tab" id="t-end" aria-controls="collection-panel" aria-selected="true" tabindex="0" data-tab="end">結末一覧</button><button type="button" role="tab" id="t-doc" aria-controls="collection-panel" aria-selected="false" tabindex="-1" data-tab="doc">回収文書</button><button type="button" role="tab" id="t-medal" aria-controls="collection-panel" aria-selected="false" tabindex="-1" data-tab="medal">表彰</button></div><div class="collection-grid" role="tabpanel" id="collection-panel" aria-labelledby="t-end"><details class="collect"><summary><small>E01｜記録済み</small><b>制度上も物理的にも退庁</b><span class="seal">正式退庁</span></summary><p class="file-text">あなたの提出物は受理され、部署の明かりが落ちた。最終便には間に合い、湖畔の酒場で麦酒を注文した。公印を押す必要のない世界が、まだ残っていた。</p></details><details class="collect"><summary><small>E02｜記録済み</small><b>全員返信による王国非常事態</b><span class="seal">通信障害</span></summary><p class="file-text">あなたの「返信不要です」に、127名が「承知しました」と返信した。通知は隣接省庁にも転送され、王国は返信不要の通知を停止する暫定措置を発動した。年明けの再発防止委員会が決まった。</p></details><div class="collect locked"><small>E03</small><b>未発見の結末</b><span class="tiny">手がかり：議題を増やしてみる。</span></div><div class="collect locked"><small>E04</small><b>未発見の結末</b><span class="tiny">手がかり：自分より先に、帰るものがある。</span></div><div class="collect locked"><small>E05</small><b>未発見の結末</b><span class="tiny">手がかり：見覚えのある顔と、同じ列車に。</span></div><div class="collect locked"><small>E06</small><b>未発見の結末</b><span class="tiny">手がかり：古い冊子に、よいことが書いてある。</span></div><div class="collect locked"><small>E07</small><b>未発見の結末</b><span class="tiny">手がかり：味を、きちんと確認する。</span></div><div class="collect locked"><small>E08</small><b>未発見の結末</b><span class="tiny">手がかり：予定を取り下げるか、借り直すか。</span></div><div class="collect locked"><small>E09</small><b>未発見の結末</b><span class="tiny">手がかり：鍵を、規程どおりに戻す。</span></div><div class="collect locked"><small>E10</small><b>未発見の結末</b><span class="tiny">手がかり：できなかったことを、報告する。</span></div><div class="collect locked"><small>E11</small><b>未発見の結末</b><span class="tiny">手がかり：確認を飛ばして、普通に飲む。</span></div><div class="collect locked"><small>E12</small><b>未発見の結末</b><span class="tiny">手がかり：給湯室の機械に、辞令を。</span></div><div class="collect locked"><small>E13</small><b>未発見の結末</b><span class="tiny">手がかり：確認書に、小さな紙を貼る。</span></div><div class="collect locked"><small>E14</small><b>未発見の結末</b><span class="tiny">手がかり：印章担当に、冬の野菜を。</span></div><div class="collect locked"><small>E15</small><b>未発見の結末</b><span class="tiny">手がかり：電卓の音のほうへ。正直に。</span></div><div class="collect locked"><small>E16</small><b>未発見の結末</b><span class="tiny">手がかり：検査官の本音を聞く。</span></div><div class="collect locked"><small>E17</small><b>未発見の結末</b><span class="tiny">手がかり：給湯室のとなりで、五分。</span></div><div class="collect locked"><small>E18</small><b>未発見の結末</b><span class="tiny">手がかり：最後の日に、階段を使わない。</span></div><div class="collect locked"><small>E19</small><b>未発見の結末</b><span class="tiny">手がかり：外へ出て、空を見上げる。</span></div><div class="collect locked"><small>E20</small><b>未発見の結末</b><span class="tiny">手がかり：駅で会った課長に、言うべき一言。</span></div><div class="collect locked"><small>Y01</small><b>未発見の結末</b><span class="tiny">手がかり：去年の正式な退庁を、主張する。</span></div><div class="collect locked"><small>Y02</small><b>未発見の結末</b><span class="tiny">手がかり：列車の前例を、布団に。</span></div><div class="collect locked"><small>Y03</small><b>未発見の結末</b><span class="tiny">手がかり：目を閉じて検討する。</span></div><div class="collect locked"><small>Y04</small><b>未発見の結末</b><span class="tiny">手がかり：理由は、一行で。</span></div><div class="collect locked"><small>Y05</small><b>未発見の結末</b><span class="tiny">手がかり：反対側の扉が、開いている。</span></div><div class="collect locked"><small>Y06</small><b>未発見の結末</b><span class="tiny">手がかり：去年の鍵の件が、続いている。</span></div><div class="collect locked"><small>Y07</small><b>未発見の結末</b><span class="tiny">手がかり：期間内の全員返信。</span></div><div class="collect locked"><small>Y08</small><b>未発見の結末</b><span class="tiny">手がかり：去年の全員返信には、続きがある。</span></div><div class="collect locked"><small>Y09</small><b>未発見の結末</b><span class="tiny">手がかり：去年の席が、空いている。</span></div><div class="collect locked"><small>Y10</small><b>未発見の結末</b><span class="tiny">手がかり：会議室で、御達を読む。</span></div><div class="collect locked"><small>Y11</small><b>未発見の結末</b><span class="tiny">手がかり：麦酒の伝票が、二枚ある。</span></div><div class="collect locked"><small>Y12</small><b>未発見の結末</b><span class="tiny">手がかり：封筒を、その日のうちに。</span></div><div class="collect locked"><small>Y13</small><b>未発見の結末</b><span class="tiny">手がかり：課長の言葉に、甘える。</span></div><div class="collect locked"><small>Y14</small><b>未発見の結末</b><span class="tiny">手がかり：封筒の持ち主は、誰か。</span></div><div class="collect locked"><small>W01</small><b>未発見の結末</b><span class="tiny">手がかり：始末書を二枚までに抑えて、窓口を閉める。</span></div><div class="collect locked"><small>W02</small><b>未発見の結末</b><span class="tiny">手がかり：始末書なしで、窓口を閉める。</span></div><div class="collect locked"><small>W03</small><b>未発見の結末</b><span class="tiny">手がかり：いろいろ間違える。</span></div><div class="collect locked"><small>W04</small><b>未発見の結末</b><span class="tiny">手がかり：何でも受理し続ける。</span></div><div class="collect locked"><small>W05</small><b>未発見の結末</b><span class="tiny">手がかり：何でも差し戻し続ける。</span></div><div class="collect locked"><small>W06</small><b>未発見の結末</b><span class="tiny">手がかり：何でもよそへ回し続ける。</span></div><div class="collect locked"><small>W07</small><b>未発見の結末</b><span class="tiny">手がかり：無限残業で、三十件を正しくさばく。</span></div><div class="collect locked"><small>N01</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を合計四十分以上。</span></div><div class="collect locked"><small>N02</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を合計二十分以上。</span></div><div class="collect locked"><small>N03</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を少しだけ。</span></div><div class="collect locked"><small>N04</small><b>未発見の結末</b><span class="tiny">手がかり：一分も寝ない。</span></div><div class="collect locked"><small>N05</small><b>未発見の結末</b><span class="tiny">手がかり：課長に、二度見つかる。</span></div><div class="collect locked"><small>N06</small><b>未発見の結末</b><span class="tiny">手がかり：眠そうな課長を、誘う。</span></div><div class="collect locked"><small>F01</small><b>未発見の結末</b><span class="tiny">手がかり：全問、見分ける。</span></div><div class="collect locked"><small>F02</small><b>未発見の結末</b><span class="tiny">手がかり：半分くらい、見分ける。</span></div><div class="collect locked"><small>F03</small><b>未発見の結末</b><span class="tiny">手がかり：ほとんど、見分けられない。</span></div></div><p class="tiny" style="margin-top:.8rem">経験した結末・入手文書はこのブラウザーに保存。<button type="button" id="clear" style="padding:.25rem .5rem;font-size:.8rem">記録を消去</button></p></section>
+<footer class="footer">架空の王国を舞台にした年末の小品。公式設定とは無関係の特別編です。<br/>このゲームに登場する業務効率化は、いずれも実現していません。</footer></div></div></div></div></foreignObject><foreignObject x="672" y="0" width="320" height="3400"><div xmlns="http://www.w3.org/1999/xhtml" class="P2"><div class="R" data-theme="dark" style="background:var(--bg);height:3400px;overflow:hidden"><div class="B" data-view="mode" style="background:var(--bg);min-height:100%"><div class="shell">
+<header class="mast"><div class="ministry"><div class="sigil" aria-hidden="true">無</div><div><div class="eyebrow">TIBESUNA · END-OF-YEAR OPERATIONS</div><b>チベスナ王国　年末退庁対策本部</b></div></div><div class="controls"><a class="button" id="to-hub" href="#ichiran">業務一覧</a><button id="sound" type="button" aria-pressed="false">音：OFF</button><button id="theme" type="button">☀ ライト</button><button id="motion" type="button" aria-pressed="true">演出：ON</button><button id="restart" type="button">最初から</button></div></header>
+<div class="progressline"><div><h1 class="title">退庁させてください<span class="period">。</span></h1><p class="subtitle" id="subtitle">毎年、仕事納めの日に渡される茶色い封筒。承認欄の四番目は、誰なのか。</p></div><div class="stats" id="stats" role="group" aria-label="現在の状況"><div class="stat"><small>王国標準時</small><b id="clock">16:32</b></div><div class="stat"><small>業務を増やした数</small><b id="count">0</b></div><div class="stat"><small>感情</small><b>無</b></div></div></div>
+<main id="content" tabindex="-1">
+<section id="hub" hidden=""></section>
+<section id="mode"><div class="panel novel"><p class="where">17:09　二階・廊下</p><div class="chapter">本編　第五章「課長の顔色」</div><h2 tabindex="-1">無にも、種類がある。</h2>
+      <div class="lines"><p>廊下に課長が立っていた。会議資料を抱えている。肩には、紺の毛布をかけたままだった。</p><p>課長はこちらの封筒を見た。それから、いちばん上にある白い封筒を見た。</p><p>無表情である。ただ三年も同じ部屋で働いていると、無にも種類があることは分かってくる。</p><div class="counter gauge"><div class="portrait"><svg xmlns="http://www.w3.org/2000/svg" class="fox" viewBox="0 0 200 222" aria-hidden="true" focusable="false">
+      <path d="M22 222 Q30 178 68 172 L132 172 Q170 178 178 222Z" fill="#5a4636" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M74 172 L100 206 L126 172Z" fill="#f4efe4" stroke="#2b211b" stroke-width="2.5"></path><path d="M94 186 L106 186 L110 222 L90 222Z" fill="#8f3c2c"></path>
+      <g transform="rotate(-8 60 66)"><path d="M42 78 L36 22 Q38 12 48 16 L90 48Z" fill="#b99873" stroke="#2b211b" stroke-width="3" stroke-linejoin="round"></path><path d="M50 60 L46 30 L74 50Z" fill="#7b5f49"></path></g><g transform="matrix(-1 0 0 1 200 0)"><g transform="rotate(-8 60 66)"><path d="M42 78 L36 22 Q38 12 48 16 L90 48Z" fill="#b99873" stroke="#2b211b" stroke-width="3" stroke-linejoin="round"></path><path d="M50 60 L46 30 L74 50Z" fill="#7b5f49"></path></g></g>
+      <path d="M100 36 C70 36 50 48 42 74 C36 94 10 116 13 136 C16 154 44 164 62 168 Q82 184 100 184 T138 168 C156 164 184 154 187 136 C190 116 164 94 158 74 C150 48 130 36 100 36Z" fill="#b99873" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M16 134 Q38 118 60 128 Q78 140 66 160 Q42 162 24 150Z M184 134 Q162 118 140 128 Q122 140 134 160 Q158 162 176 150Z" fill="#e6d8c0"></path>
+      <path d="M100 82 Q84 112 74 138 Q70 170 100 178 Q130 170 126 138 Q116 112 100 82Z" fill="#e6d8c0"></path>
+      <path d="M20 140l-8 5M26 149l-7 7M180 140l8 5M174 149l7 7" stroke="#2b211b" stroke-width="3" stroke-linecap="round"></path>
+      <path d="M42 81.88 L86 86.6M158 81.88 L114 86.6" stroke="#6b4f38" stroke-width="5" stroke-linecap="round"></path>
+      <clipPath id="lid0"><path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z"></path></clipPath>
+      <path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z" fill="#f0d9a0"></path><g clip-path="url(#lid0)"><circle cx="64" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M42 98 Q64 92.41 86 102" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path><clipPath id="lid1"><path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z"></path></clipPath>
+      <path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z" fill="#f0d9a0"></path><g clip-path="url(#lid1)"><circle cx="136" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M114 102 Q136 92.41 158 98" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path>
+      <path d="M87 134 Q100 126 113 134 Q110 147 100 149 Q90 147 87 134Z" fill="#2b211b"></path><path d="M95 134 Q100 131 104 134" stroke="#8d7a6c" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+      <path d="M100 149V158M78 161.2 Q90 159.52 100 158 Q110 159.52 122 161.2" fill="none" stroke="#2b211b" stroke-width="3.5" stroke-linecap="round"></path>
+      <g fill="none" stroke="#2b211b" stroke-width="4"><circle cx="64" cy="101" r="26"></circle><circle cx="136" cy="101" r="26"></circle><path d="M90 99 Q100 93 110 99M38 97L24 92M162 97L176 92"></path></g>
+      
+    </svg></div><p>課長の計測値<br/><b>目3.0 口角-0.2 眉間+0.1 耳-0.4</b><br/><span class="tiny">平常時は 目3.0 口角0.0 眉間0.0 耳0.0</span></p></div></div>
+      <div class="choices" role="group" aria-label="あなたの行動"><button type="button" class="choice" data-key="0"><span class="ordinal" aria-hidden="true">1</span><span class="desc"><b>怒っている</b><small>眉間のあたりが、いつもと違う。</small></span></button><button type="button" class="choice" data-key="1"><span class="ordinal" aria-hidden="true">2</span><span class="desc"><b>眠い</b><small>さっきまで寝ていた。</small></span></button><button type="button" class="choice" data-key="2"><span class="ordinal" aria-hidden="true">3</span><span class="desc"><b>謝ろうとしている</b><small>耳が、〇・四ミリ下がっている。</small></span></button></div>
+      <div class="actions"><button type="button" id="story-back">↩ 一つ前の場面に戻る</button></div></div></section>
+<div class="grid" id="main" hidden="">
+<article class="main"><div class="scene-hero" id="hero"><div style="width:100%;height:100%;background:#456"></div><div id="location" class="badge">王国庁舎・総務課</div></div><div class="scene-content" id="scene" aria-live="off"><div class="chapter">第1局　業務終了準備</div><h2 id="scene-title" tabindex="-1">16時32分、最後の封筒。</h2><p class="narrative">今年の業務は終わった。机の上を片付け、暖房を切り、ジャケットを着た。湖畔の最終便まであと43分。
+そこへ、上司が無表情のまま、茶色い封筒を置いていった。</p><div class="quote"><span>課長</span>「今日中で大丈夫です。」</div><div class="choices" role="group" aria-label="あなたの行動"><button class="choice" type="button" data-choice="0"><span aria-hidden="true" class="ordinal">1</span><span class="desc"><b>封筒を開ける</b><small>最後の仕事なら、終わらせてから帰ろう。</small><small class="ahead">この先に未発見の結末 12件</small></span><span class="time"> +3分</span></button><button class="choice" type="button" data-choice="1"><span aria-hidden="true" class="ordinal">2</span><span class="desc"><b>先にロッカーへ</b><small>コートと鍵だけ確保する。</small><small class="ahead">この先に未発見の結末 11件</small></span><span class="time"> +2分</span></button><button class="choice" type="button" data-choice="2"><span aria-hidden="true" class="ordinal">3</span><span class="desc"><b>庁内メールを確認</b><small>最後の連絡が届いていないか確認する。</small><small class="ahead">この先に未発見の結末 12件</small></span><span class="time"> +3分</span></button><button class="choice" type="button" data-choice="3"><span aria-hidden="true" class="ordinal">4</span><span class="desc"><b><span class="tag">改正</span>給湯室に寄る</b><small>最後に一杯だけ。封筒は逃げない。</small><small class="ahead">この先に未発見の結末 17件</small></span><span class="time"> +4分</span></button></div></div></article>
+<aside class="sidebar" aria-label="庁内情報">
+<section class="side-card"><h2>現在の業務予定</h2><div id="plan"><div class="statusline"><span>退庁予定</span><span class="v">17:00</span></div><div class="statusline"><span>湖畔行き最終便</span><span class="v">17:15</span></div></div><div class="statusline"><span>ビール</span><span class="v" id="beer-status">未開栓</span></div><div class="statusline"><span>実際の残り時間</span><span class="v" id="remaining">28分</span></div><p class="tiny" style="margin-top:.55rem">※時間は選択したときだけ進みます。画面を見ながらのんびり考えても大丈夫。</p></section>
+<section class="side-card"><h2>業務日誌</h2><ol class="log" id="log"><li><time>16:32</time><span>退庁する意志を確認</span></li></ol></section>
+<section class="side-card"><h2>本部の申し送り</h2><p>最終退庁に際し、最終退庁者の確認をもって、最終退庁を確認した旨を確認してください。</p><button id="go-files" type="button" style="margin-top:.7rem">庁内資料を見る</button></section>
+</aside>
+</div>
+</main>
+<section class="collection" id="collection"><div class="collection-head"><h2>王国公文書保管庫</h2><span id="totals" class="tiny">結末 2/50 ・文書 0/30 ・表彰 1/12</span></div><div class="tabs" role="tablist" aria-label="保管庫"><button type="button" role="tab" id="t-end" aria-controls="collection-panel" aria-selected="true" tabindex="0" data-tab="end">結末一覧</button><button type="button" role="tab" id="t-doc" aria-controls="collection-panel" aria-selected="false" tabindex="-1" data-tab="doc">回収文書</button><button type="button" role="tab" id="t-medal" aria-controls="collection-panel" aria-selected="false" tabindex="-1" data-tab="medal">表彰</button></div><div class="collection-grid" role="tabpanel" id="collection-panel" aria-labelledby="t-end"><details class="collect"><summary><small>E01｜記録済み</small><b>制度上も物理的にも退庁</b><span class="seal">正式退庁</span></summary><p class="file-text">あなたの提出物は受理され、部署の明かりが落ちた。最終便には間に合い、湖畔の酒場で麦酒を注文した。公印を押す必要のない世界が、まだ残っていた。</p></details><details class="collect"><summary><small>E02｜記録済み</small><b>全員返信による王国非常事態</b><span class="seal">通信障害</span></summary><p class="file-text">あなたの「返信不要です」に、127名が「承知しました」と返信した。通知は隣接省庁にも転送され、王国は返信不要の通知を停止する暫定措置を発動した。年明けの再発防止委員会が決まった。</p></details><div class="collect locked"><small>E03</small><b>未発見の結末</b><span class="tiny">手がかり：議題を増やしてみる。</span></div><div class="collect locked"><small>E04</small><b>未発見の結末</b><span class="tiny">手がかり：自分より先に、帰るものがある。</span></div><div class="collect locked"><small>E05</small><b>未発見の結末</b><span class="tiny">手がかり：見覚えのある顔と、同じ列車に。</span></div><div class="collect locked"><small>E06</small><b>未発見の結末</b><span class="tiny">手がかり：古い冊子に、よいことが書いてある。</span></div><div class="collect locked"><small>E07</small><b>未発見の結末</b><span class="tiny">手がかり：味を、きちんと確認する。</span></div><div class="collect locked"><small>E08</small><b>未発見の結末</b><span class="tiny">手がかり：予定を取り下げるか、借り直すか。</span></div><div class="collect locked"><small>E09</small><b>未発見の結末</b><span class="tiny">手がかり：鍵を、規程どおりに戻す。</span></div><div class="collect locked"><small>E10</small><b>未発見の結末</b><span class="tiny">手がかり：できなかったことを、報告する。</span></div><div class="collect locked"><small>E11</small><b>未発見の結末</b><span class="tiny">手がかり：確認を飛ばして、普通に飲む。</span></div><div class="collect locked"><small>E12</small><b>未発見の結末</b><span class="tiny">手がかり：給湯室の機械に、辞令を。</span></div><div class="collect locked"><small>E13</small><b>未発見の結末</b><span class="tiny">手がかり：確認書に、小さな紙を貼る。</span></div><div class="collect locked"><small>E14</small><b>未発見の結末</b><span class="tiny">手がかり：印章担当に、冬の野菜を。</span></div><div class="collect locked"><small>E15</small><b>未発見の結末</b><span class="tiny">手がかり：電卓の音のほうへ。正直に。</span></div><div class="collect locked"><small>E16</small><b>未発見の結末</b><span class="tiny">手がかり：検査官の本音を聞く。</span></div><div class="collect locked"><small>E17</small><b>未発見の結末</b><span class="tiny">手がかり：給湯室のとなりで、五分。</span></div><div class="collect locked"><small>E18</small><b>未発見の結末</b><span class="tiny">手がかり：最後の日に、階段を使わない。</span></div><div class="collect locked"><small>E19</small><b>未発見の結末</b><span class="tiny">手がかり：外へ出て、空を見上げる。</span></div><div class="collect locked"><small>E20</small><b>未発見の結末</b><span class="tiny">手がかり：駅で会った課長に、言うべき一言。</span></div><div class="collect locked"><small>Y01</small><b>未発見の結末</b><span class="tiny">手がかり：去年の正式な退庁を、主張する。</span></div><div class="collect locked"><small>Y02</small><b>未発見の結末</b><span class="tiny">手がかり：列車の前例を、布団に。</span></div><div class="collect locked"><small>Y03</small><b>未発見の結末</b><span class="tiny">手がかり：目を閉じて検討する。</span></div><div class="collect locked"><small>Y04</small><b>未発見の結末</b><span class="tiny">手がかり：理由は、一行で。</span></div><div class="collect locked"><small>Y05</small><b>未発見の結末</b><span class="tiny">手がかり：反対側の扉が、開いている。</span></div><div class="collect locked"><small>Y06</small><b>未発見の結末</b><span class="tiny">手がかり：去年の鍵の件が、続いている。</span></div><div class="collect locked"><small>Y07</small><b>未発見の結末</b><span class="tiny">手がかり：期間内の全員返信。</span></div><div class="collect locked"><small>Y08</small><b>未発見の結末</b><span class="tiny">手がかり：去年の全員返信には、続きがある。</span></div><div class="collect locked"><small>Y09</small><b>未発見の結末</b><span class="tiny">手がかり：去年の席が、空いている。</span></div><div class="collect locked"><small>Y10</small><b>未発見の結末</b><span class="tiny">手がかり：会議室で、御達を読む。</span></div><div class="collect locked"><small>Y11</small><b>未発見の結末</b><span class="tiny">手がかり：麦酒の伝票が、二枚ある。</span></div><div class="collect locked"><small>Y12</small><b>未発見の結末</b><span class="tiny">手がかり：封筒を、その日のうちに。</span></div><div class="collect locked"><small>Y13</small><b>未発見の結末</b><span class="tiny">手がかり：課長の言葉に、甘える。</span></div><div class="collect locked"><small>Y14</small><b>未発見の結末</b><span class="tiny">手がかり：封筒の持ち主は、誰か。</span></div><div class="collect locked"><small>W01</small><b>未発見の結末</b><span class="tiny">手がかり：始末書を二枚までに抑えて、窓口を閉める。</span></div><div class="collect locked"><small>W02</small><b>未発見の結末</b><span class="tiny">手がかり：始末書なしで、窓口を閉める。</span></div><div class="collect locked"><small>W03</small><b>未発見の結末</b><span class="tiny">手がかり：いろいろ間違える。</span></div><div class="collect locked"><small>W04</small><b>未発見の結末</b><span class="tiny">手がかり：何でも受理し続ける。</span></div><div class="collect locked"><small>W05</small><b>未発見の結末</b><span class="tiny">手がかり：何でも差し戻し続ける。</span></div><div class="collect locked"><small>W06</small><b>未発見の結末</b><span class="tiny">手がかり：何でもよそへ回し続ける。</span></div><div class="collect locked"><small>W07</small><b>未発見の結末</b><span class="tiny">手がかり：無限残業で、三十件を正しくさばく。</span></div><div class="collect locked"><small>N01</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を合計四十分以上。</span></div><div class="collect locked"><small>N02</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を合計二十分以上。</span></div><div class="collect locked"><small>N03</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を少しだけ。</span></div><div class="collect locked"><small>N04</small><b>未発見の結末</b><span class="tiny">手がかり：一分も寝ない。</span></div><div class="collect locked"><small>N05</small><b>未発見の結末</b><span class="tiny">手がかり：課長に、二度見つかる。</span></div><div class="collect locked"><small>N06</small><b>未発見の結末</b><span class="tiny">手がかり：眠そうな課長を、誘う。</span></div><div class="collect locked"><small>F01</small><b>未発見の結末</b><span class="tiny">手がかり：全問、見分ける。</span></div><div class="collect locked"><small>F02</small><b>未発見の結末</b><span class="tiny">手がかり：半分くらい、見分ける。</span></div><div class="collect locked"><small>F03</small><b>未発見の結末</b><span class="tiny">手がかり：ほとんど、見分けられない。</span></div></div><p class="tiny" style="margin-top:.8rem">経験した結末・入手文書はこのブラウザーに保存。<button type="button" id="clear" style="padding:.25rem .5rem;font-size:.8rem">記録を消去</button></p></section>
+<footer class="footer">架空の王国を舞台にした年末の小品。公式設定とは無関係の特別編です。<br/>このゲームに登場する業務効率化は、いずれも実現していません。</footer></div></div></div></div></foreignObject><foreignObject x="1008" y="0" width="320" height="3400"><div xmlns="http://www.w3.org/1999/xhtml" class="P3"><div class="R" data-theme="dark" style="background:var(--bg);height:3400px;overflow:hidden"><div class="B" data-view="mode" style="background:var(--bg);min-height:100%"><div class="shell">
+<header class="mast"><div class="ministry"><div class="sigil" aria-hidden="true">無</div><div><div class="eyebrow">TIBESUNA · END-OF-YEAR OPERATIONS</div><b>チベスナ王国　年末退庁対策本部</b></div></div><div class="controls"><a class="button" id="to-hub" href="#ichiran">業務一覧</a><button id="sound" type="button" aria-pressed="false">音：OFF</button><button id="theme" type="button">☀ ライト</button><button id="motion" type="button" aria-pressed="true">演出：ON</button><button id="restart" type="button">最初から</button></div></header>
+<div class="progressline"><div><h1 class="title">退庁させてください<span class="period">。</span></h1><p class="subtitle" id="subtitle">毎年、仕事納めの日に渡される茶色い封筒。承認欄の四番目は、誰なのか。</p></div><div class="stats" id="stats" role="group" aria-label="現在の状況"><div class="stat"><small>王国標準時</small><b id="clock">16:32</b></div><div class="stat"><small>業務を増やした数</small><b id="count">0</b></div><div class="stat"><small>感情</small><b>無</b></div></div></div>
+<main id="content" tabindex="-1">
+<section id="hub" hidden=""></section>
+<section id="mode"><div class="panel novel"><p class="where">五階・消灯係</p><div class="chapter">本編　第六章「五階」</div><h2 tabindex="-1">毎年、二人ずつ。</h2><div style="width:100%;height:100%;background:#456"></div>
+      <div class="lines"><div class="say"><div class="portrait"><svg xmlns="http://www.w3.org/2000/svg" class="fox" viewBox="0 0 200 222" aria-hidden="true" focusable="false">
+      <path d="M22 222 Q30 178 68 172 L132 172 Q170 178 178 222Z" fill="#46553f" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M74 172 L100 206 L126 172Z" fill="#f4efe4" stroke="#2b211b" stroke-width="2.5"></path><path d="M94 186 L106 186 L110 222 L90 222Z" fill="#8f3c2c"></path>
+      <g transform="rotate(0 60 66)"><path d="M42 78 L36 22 Q38 12 48 16 L90 48Z" fill="#d3b083" stroke="#2b211b" stroke-width="3" stroke-linejoin="round"></path><path d="M50 60 L46 30 L74 50Z" fill="#7b5f49"></path></g><g transform="matrix(-1 0 0 1 200 0)"><g transform="rotate(0 60 66)"><path d="M42 78 L36 22 Q38 12 48 16 L90 48Z" fill="#d3b083" stroke="#2b211b" stroke-width="3" stroke-linejoin="round"></path><path d="M50 60 L46 30 L74 50Z" fill="#7b5f49"></path></g></g>
+      <path d="M100 36 C70 36 50 48 42 74 C36 94 10 116 13 136 C16 154 44 164 62 168 Q82 184 100 184 T138 168 C156 164 184 154 187 136 C190 116 164 94 158 74 C150 48 130 36 100 36Z" fill="#d3b083" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M16 134 Q38 118 60 128 Q78 140 66 160 Q42 162 24 150Z M184 134 Q162 118 140 128 Q122 140 134 160 Q158 162 176 150Z" fill="#f2e7d2"></path>
+      <path d="M100 82 Q84 112 74 138 Q70 170 100 178 Q130 170 126 138 Q116 112 100 82Z" fill="#f2e7d2"></path>
+      <path d="M20 140l-8 5M26 149l-7 7M180 140l8 5M174 149l7 7" stroke="#2b211b" stroke-width="3" stroke-linecap="round"></path>
+      <path d="M42 82 L86 86M158 82 L114 86" stroke="#6b4f38" stroke-width="5" stroke-linecap="round"></path>
+      <clipPath id="lid0"><path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z"></path></clipPath>
+      <path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z" fill="#f0d9a0"></path><g clip-path="url(#lid0)"><circle cx="64" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M42 98 Q64 92.41 86 102" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path><clipPath id="lid1"><path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z"></path></clipPath>
+      <path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z" fill="#f0d9a0"></path><g clip-path="url(#lid1)"><circle cx="136" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M114 102 Q136 92.41 158 98" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path>
+      <path d="M87 134 Q100 126 113 134 Q110 147 100 149 Q90 147 87 134Z" fill="#2b211b"></path><path d="M95 134 Q100 131 104 134" stroke="#8d7a6c" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+      <path d="M100 149V158M78 160 Q90 160 100 158 Q110 160 122 160" fill="none" stroke="#2b211b" stroke-width="3.5" stroke-linecap="round"></path>
+      <path d="M44 176 Q100 206 156 176 L162 196 Q100 226 38 196Z" fill="#a8433a" stroke="#2b211b" stroke-width="3"></path><path d="M128 196 L150 192 L156 222 L134 222Z" fill="#8f362e" stroke="#2b211b" stroke-width="3"></path>
+      
+    </svg></div><div class="quote"><span>消灯係</span><p>「公印は鍵の中ですからね。芋なら、うちの畑にあります。」</p></div></div><p>印章担当は彫りかけの芋を両手で持ち上げ、しばらく見ていた。</p><div class="say"><div class="portrait"><svg xmlns="http://www.w3.org/2000/svg" class="fox" viewBox="0 0 200 222" aria-hidden="true" focusable="false">
+      <path d="M22 222 Q30 178 68 172 L132 172 Q170 178 178 222Z" fill="#6a3a34" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M74 172 L100 206 L126 172Z" fill="#f4efe4" stroke="#2b211b" stroke-width="2.5"></path><path d="M94 186 L106 186 L110 222 L90 222Z" fill="#8f3c2c"></path>
+      <g transform="rotate(0 60 66)"><path d="M42 78 L36 22 Q38 12 48 16 L90 48Z" fill="#c8a474" stroke="#2b211b" stroke-width="3" stroke-linejoin="round"></path><path d="M50 60 L46 30 L74 50Z" fill="#7b5f49"></path></g><g transform="matrix(-1 0 0 1 200 0)"><g transform="rotate(0 60 66)"><path d="M42 78 L36 22 Q38 12 48 16 L90 48Z" fill="#c8a474" stroke="#2b211b" stroke-width="3" stroke-linejoin="round"></path><path d="M50 60 L46 30 L74 50Z" fill="#7b5f49"></path></g></g>
+      <path d="M100 36 C70 36 50 48 42 74 C36 94 10 116 13 136 C16 154 44 164 62 168 Q82 184 100 184 T138 168 C156 164 184 154 187 136 C190 116 164 94 158 74 C150 48 130 36 100 36Z" fill="#c8a474" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M16 134 Q38 118 60 128 Q78 140 66 160 Q42 162 24 150Z M184 134 Q162 118 140 128 Q122 140 134 160 Q158 162 176 150Z" fill="#ecdfc6"></path>
+      <path d="M100 82 Q84 112 74 138 Q70 170 100 178 Q130 170 126 138 Q116 112 100 82Z" fill="#ecdfc6"></path>
+      <path d="M20 140l-8 5M26 149l-7 7M180 140l8 5M174 149l7 7" stroke="#2b211b" stroke-width="3" stroke-linecap="round"></path>
+      <path d="M42 82 L86 86M158 82 L114 86" stroke="#6b4f38" stroke-width="5" stroke-linecap="round"></path>
+      <clipPath id="lid2"><path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z"></path></clipPath>
+      <path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z" fill="#f0d9a0"></path><g clip-path="url(#lid2)"><circle cx="64" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M42 98 Q64 92.41 86 102" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path><clipPath id="lid3"><path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z"></path></clipPath>
+      <path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z" fill="#f0d9a0"></path><g clip-path="url(#lid3)"><circle cx="136" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M114 102 Q136 92.41 158 98" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path>
+      <path d="M87 134 Q100 126 113 134 Q110 147 100 149 Q90 147 87 134Z" fill="#2b211b"></path><path d="M95 134 Q100 131 104 134" stroke="#8d7a6c" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+      <path d="M100 149V158M78 160 Q90 160 100 158 Q110 160 122 160" fill="none" stroke="#2b211b" stroke-width="3.5" stroke-linecap="round"></path>
+      
+      
+    </svg></div><div class="quote"><span>印章担当</span><p>「今年は、キタアカリ……。」</p></div></div><p>消灯係はもう退職していて、ふだんは湖の向こうで芋を育てている。仕事納めの日だけ、明かりを消しに来る。</p><div class="say"><div class="portrait"><svg xmlns="http://www.w3.org/2000/svg" class="fox" viewBox="0 0 200 222" aria-hidden="true" focusable="false">
+      <path d="M22 222 Q30 178 68 172 L132 172 Q170 178 178 222Z" fill="#46553f" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M74 172 L100 206 L126 172Z" fill="#f4efe4" stroke="#2b211b" stroke-width="2.5"></path><path d="M94 186 L106 186 L110 222 L90 222Z" fill="#8f3c2c"></path>
+      <g transform="rotate(0 60 66)"><path d="M42 78 L36 22 Q38 12 48 16 L90 48Z" fill="#d3b083" stroke="#2b211b" stroke-width="3" stroke-linejoin="round"></path><path d="M50 60 L46 30 L74 50Z" fill="#7b5f49"></path></g><g transform="matrix(-1 0 0 1 200 0)"><g transform="rotate(0 60 66)"><path d="M42 78 L36 22 Q38 12 48 16 L90 48Z" fill="#d3b083" stroke="#2b211b" stroke-width="3" stroke-linejoin="round"></path><path d="M50 60 L46 30 L74 50Z" fill="#7b5f49"></path></g></g>
+      <path d="M100 36 C70 36 50 48 42 74 C36 94 10 116 13 136 C16 154 44 164 62 168 Q82 184 100 184 T138 168 C156 164 184 154 187 136 C190 116 164 94 158 74 C150 48 130 36 100 36Z" fill="#d3b083" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M16 134 Q38 118 60 128 Q78 140 66 160 Q42 162 24 150Z M184 134 Q162 118 140 128 Q122 140 134 160 Q158 162 176 150Z" fill="#f2e7d2"></path>
+      <path d="M100 82 Q84 112 74 138 Q70 170 100 178 Q130 170 126 138 Q116 112 100 82Z" fill="#f2e7d2"></path>
+      <path d="M20 140l-8 5M26 149l-7 7M180 140l8 5M174 149l7 7" stroke="#2b211b" stroke-width="3" stroke-linecap="round"></path>
+      <path d="M42 82 L86 86M158 82 L114 86" stroke="#6b4f38" stroke-width="5" stroke-linecap="round"></path>
+      <clipPath id="lid4"><path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z"></path></clipPath>
+      <path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z" fill="#f0d9a0"></path><g clip-path="url(#lid4)"><circle cx="64" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M42 98 Q64 92.41 86 102" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path><clipPath id="lid5"><path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z"></path></clipPath>
+      <path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z" fill="#f0d9a0"></path><g clip-path="url(#lid5)"><circle cx="136" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M114 102 Q136 92.41 158 98" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path>
+      <path d="M87 134 Q100 126 113 134 Q110 147 100 149 Q90 147 87 134Z" fill="#2b211b"></path><path d="M95 134 Q100 131 104 134" stroke="#8d7a6c" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+      <path d="M100 149V158M78 160 Q90 160 100 158 Q110 160 122 160" fill="none" stroke="#2b211b" stroke-width="3.5" stroke-linecap="round"></path>
+      <path d="M44 176 Q100 206 156 176 L162 196 Q100 226 38 196Z" fill="#a8433a" stroke="#2b211b" stroke-width="3"></path><path d="M128 196 L150 192 L156 222 L134 222Z" fill="#8f362e" stroke="#2b211b" stroke-width="3"></path>
+      
+    </svg></div><div class="quote"><span>消灯係</span><p>「全員が帰ったら消す、という決まりなんです。ところが毎年かならず一人、朝まで帰らない方がいる。」</p><p>「だから私も朝まで待ちます。働いている方に声をかけると手を止めさせますから、寝てしまわれてから、残りの書類を仕上げて、毛布をかけて。始発で帰ります。」</p></div></div><div class="say"><div class="portrait"><svg xmlns="http://www.w3.org/2000/svg" class="fox" viewBox="0 0 200 222" aria-hidden="true" focusable="false">
+      <path d="M22 222 Q30 178 68 172 L132 172 Q170 178 178 222Z" fill="#2f4a58" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M74 172 L100 206 L126 172Z" fill="#f4efe4" stroke="#2b211b" stroke-width="2.5"></path><path d="M94 186 L106 186 L110 222 L90 222Z" fill="#8f3c2c"></path>
+      
+      <path d="M100 36 C70 36 50 48 42 74 C36 94 10 116 13 136 C16 154 44 164 62 168 Q82 184 100 184 T138 168 C156 164 184 154 187 136 C190 116 164 94 158 74 C150 48 130 36 100 36Z" fill="#b99873" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M16 134 Q38 118 60 128 Q78 140 66 160 Q42 162 24 150Z M184 134 Q162 118 140 128 Q122 140 134 160 Q158 162 176 150Z" fill="#e6d8c0"></path>
+      <path d="M100 82 Q84 112 74 138 Q70 170 100 178 Q130 170 126 138 Q116 112 100 82Z" fill="#e6d8c0"></path>
+      <path d="M20 140l-8 5M26 149l-7 7M180 140l8 5M174 149l7 7" stroke="#2b211b" stroke-width="3" stroke-linecap="round"></path>
+      <path d="M42 82 L86 86M158 82 L114 86" stroke="#6b4f38" stroke-width="5" stroke-linecap="round"></path>
+      <clipPath id="lid6"><path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z"></path></clipPath>
+      <path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z" fill="#f0d9a0"></path><g clip-path="url(#lid6)"><circle cx="64" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M42 98 Q64 92.41 86 102" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path><clipPath id="lid7"><path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z"></path></clipPath>
+      <path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z" fill="#f0d9a0"></path><g clip-path="url(#lid7)"><circle cx="136" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M114 102 Q136 92.41 158 98" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path>
+      <path d="M87 134 Q100 126 113 134 Q110 147 100 149 Q90 147 87 134Z" fill="#2b211b"></path><path d="M95 134 Q100 131 104 134" stroke="#8d7a6c" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+      <path d="M100 149V158M78 160 Q90 160 100 158 Q110 160 122 160" fill="none" stroke="#2b211b" stroke-width="3.5" stroke-linecap="round"></path>
+      <path d="M44 52 Q48 14 100 14 T156 52Z" fill="#31465a" stroke="#2b211b" stroke-width="3"></path><path d="M34 54 Q100 38 166 54 Q100 70 34 54Z" fill="#22313f" stroke="#2b211b" stroke-width="3"></path><circle cx="100" cy="34" r="7" fill="#e1bc76"></circle>
+      
+    </svg></div><div class="quote"><span>警備担当</span><p>「見に行くと、消えているのは。」</p></div></div><div class="say"><div class="portrait"><svg xmlns="http://www.w3.org/2000/svg" class="fox" viewBox="0 0 200 222" aria-hidden="true" focusable="false">
+      <path d="M22 222 Q30 178 68 172 L132 172 Q170 178 178 222Z" fill="#46553f" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M74 172 L100 206 L126 172Z" fill="#f4efe4" stroke="#2b211b" stroke-width="2.5"></path><path d="M94 186 L106 186 L110 222 L90 222Z" fill="#8f3c2c"></path>
+      <g transform="rotate(0 60 66)"><path d="M42 78 L36 22 Q38 12 48 16 L90 48Z" fill="#d3b083" stroke="#2b211b" stroke-width="3" stroke-linejoin="round"></path><path d="M50 60 L46 30 L74 50Z" fill="#7b5f49"></path></g><g transform="matrix(-1 0 0 1 200 0)"><g transform="rotate(0 60 66)"><path d="M42 78 L36 22 Q38 12 48 16 L90 48Z" fill="#d3b083" stroke="#2b211b" stroke-width="3" stroke-linejoin="round"></path><path d="M50 60 L46 30 L74 50Z" fill="#7b5f49"></path></g></g>
+      <path d="M100 36 C70 36 50 48 42 74 C36 94 10 116 13 136 C16 154 44 164 62 168 Q82 184 100 184 T138 168 C156 164 184 154 187 136 C190 116 164 94 158 74 C150 48 130 36 100 36Z" fill="#d3b083" stroke="#2b211b" stroke-width="3"></path>
+      <path d="M16 134 Q38 118 60 128 Q78 140 66 160 Q42 162 24 150Z M184 134 Q162 118 140 128 Q122 140 134 160 Q158 162 176 150Z" fill="#f2e7d2"></path>
+      <path d="M100 82 Q84 112 74 138 Q70 170 100 178 Q130 170 126 138 Q116 112 100 82Z" fill="#f2e7d2"></path>
+      <path d="M20 140l-8 5M26 149l-7 7M180 140l8 5M174 149l7 7" stroke="#2b211b" stroke-width="3" stroke-linecap="round"></path>
+      <path d="M42 82 L86 86M158 82 L114 86" stroke="#6b4f38" stroke-width="5" stroke-linecap="round"></path>
+      <clipPath id="lid8"><path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z"></path></clipPath>
+      <path d="M45 98 Q64 95.41 83 102 Q64 113.77 45 98Z" fill="#f0d9a0"></path><g clip-path="url(#lid8)"><circle cx="64" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M42 98 Q64 92.41 86 102" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path><clipPath id="lid9"><path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z"></path></clipPath>
+      <path d="M117 102 Q136 95.41 155 98 Q136 113.77 117 102Z" fill="#f0d9a0"></path><g clip-path="url(#lid9)"><circle cx="136" cy="102.04" r="7" fill="#2b211b"></circle></g>
+      <path d="M114 102 Q136 92.41 158 98" fill="none" stroke="#2b211b" stroke-width="4.5" stroke-linecap="round"></path>
+      <path d="M87 134 Q100 126 113 134 Q110 147 100 149 Q90 147 87 134Z" fill="#2b211b"></path><path d="M95 134 Q100 131 104 134" stroke="#8d7a6c" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+      <path d="M100 149V158M78 160 Q90 160 100 158 Q110 160 122 160" fill="none" stroke="#2b211b" stroke-width="3.5" stroke-linecap="round"></path>
+      <path d="M44 176 Q100 206 156 176 L162 196 Q100 226 38 196Z" fill="#a8433a" stroke="#2b211b" stroke-width="3"></path><path d="M128 196 L150 192 L156 222 L134 222Z" fill="#8f362e" stroke="#2b211b" stroke-width="3"></path>
+      
+    </svg></div><div class="quote"><span>消灯係</span><p>「足音がすると、最後の方がお帰りなのかと思って、つい消してしまって。」</p><p>「一度、早く帰ってくださいと手紙を書いたこともあるんですよ。三十一年前です。届かなかったのかもしれません。」</p></div></div><p>隣で、紙のかすれる音がした。課長の手が震えていた。</p></div>
+      <div class="choices" role="group" aria-label="あなたの行動"><button type="button" class="choice" data-key="0"><span class="ordinal" aria-hidden="true">1</span><span class="desc"><b>茶色い封筒を机に置く</b><small>届いては、いた。</small></span></button></div>
+      <div class="actions"><button type="button" id="story-back">↩ 一つ前の場面に戻る</button></div></div></section>
+<div class="grid" id="main" hidden="">
+<article class="main"><div class="scene-hero" id="hero"><div style="width:100%;height:100%;background:#456"></div><div id="location" class="badge">王国庁舎・総務課</div></div><div class="scene-content" id="scene" aria-live="off"><div class="chapter">第1局　業務終了準備</div><h2 id="scene-title" tabindex="-1">16時32分、最後の封筒。</h2><p class="narrative">今年の業務は終わった。机の上を片付け、暖房を切り、ジャケットを着た。湖畔の最終便まであと43分。
+そこへ、上司が無表情のまま、茶色い封筒を置いていった。</p><div class="quote"><span>課長</span>「今日中で大丈夫です。」</div><div class="choices" role="group" aria-label="あなたの行動"><button class="choice" type="button" data-choice="0"><span aria-hidden="true" class="ordinal">1</span><span class="desc"><b>封筒を開ける</b><small>最後の仕事なら、終わらせてから帰ろう。</small><small class="ahead">この先に未発見の結末 12件</small></span><span class="time"> +3分</span></button><button class="choice" type="button" data-choice="1"><span aria-hidden="true" class="ordinal">2</span><span class="desc"><b>先にロッカーへ</b><small>コートと鍵だけ確保する。</small><small class="ahead">この先に未発見の結末 11件</small></span><span class="time"> +2分</span></button><button class="choice" type="button" data-choice="2"><span aria-hidden="true" class="ordinal">3</span><span class="desc"><b>庁内メールを確認</b><small>最後の連絡が届いていないか確認する。</small><small class="ahead">この先に未発見の結末 12件</small></span><span class="time"> +3分</span></button><button class="choice" type="button" data-choice="3"><span aria-hidden="true" class="ordinal">4</span><span class="desc"><b><span class="tag">改正</span>給湯室に寄る</b><small>最後に一杯だけ。封筒は逃げない。</small><small class="ahead">この先に未発見の結末 17件</small></span><span class="time"> +4分</span></button></div></div></article>
+<aside class="sidebar" aria-label="庁内情報">
+<section class="side-card"><h2>現在の業務予定</h2><div id="plan"><div class="statusline"><span>退庁予定</span><span class="v">17:00</span></div><div class="statusline"><span>湖畔行き最終便</span><span class="v">17:15</span></div></div><div class="statusline"><span>ビール</span><span class="v" id="beer-status">未開栓</span></div><div class="statusline"><span>実際の残り時間</span><span class="v" id="remaining">28分</span></div><p class="tiny" style="margin-top:.55rem">※時間は選択したときだけ進みます。画面を見ながらのんびり考えても大丈夫。</p></section>
+<section class="side-card"><h2>業務日誌</h2><ol class="log" id="log"><li><time>16:32</time><span>退庁する意志を確認</span></li></ol></section>
+<section class="side-card"><h2>本部の申し送り</h2><p>最終退庁に際し、最終退庁者の確認をもって、最終退庁を確認した旨を確認してください。</p><button id="go-files" type="button" style="margin-top:.7rem">庁内資料を見る</button></section>
+</aside>
+</div>
+</main>
+<section class="collection" id="collection"><div class="collection-head"><h2>王国公文書保管庫</h2><span id="totals" class="tiny">結末 2/50 ・文書 0/30 ・表彰 1/12</span></div><div class="tabs" role="tablist" aria-label="保管庫"><button type="button" role="tab" id="t-end" aria-controls="collection-panel" aria-selected="true" tabindex="0" data-tab="end">結末一覧</button><button type="button" role="tab" id="t-doc" aria-controls="collection-panel" aria-selected="false" tabindex="-1" data-tab="doc">回収文書</button><button type="button" role="tab" id="t-medal" aria-controls="collection-panel" aria-selected="false" tabindex="-1" data-tab="medal">表彰</button></div><div class="collection-grid" role="tabpanel" id="collection-panel" aria-labelledby="t-end"><details class="collect"><summary><small>E01｜記録済み</small><b>制度上も物理的にも退庁</b><span class="seal">正式退庁</span></summary><p class="file-text">あなたの提出物は受理され、部署の明かりが落ちた。最終便には間に合い、湖畔の酒場で麦酒を注文した。公印を押す必要のない世界が、まだ残っていた。</p></details><details class="collect"><summary><small>E02｜記録済み</small><b>全員返信による王国非常事態</b><span class="seal">通信障害</span></summary><p class="file-text">あなたの「返信不要です」に、127名が「承知しました」と返信した。通知は隣接省庁にも転送され、王国は返信不要の通知を停止する暫定措置を発動した。年明けの再発防止委員会が決まった。</p></details><div class="collect locked"><small>E03</small><b>未発見の結末</b><span class="tiny">手がかり：議題を増やしてみる。</span></div><div class="collect locked"><small>E04</small><b>未発見の結末</b><span class="tiny">手がかり：自分より先に、帰るものがある。</span></div><div class="collect locked"><small>E05</small><b>未発見の結末</b><span class="tiny">手がかり：見覚えのある顔と、同じ列車に。</span></div><div class="collect locked"><small>E06</small><b>未発見の結末</b><span class="tiny">手がかり：古い冊子に、よいことが書いてある。</span></div><div class="collect locked"><small>E07</small><b>未発見の結末</b><span class="tiny">手がかり：味を、きちんと確認する。</span></div><div class="collect locked"><small>E08</small><b>未発見の結末</b><span class="tiny">手がかり：予定を取り下げるか、借り直すか。</span></div><div class="collect locked"><small>E09</small><b>未発見の結末</b><span class="tiny">手がかり：鍵を、規程どおりに戻す。</span></div><div class="collect locked"><small>E10</small><b>未発見の結末</b><span class="tiny">手がかり：できなかったことを、報告する。</span></div><div class="collect locked"><small>E11</small><b>未発見の結末</b><span class="tiny">手がかり：確認を飛ばして、普通に飲む。</span></div><div class="collect locked"><small>E12</small><b>未発見の結末</b><span class="tiny">手がかり：給湯室の機械に、辞令を。</span></div><div class="collect locked"><small>E13</small><b>未発見の結末</b><span class="tiny">手がかり：確認書に、小さな紙を貼る。</span></div><div class="collect locked"><small>E14</small><b>未発見の結末</b><span class="tiny">手がかり：印章担当に、冬の野菜を。</span></div><div class="collect locked"><small>E15</small><b>未発見の結末</b><span class="tiny">手がかり：電卓の音のほうへ。正直に。</span></div><div class="collect locked"><small>E16</small><b>未発見の結末</b><span class="tiny">手がかり：検査官の本音を聞く。</span></div><div class="collect locked"><small>E17</small><b>未発見の結末</b><span class="tiny">手がかり：給湯室のとなりで、五分。</span></div><div class="collect locked"><small>E18</small><b>未発見の結末</b><span class="tiny">手がかり：最後の日に、階段を使わない。</span></div><div class="collect locked"><small>E19</small><b>未発見の結末</b><span class="tiny">手がかり：外へ出て、空を見上げる。</span></div><div class="collect locked"><small>E20</small><b>未発見の結末</b><span class="tiny">手がかり：駅で会った課長に、言うべき一言。</span></div><div class="collect locked"><small>Y01</small><b>未発見の結末</b><span class="tiny">手がかり：去年の正式な退庁を、主張する。</span></div><div class="collect locked"><small>Y02</small><b>未発見の結末</b><span class="tiny">手がかり：列車の前例を、布団に。</span></div><div class="collect locked"><small>Y03</small><b>未発見の結末</b><span class="tiny">手がかり：目を閉じて検討する。</span></div><div class="collect locked"><small>Y04</small><b>未発見の結末</b><span class="tiny">手がかり：理由は、一行で。</span></div><div class="collect locked"><small>Y05</small><b>未発見の結末</b><span class="tiny">手がかり：反対側の扉が、開いている。</span></div><div class="collect locked"><small>Y06</small><b>未発見の結末</b><span class="tiny">手がかり：去年の鍵の件が、続いている。</span></div><div class="collect locked"><small>Y07</small><b>未発見の結末</b><span class="tiny">手がかり：期間内の全員返信。</span></div><div class="collect locked"><small>Y08</small><b>未発見の結末</b><span class="tiny">手がかり：去年の全員返信には、続きがある。</span></div><div class="collect locked"><small>Y09</small><b>未発見の結末</b><span class="tiny">手がかり：去年の席が、空いている。</span></div><div class="collect locked"><small>Y10</small><b>未発見の結末</b><span class="tiny">手がかり：会議室で、御達を読む。</span></div><div class="collect locked"><small>Y11</small><b>未発見の結末</b><span class="tiny">手がかり：麦酒の伝票が、二枚ある。</span></div><div class="collect locked"><small>Y12</small><b>未発見の結末</b><span class="tiny">手がかり：封筒を、その日のうちに。</span></div><div class="collect locked"><small>Y13</small><b>未発見の結末</b><span class="tiny">手がかり：課長の言葉に、甘える。</span></div><div class="collect locked"><small>Y14</small><b>未発見の結末</b><span class="tiny">手がかり：封筒の持ち主は、誰か。</span></div><div class="collect locked"><small>W01</small><b>未発見の結末</b><span class="tiny">手がかり：始末書を二枚までに抑えて、窓口を閉める。</span></div><div class="collect locked"><small>W02</small><b>未発見の結末</b><span class="tiny">手がかり：始末書なしで、窓口を閉める。</span></div><div class="collect locked"><small>W03</small><b>未発見の結末</b><span class="tiny">手がかり：いろいろ間違える。</span></div><div class="collect locked"><small>W04</small><b>未発見の結末</b><span class="tiny">手がかり：何でも受理し続ける。</span></div><div class="collect locked"><small>W05</small><b>未発見の結末</b><span class="tiny">手がかり：何でも差し戻し続ける。</span></div><div class="collect locked"><small>W06</small><b>未発見の結末</b><span class="tiny">手がかり：何でもよそへ回し続ける。</span></div><div class="collect locked"><small>W07</small><b>未発見の結末</b><span class="tiny">手がかり：無限残業で、三十件を正しくさばく。</span></div><div class="collect locked"><small>N01</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を合計四十分以上。</span></div><div class="collect locked"><small>N02</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を合計二十分以上。</span></div><div class="collect locked"><small>N03</small><b>未発見の結末</b><span class="tiny">手がかり：昼寝を少しだけ。</span></div><div class="collect locked"><small>N04</small><b>未発見の結末</b><span class="tiny">手がかり：一分も寝ない。</span></div><div class="collect locked"><small>N05</small><b>未発見の結末</b><span class="tiny">手がかり：課長に、二度見つかる。</span></div><div class="collect locked"><small>N06</small><b>未発見の結末</b><span class="tiny">手がかり：眠そうな課長を、誘う。</span></div><div class="collect locked"><small>F01</small><b>未発見の結末</b><span class="tiny">手がかり：全問、見分ける。</span></div><div class="collect locked"><small>F02</small><b>未発見の結末</b><span class="tiny">手がかり：半分くらい、見分ける。</span></div><div class="collect locked"><small>F03</small><b>未発見の結末</b><span class="tiny">手がかり：ほとんど、見分けられない。</span></div></div><p class="tiny" style="margin-top:.8rem">経験した結末・入手文書はこのブラウザーに保存。<button type="button" id="clear" style="padding:.25rem .5rem;font-size:.8rem">記録を消去</button></p></section>
+<footer class="footer">架空の王国を舞台にした年末の小品。公式設定とは無関係の特別編です。<br/>このゲームに登場する業務効率化は、いずれも実現していません。</footer></div></div></div></div></foreignObject></svg>
