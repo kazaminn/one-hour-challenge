@@ -10,7 +10,8 @@
 
   // ── 保存 ── 以前の版と同じ場所を使い、画面の設定を引き継ぐ。
   const KEY = 'tibesuna-year-end-v1';
-  const NEW_TALE = { at: null, f: {}, past: [], said: [], marks: [], done: false };
+  const NEW_TALE = { at: null, f: {}, past: [], said: [], forks: {}, ends: [] };
+  const FORKS = new Set(Object.values(S.endings).flatMap((e) => [e.fork, e.near]));
   let save = { theme: 'dark', motion: true, sound: false };
   try {
     const stored = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -21,7 +22,7 @@
   };
   const bookmark = () => {
     const p = { ...NEW_TALE, ...save.tale };
-    return p.at === null || S.scenes[p.at] ? p : { ...NEW_TALE, done: p.done };
+    return p.at === null || S.scenes[p.at] ? p : { ...p, at: null, past: [] };
   };
   const keep = (p) => { save.tale = p; persist(); };
 
@@ -46,9 +47,9 @@
   };
 
   // ── 部品 ──
-  const button = (key, label, note, no) =>
-    `<button type="button" class="choice" data-key="${key}"><span class="ordinal" aria-hidden="true">${no}</span><span class="desc"><b>${label}</b>${note ? `<small>${note}</small>` : ''}</span></button>`;
-  const buttons = (list) => list.map(([key, label, note], i) => button(key, label, note, i + 1)).join('');
+  const button = (key, label, note, no, tag) =>
+    `<button type="button" class="choice" data-key="${key}"><span class="ordinal" aria-hidden="true">${no}</span><span class="desc"><b>${label}</b>${note ? `<small>${note}</small>` : ''}${tag ? `<small class="tag">${tag}</small>` : ''}</span></button>`;
+  const buttons = (list) => list.map(([key, label, note, tag], i) => button(key, label, note, i + 1, tag)).join('');
   const head = (chapter, title) => `<p class="chapter">${chapter}</p><h2 tabindex="-1">${title}</h2>`;
   const url = (name) => `/leave-office/art/${name}.webp`;
   // 挿絵は飾り。場所と出来事は、見出しと本文で分かる。
@@ -82,29 +83,48 @@
     window.scrollTo(0, 0);
   };
 
+  // ── 分かれ道 ── 通った分かれ道は、そのときの選び方ごと覚えておく。
+  // まだ読んでいない道には、選んだ直後の場面から入る。読んだ場面は、もう一度通らない。
+  const reach = (p, fork) => ({ ...p, ...p.forks[fork], at: fork });
+  const roads = (p) => Object.entries(S.endings).filter(([id, e]) => e.fork && !p.ends.includes(id)).flatMap(([id, e]) => {
+    const from = p.forks[e.fork] ? e.fork : e.near;
+    if (!p.forks[from]) return [];
+    const choice = S.scenes[from].choices.find(([, , to]) => e.via.includes(to));
+    return [{ id, from, choice }];
+  });
+  const roadList = (p) => (roads(p).length ? `<section class="roads"><h3>選ばなかった道</h3>
+      <p>選んだところから、すぐ始まります。前の話を読み直す必要はありません。</p>
+      <div class="choices">${roads(p).map(({ id, from, choice: [label] }) => button(`road_${id}`, label, `${chapterName(S.scenes[from].ch)}　${S.scenes[from].title}`, '↪')).join('')}</div></section>` : '');
+  const wireRoads = (p) => roads(p).forEach(({ id, from, choice: [, , to, set] }) => on(`road_${id}`, () => {
+    const at = reach(p, from);
+    open(enter({ ...at, f: { ...at.f, ...set }, past: [...at.past, { at: from, f: at.f }] }, to));
+  }));
+
   // ── 表紙 ──
   const cover = () => {
     const p = bookmark();
     const reading = p.at !== null;
-    const reached = p.marks.map((m, n) => m && [`mark${n}`, chapterName(n), '']).filter(Boolean);
+    const read = Object.entries(S.endings).filter(([id]) => p.ends.includes(id));
+    const finished = p.ends.includes('all');
     document.body.dataset.view = 'cover';
-    root.innerHTML = `<div class="page"><h2 class="sr-only" tabindex="-1">表紙</h2>${windows(p.done && !reading ? S.closing : S.cover)}
+    root.innerHTML = `<div class="page"><h2 class="sr-only" tabindex="-1">表紙</h2>${windows(finished ? S.dark : S.cover)}
       <p>仕事は終わった。上着も着た。あとは、帰るだけ。</p>
-      <div class="choices">${buttons([...(reading ? [['resume', '続きから読む', chapterName(S.scenes[p.at].ch)]] : []), ['new', reading || p.done ? '最初から読む' : '読みはじめる', reading ? '読みかけの続きは消えます。' : '']])}</div>
-      <p class="note">十五分ほどの、一本の物語です。結末は一つです。</p>
-      ${reached.length > 1 ? `<details><summary>章を選んで読み直す</summary><div class="choices">${buttons(reached)}</div></details>` : ''}</div>`;
+      <div class="choices">${buttons([...(reading ? [['resume', '続きから読む', `${chapterName(S.scenes[p.at].ch)}　${S.scenes[p.at].title}`]] : []), ['new', reading || read.length ? '最初から読む' : '読みはじめる', '']])}</div>
+      <p class="note">最後まで十五分ほど。途中の分かれ道は、それぞれ短い別の結末に続きます。読み終えたら分かれ道に戻って、続きを読めます。</p>
+      ${finished || !reading ? roadList(p) : ''}
+      ${read.length ? `<section class="roads"><h3>読んだ結末</h3><ul>${read.map(([, e]) => `<li>${e.name}</li>`).join('')}</ul></section>` : ''}</div>`;
     on('resume', () => open(p));
-    on('new', () => open(enter({ ...NEW_TALE, done: p.done, marks: p.marks }, S.first)));
-    p.marks.forEach((m, n) => m && on(`mark${n}`, () => open({ ...p, ...m, past: [] })));
+    on('new', () => open(enter({ ...NEW_TALE, forks: p.forks, ends: p.ends }, S.first)));
+    if (finished || !reading) wireRoads(p);
   };
 
   // ── 本文 ──
-  const enter = (p, to) => {
-    const { ch } = S.scenes[to];
-    const marks = [...p.marks];
-    if (p.at === null || S.scenes[p.at].ch !== ch) marks[ch] = { at: to, f: p.f, said: p.said };
-    return { ...p, at: to, marks };
-  };
+  const enter = (p, to) => ({
+    ...p, at: to,
+    forks: FORKS.has(to) ? { ...p.forks, [to]: { f: p.f, said: p.said, past: p.past } } : p.forks,
+  });
+  // 一度どこかの結末まで読んだ人にだけ、まだ読んでいない道を知らせる。
+  const unread = (p, to) => p.ends.length > 0 && Object.entries(S.endings).some(([id, e]) => e.via?.includes(to) && !p.ends.includes(id));
   const page = (p) => {
     keep(p);
     const { at, f, past, said } = p;
@@ -114,13 +134,13 @@
     document.body.dataset.view = 'story';
     root.innerHTML = `<div class="page"><p class="where">${[given(s.time, f), given(s.place, f)].filter(Boolean).join('　')}</p>${head(chapterName(s.ch), s.title)}${picture}
       <div class="lines">${novel(s.lines(f, said.length))}</div>
-      <div class="${s.verdict ? 'verdicts' : 'choices'}" role="group" aria-label="${s.verdict ? '判定' : 'あなたの行動'}">${buttons(s.choices.map(([label, note], i) => [i, given(label, f), note]))}</div>
+      <div class="${s.verdict ? 'verdicts' : 'choices'}" role="group" aria-label="${s.verdict ? '判定' : 'あなたの行動'}">${buttons(s.choices.map(([label, note, to], i) => [i, given(label, f), note, unread(p, to) ? 'まだ読んでいない道' : '']))}</div>
       ${s.ask ? `<div id="ask">${button('ask', '「お先に失礼します」と言ってみる', '', 0)}</div>` : ''}
       ${past.length ? '<div class="actions"><button type="button" id="back">↩ 一つ前の場面に戻る</button></div>' : ''}</div>`;
     s.choices.forEach(([, , to, set], i) => on(i, () => {
       play(s.verdict ? 'stamp' : 'paper');
       const next = { ...bookmark(), f: { ...f, ...set }, past: [...past, { at, f }] };
-      if (to === S.end) finish(next);
+      if (to.startsWith('fin:')) finish(next, to.slice(4));
       else page(enter(next, to));
     }));
     on('ask', () => {
@@ -142,11 +162,21 @@
       if (art && art !== s.art) new Image().src = url(art);
     }
   };
-  const finish = (p) => {
-    keep({ ...NEW_TALE, marks: p.marks, done: true });
+  const finish = (p, id) => {
+    const e = S.endings[id];
+    const ends = p.ends.includes(id) ? p.ends : [...p.ends, id];
+    // 最後の結末をまだ読んでいなければ、しおりを分かれ道に置く。閉じても「続きから読む」で戻れる。
+    const more = !ends.includes('all');
+    const next = more ? { ...reach(p, e.fork), ends } : { ...NEW_TALE, forks: p.forks, ends };
+    keep(next);
     document.body.dataset.view = 'story';
-    root.innerHTML = `<div class="page">${head('退庁させてください。', 'おわり')}${windows(S.closing)}${sheet(S.closing.paper)}
-      <p>お疲れさまでした。</p><div class="actions"><a class="button" href="#">表紙へ</a></div></div>`;
+    root.innerHTML = `<div class="page">${head(e.fork ? '結末' : '最後の結末', e.name)}${e.fork ? '' : windows(S.dark)}${sheet({ head: '庁舎管理 第50号', title: '消灯記録簿', rows: e.rows })}
+      ${more ? `<p>この話は、ここで終わりです。分かれ道に戻ると、続きが読めます。</p>
+      <div class="choices">${button('return', '分かれ道に戻る', `${chapterName(S.scenes[e.fork].ch)}　${S.scenes[e.fork].title}`, 1)}</div>`
+    : `<p>${roads(next).length ? 'お疲れさまでした。' : 'お疲れさまでした。全部の道を読み終えました。'}</p>${roadList(next)}`}
+      <div class="actions"><a class="button" href="#">表紙へ</a></div></div>`;
+    if (more) on('return', () => page(next));
+    else wireRoads(next);
     play('stamp');
     turnPage();
   };
@@ -200,7 +230,7 @@
   root.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || !/^[0-9]$/.test(e.key)) return;
     if (e.key === '0') root.querySelector('[data-key="ask"]')?.click();
-    else [...root.querySelectorAll('.choices > .choice, .verdicts > .choice')].filter((b) => !b.closest('details:not([open])'))[Number(e.key) - 1]?.click();
+    else [...root.querySelectorAll('.choices > .choice, .verdicts > .choice')].filter((b) => !b.closest('.roads'))[Number(e.key) - 1]?.click();
   });
 
   showSettings();

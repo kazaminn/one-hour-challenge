@@ -57,24 +57,24 @@ const boot = (stored = {}, hash = '') => {
     go: (h) => { location.hash = h; listeners.hashchange(); },
   };
 };
-const ended = (g) => g.content.innerHTML.includes('おわり');
+const ended = (g) => g.content.innerHTML.includes('消灯記録簿');
 
-test('物語：どの場面からも続きがあり、すべての場面が読めて、結末は一つ', () => {
+test('物語：どの場面からも続きがあり、すべての場面と結末に届く', () => {
   const { S } = boot();
   const visited = new Set();
-  let endings = 0;
+  const ends = new Set();
   const queue = [S.first];
   while (queue.length) {
     const at = queue.pop();
     if (visited.has(at)) continue;
     visited.add(at);
     const s = S.scenes[at];
-    assert.ok(s.title && s.choices.length >= 1 && s.choices.length <= 3, at);
+    assert.ok(s.title && s.choices.length >= 1 && s.choices.length <= 4, at);
     assert.ok(S.chapters[s.ch], at);
     if (s.art) assert.ok(fs.existsSync(new URL(`art/${s.art}.webp`, dir)), `${at}: ${s.art}`);
     if (s.lit) assert.ok(s.alt && s.lit.length === 50, at);
     for (const [, , to] of s.choices) {
-      if (to === S.end) endings++;
+      if (to.startsWith('fin:')) ends.add(to.slice(4));
       else {
         assert.ok(S.scenes[to], `${at} → ${to}`);
         assert.ok(S.scenes[to].ch >= s.ch, `${at} → ${to} で章が戻る`);
@@ -83,10 +83,70 @@ test('物語：どの場面からも続きがあり、すべての場面が読�
     }
   }
   assert.deepEqual([...visited].sort(), Object.keys(S.scenes).sort());
-  assert.equal(endings, 1);
+  assert.deepEqual([...ends].sort(), Object.keys(S.endings).sort());
 });
 
-test('物語：選び方を変えて400回読んでも、欠けた文がなく最後まで届く', () => {
+test('分かれ道：別の結末へは、ほかの道に出てこない場面だけを通る', () => {
+  const { S } = boot();
+  const own = Object.values(S.endings).flatMap((e) => (e.fork ? e.via.filter((id) => id[0] === 'x') : []));
+  assert.equal(new Set(own).size, own.length);
+  for (const [id, e] of Object.entries(S.endings)) {
+    if (!e.fork) continue;
+    const mine = e.via.filter((v) => v[0] === 'x');
+    assert.ok(S.scenes[e.fork].choices.some(([, , to]) => to === mine[0]), id);
+    for (const [at, s] of Object.entries(S.scenes)) {
+      if (at !== e.fork && !mine.includes(at)) assert.ok(!s.choices.some(([, , to]) => mine.includes(to)), at);
+    }
+    assert.ok(mine.length <= 2, `${id} の寄り道が長い`);
+  }
+});
+
+test('結末：一度最後まで読めば、残りは選んだ直後から直接読める。同じ場面は二度通らない', () => {
+  const g = boot();
+  const S = g.S;
+  g.press('new');
+  const count = {};
+  const step = (i) => { count[g.tale().at] = (count[g.tale().at] ?? 0) + 1; g.press(String(i)); };
+  // 途中の結末に行かない道で、最後まで読む。
+  const main = (at) => S.scenes[at].choices.findIndex(([, , to]) => to[0] !== 'x' && to !== 'd5');
+  while (!ended(g)) step(main(g.tale().at));
+  assert.deepEqual(g.tale().ends, ['all']);
+  for (const [id, e] of Object.entries(S.endings)) {
+    if (!e.fork) continue;
+    g.go('');
+    g.press(`road_${id}`);
+    while (!ended(g)) {
+      const { at } = g.tale();
+      step(S.scenes[at].choices.findIndex(([, , to]) => e.via.includes(to) || to === `fin:${id}`));
+    }
+    assert.ok(g.tale().ends.includes(id));
+    assert.equal(g.tale().at, null);
+  }
+  assert.equal(g.tale().ends.length, Object.keys(S.endings).length);
+  g.go('');
+  assert.ok(!g.content.innerHTML.includes('選ばなかった道'));
+  assert.deepEqual(Object.keys(count).sort(), Object.keys(S.scenes).sort());
+  assert.ok(Object.values(count).every((n) => n === 1));
+});
+
+test('結末：途中の結末から分かれ道に戻ると、選んだことを残して続きが読める', () => {
+  const g = boot();
+  g.press('new');
+  while (g.tale().at !== 'a5') g.press('0');
+  const { f } = g.tale();
+  g.press('2');
+  g.press('0');
+  g.press('0');
+  assert.ok(ended(g));
+  g.press('return');
+  assert.equal(g.tale().at, 'a5');
+  assert.deepEqual(g.tale().f, f);
+  g.press('0');
+  assert.equal(g.tale().at, 'b1');
+  assert.ok(g.content.innerHTML.includes('一つ前の場面に戻る'));
+});
+
+test('物語：選び方を変えて400回読んでも、欠けた文がなく結末まで届く', () => {
   const g = boot();
   g.press('new');
   for (let run = 0; run < 400; run++) {
@@ -98,7 +158,7 @@ test('物語：選び方を変えて400回読んでも、欠けた文がなく�
       g.type(String(1 + Math.floor(Math.random() * choices.length)));
       assert.ok(++pages <= Object.keys(g.S.scenes).length);
     }
-    assert.equal(g.tale().done, true);
+    assert.ok(g.tale().ends.length > 0);
     g.go('');
     g.press('new');
   }
@@ -142,8 +202,8 @@ test('保存：続きから読める。以前の版の記録と設定は残り�
   assert.ok(boot(g.store, '#yomu').content.innerHTML.includes(g.S.scenes[at].title));
   const back = boot(g.store);
   assert.ok(back.content.innerHTML.includes('続きから読む'));
-  back.press('mark0');
-  assert.equal(back.tale().at, back.S.first);
+  back.press('resume');
+  assert.equal(back.tale().at, at);
   for (const broken of ['{', '{"tale":{"at":"なくなった場面"}}', 'null', '3']) {
     const b = boot({ [KEY]: broken }, '#yomu');
     b.press('new');

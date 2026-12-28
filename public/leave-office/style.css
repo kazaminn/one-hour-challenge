@@ -3,12 +3,12 @@
 *{box-sizing:border-box}
 html{scroll-padding-top:1rem}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#51626339 0,transparent 55%),var(--bg);color:var(--ink);font:1.05rem/1.75 "Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif}
-h1,h2,p{margin:0}
+h1,h2,h3,p{margin:0}
 a{color:var(--accent)}
 small{font-size:.85rem}
 button,a.button{font:inherit;line-height:1.5;color:inherit;text-decoration:none;cursor:pointer;display:inline-block;border:1px solid var(--control);border-radius:.6rem;background:var(--panel);padding:.7rem 1rem;transition:background .15s,border-color .15s}
 button:hover,a.button:hover{background:var(--card);border-color:var(--accent)}
-:is(button,a,summary):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:is(button,a):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #content:focus,h2:focus,.answer:focus{outline:none}
 .skip{position:absolute;left:-10000px}
 .skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.75rem;z-index:5}
@@ -73,9 +73,12 @@ body:not(.motion-off) .page{animation:fade .18s ease-out}
 #ask .choice{background:none;border-style:dashed}
 .answer>:last-child{margin-bottom:0}
 .actions{margin-top:1.1rem}
-details{margin-top:1rem}
-summary{cursor:pointer;padding:.5rem 0}
-details .choices{margin-top:.4rem}
+.desc .tag{color:var(--accent);font-weight:700}
+.roads{margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.roads h3{font-size:1.1rem}
+.roads>p{font-size:.95rem;color:var(--muted)}
+.roads .choices{margin-top:.8rem}
+.roads ul{margin:.4rem 0 0;padding-left:1.3rem}
 
 @media(max-width:480px){
   .page>.where{float:none}
@@ -93,4 +96,4 @@ details .choices{margin-top:.4rem}
 }
 @media(max-width:360px){.verdicts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{.controls,.picture,.night,.choices,.verdicts,#ask,.actions,details,footer{display:none!important}.page{border:0;box-shadow:none;background:#fff}}
+@media print{.controls,.picture,.night,.choices,.verdicts,#ask,.actions,.roads,footer{display:none!important}.page{border:0;box-shadow:none;background:#fff}}
