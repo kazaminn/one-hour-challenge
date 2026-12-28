@@ -1,6 +1,6 @@
 'use strict';
 // チベスナの顔と庁舎の窓。どちらも文字列のSVGを返すだけ。
-globalThis.KaiseiArt = (() => {
+globalThis.LeaveArt = (() => {
   const FURS = [['#c8a474', '#ecdfc6'], ['#b99873', '#e6d8c0'], ['#d3b083', '#f2e7d2'], ['#ab8d6c', '#dfd0b7']];
   const COATS = ['#3f4a52', '#5a4636', '#46553f', '#4a3f56', '#6a3a34', '#2f4a58'];
   const INK = '#2b211b';
@@ -18,6 +18,7 @@ globalThis.KaiseiArt = (() => {
   const closedEye = (cx) => `<path d="M${cx - 20} 98 Q${cx} 110 ${cx + 20} 98" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`;
 
   const TRAITS = {
+    エプロン: `<path d="M66 176 L76 222 M134 176 L124 222" stroke="#22313f" stroke-width="7"/><path d="M66 200 Q100 208 134 200 L142 222 L58 222Z" fill="#2c3d4b" stroke="${INK}" stroke-width="3"/>`,
     眼鏡: `<g fill="none" stroke="${INK}" stroke-width="4"><circle cx="64" cy="101" r="26"/><circle cx="136" cy="101" r="26"/><path d="M90 99 Q100 93 110 99M38 97L24 92M162 97L176 92"/></g>`,
     帽子: `<path d="M44 52 Q48 14 100 14 T156 52Z" fill="#31465a" stroke="${INK}" stroke-width="3"/><path d="M34 54 Q100 38 166 54 Q100 70 34 54Z" fill="#22313f" stroke="${INK}" stroke-width="3"/><circle cx="100" cy="34" r="7" fill="#e1bc76"/>`,
     マフラー: `<path d="M44 176 Q100 206 156 176 L162 196 Q100 226 38 196Z" fill="#a8433a" stroke="${INK}" stroke-width="3"/><path d="M128 196 L150 192 L156 222 L134 222Z" fill="#8f362e" stroke="${INK}" stroke-width="3"/>`,
@@ -50,7 +51,6 @@ globalThis.KaiseiArt = (() => {
     </svg>`;
   };
 
-  // 窓は結末と一対一。見た結末の窓から消えていく。
   const COLS = 10;
   const office = (lights) => {
     const rows = Math.ceil(lights.length / COLS);
