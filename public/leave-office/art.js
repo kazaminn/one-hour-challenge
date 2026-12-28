@@ -21,7 +21,7 @@ globalThis.LeaveArt = (() => {
     エプロン: `<path d="M66 176 L76 222 M134 176 L124 222" stroke="#22313f" stroke-width="7"/><path d="M66 200 Q100 208 134 200 L142 222 L58 222Z" fill="#2c3d4b" stroke="${INK}" stroke-width="3"/>`,
     眼鏡: `<g fill="none" stroke="${INK}" stroke-width="4"><circle cx="64" cy="101" r="26"/><circle cx="136" cy="101" r="26"/><path d="M90 99 Q100 93 110 99M38 97L24 92M162 97L176 92"/></g>`,
     帽子: `<path d="M44 52 Q48 14 100 14 T156 52Z" fill="#31465a" stroke="${INK}" stroke-width="3"/><path d="M34 54 Q100 38 166 54 Q100 70 34 54Z" fill="#22313f" stroke="${INK}" stroke-width="3"/><circle cx="100" cy="34" r="7" fill="#e1bc76"/>`,
-    マフラー: `<path d="M44 176 Q100 206 156 176 L162 196 Q100 226 38 196Z" fill="#a8433a" stroke="${INK}" stroke-width="3"/><path d="M128 196 L150 192 L156 222 L134 222Z" fill="#8f362e" stroke="${INK}" stroke-width="3"/>`,
+    マフラー: `<path d="M44 176 Q100 206 156 176 L162 196 Q100 226 38 196Z" fill="#3d5878" stroke="${INK}" stroke-width="3"/><path d="M128 196 L150 192 L156 222 L134 222Z" fill="#2f4560" stroke="${INK}" stroke-width="3"/>`,
   };
 
   // look は毛色と上着だけを変える。表情に使う値（mm）とは混ぜない。
@@ -52,7 +52,13 @@ globalThis.LeaveArt = (() => {
   };
 
   const COLS = 10;
-  const office = (lights) => {
+  // 塔の時計は、その場面の時刻を指す。
+  const hands = (time) => {
+    const [h, m] = time.split(':').map(Number);
+    const tip = (turn, length) => `${(200 + Math.sin(turn * 2 * Math.PI) * length).toFixed(1)} ${(44 - Math.cos(turn * 2 * Math.PI) * length).toFixed(1)}`;
+    return `M200 44L${tip(m / 60, 7.5)}M200 44L${tip((h + m / 60) / 12, 4.5)}`;
+  };
+  const office = (lights, time) => {
     const rows = Math.ceil(lights.length / COLS);
     const w = 32;
     const h = 32;
@@ -66,7 +72,7 @@ globalThis.LeaveArt = (() => {
     return `<svg class="office" viewBox="0 0 400 ${height}" aria-hidden="true" focusable="false">
       <rect width="400" height="${height}" fill="#1d2b3a"/><path d="M0 ${height - 96} L70 ${height - 190} L130 ${height - 130} L230 ${height - 230} L320 ${height - 140} L400 ${height - 200} V${height} H0Z" fill="#26394b"/>
       <g fill="#dfe7ee">${[[24, 40], [66, 96], [110, 22], [300, 30], [352, 78], [380, 26], [20, 160], [386, 170]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4"/>`).join('')}</g>
-      <path d="M150 58 L200 14 L250 58Z" fill="#3a2d2a" stroke="#0c1217" stroke-width="2"/><circle cx="200" cy="44" r="10" fill="#f4efe4" stroke="#0c1217" stroke-width="2"/><path d="M200 44V37M200 44L205 47" stroke="#0c1217" stroke-width="2" stroke-linecap="round"/>
+      <path d="M150 58 L200 14 L250 58Z" fill="#3a2d2a" stroke="#0c1217" stroke-width="2"/><circle cx="200" cy="44" r="10" fill="#f4efe4" stroke="#0c1217" stroke-width="2"/><path d="${hands(time)}" stroke="#0c1217" stroke-width="2" stroke-linecap="round"/>
       <rect x="30" y="58" width="340" height="${height - 58}" fill="#5b4a41" stroke="#0c1217" stroke-width="2"/><rect x="24" y="54" width="352" height="12" fill="#3a2d2a" stroke="#0c1217" stroke-width="2"/>${panes}
       <path d="M178 ${height} V${height - 30} Q200 ${height - 46} 222 ${height - 30} V${height}Z" fill="#2a1d19" stroke="#0c1217" stroke-width="2"/>
       <path d="M0 ${height} Q60 ${height - 12} 130 ${height - 5} T270 ${height - 5} T400 ${height - 8} V${height}Z" fill="#e9eef2"/></svg>`;

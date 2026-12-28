@@ -23,8 +23,9 @@ globalThis.LeaveStory = (() => {
   // 窓は十列五段。上の段が五階で、右から二つめが 8 番。
   const KEEPER = 8;
   const windows = (...lit) => Array.from({ length: 50 }, (_, i) => lit.includes(i));
-  const ONE_LEFT = { lit: windows(KEEPER), alt: '夜の庁舎。五十ある窓のうち、五階の右から二つめだけに明かりがついている。' };
-  const ALL_DARK = { lit: windows(), alt: '夜の庁舎。五十の窓が、すべて消えている。' };
+  const ONE_LEFT = { lit: windows(KEEPER), clock: '17:15', alt: '夜の庁舎。五十ある窓のうち、五階の右から二つめだけに明かりがついている。' };
+  const TWO_LEFT = { lit: windows(KEEPER, 23), alt: '夜の庁舎。五階の右から二つめと、三階の左から四つめに、明かりがついている。' };
+  const ALL_DARK = { lit: windows(), clock: '20:31', alt: '夜の庁舎。五十の窓が、すべて消えている。' };
 
   // 第一章と第四章で同じ値を使う。同じ顔が、二度めには読めるようになる。
   const BOSS_FACE = { who: '課長', eye: 3, mouth: -0.2, brow: 0.1, ear: -0.4 };
@@ -247,7 +248,7 @@ globalThis.LeaveStory = (() => {
         '朱肉が、まだ乾いていない。',
       ],
       choices: [['駅へ走る', '始発は、五時五十二分に出る。', 'x3b']] },
-    x3b: { ch: 1, time: '5:52', place: '湖畔行き・駅', art: 'station', title: '始発',
+    x3b: { ch: 1, time: '5:52', place: '湖畔行き・駅', art: 'station-dawn', title: '始発',
       lines: () => [
         'ホームに一人、年を取った職員が立っていた。マフラーに雪がのっている。',
         'お礼を言おうとしたが、息が切れて言えなかった。',
@@ -598,7 +599,7 @@ globalThis.LeaveStory = (() => {
         '五階に戻った。やかんは、まだ温かい。',
       ],
       choices: [['明かりを消す', '消す人が、最後に帰る。', 'x6b']] },
-    x6b: { ch: 4, time: '16:41', place: '三十一年後・五階', ...ONE_LEFT, title: '三十一年たった。',
+    x6b: { ch: 4, time: '16:41', place: '三十一年後・五階', ...TWO_LEFT, title: '三十一年たった。',
       lines: () => [
         'やかんは三つめになった。芋は、まだ彫っている。いまのところ、いちばん出来がよいのはキタアカリである。',
         '三階の明かりが、今年も一つだけ消えない。総務課の新人だという。',
@@ -650,7 +651,7 @@ globalThis.LeaveStory = (() => {
         '自分の窓が消えたところを、初めて見たのだという。',
       ],
       choices: [['駅へ歩く', '最終便は、とっくに出ているけれど。', 'f4']] },
-    f4: { ch: 5, time: '20:50', place: '湖畔行き・駅', art: 'station', title: '最終便',
+    f4: { ch: 5, time: '20:50', place: '湖畔行き・駅', art: 'station-night', title: '最終便',
       lines: (f) => [
         'ホームに、明かりのついた列車が止まっていた。',
         ['車掌', '「お待ちしていました。こちらが、本年の最終便です。」'],
@@ -700,7 +701,7 @@ globalThis.LeaveStory = (() => {
       choices: [['年を越す', '封筒は、もう空である。', 'g1']] },
 
     // ── 終章　退庁させてください。 ──
-    g1: { ch: 6, time: '9:00', place: '一月一日・自宅', art: 'newyear', title: '布団',
+    g1: { ch: 6, time: '6:00', place: '一月一日・自宅', art: 'newyear', title: '布団',
       lines: () => [
         '目が覚めた。机ではなかった。',
         '肩にかかっているのは、自分の布団だった。',
