@@ -54,7 +54,7 @@
   const url = (name) => `/leave-office/art/${name}.webp`;
   // 挿絵は飾り。場所と出来事は、見出しと本文で分かる。
   const illustration = (name) => `<img class="picture" src="${url(name)}" alt="" width="1280" height="853" decoding="async">`;
-  const windows = ({ lit, alt }) => `<div class="night" role="img" aria-label="${alt}">${office(lit)}</div>`;
+  const windows = ({ lit, alt, clock }) => `<div class="night" role="img" aria-label="${alt}">${office(lit, clock)}</div>`;
   const sheet = ({ head: top, title, rows = [], text = '', foot = '' }) => `<div class="paper"><p class="paper-head">${top}</p><p class="paper-title">${title}</p>${
     rows.length ? `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}${text ? `<p class="paper-text">${text}</p>` : ''}${foot ? `<p class="paper-foot">${foot}</p>` : ''}</div>`;
   const PARTS = [['eye', '目'], ['mouth', '口角'], ['brow', '眉間'], ['ear', '耳']];
@@ -130,7 +130,7 @@
     const { at, f, past, said } = p;
     const s = S.scenes[at];
     const before = S.scenes[past.at(-1)?.at];
-    const picture = s.lit ? windows(s) : s.art && s.art !== before?.art ? illustration(s.art) : '';
+    const picture = s.lit ? windows({ ...s, clock: given(s.time, f) }) : s.art && s.art !== before?.art ? illustration(s.art) : '';
     document.body.dataset.view = 'story';
     root.innerHTML = `<div class="page"><p class="where">${[given(s.time, f), given(s.place, f)].filter(Boolean).join('　')}</p>${head(chapterName(s.ch), s.title)}${picture}
       <div class="lines">${novel(s.lines(f, said.length))}</div>
