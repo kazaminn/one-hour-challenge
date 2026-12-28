@@ -247,7 +247,7 @@ globalThis.LeaveStory = (() => {
         '朱肉が、まだ乾いていない。',
       ],
       choices: [['駅へ走る', '始発は、五時五十二分に出る。', 'x3b']] },
-    x3b: { ch: 1, time: '5:52', place: '湖畔行き・駅', art: 'station', title: '始発',
+    x3b: { ch: 1, time: '5:52', place: '湖畔行き・駅', art: 'station-dawn', title: '始発',
       lines: () => [
         'ホームに一人、年を取った職員が立っていた。マフラーに雪がのっている。',
         'お礼を言おうとしたが、息が切れて言えなかった。',

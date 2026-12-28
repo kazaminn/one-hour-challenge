@@ -134,7 +134,7 @@
     document.body.dataset.view = 'story';
     root.innerHTML = `<div class="page"><p class="where">${[given(s.time, f), given(s.place, f)].filter(Boolean).join('　')}</p>${head(chapterName(s.ch), s.title)}${picture}
       <div class="lines">${novel(s.lines(f, said.length))}</div>
-      <div class="${s.verdict ? 'verdicts' : 'choices'}" role="group" aria-label="${s.verdict ? '判定' : 'あなたの行動'}">${buttons(s.choices.map(([label, note, to], i) => [i, given(label, f), note, unread(p, to) ? 'まだ読んでいない道' : '']))}</div>
+      <div class="${s.verdict ? 'verdicts' : 'choices'}" role="group" aria-label="${s.verdict ? '判定' : 'あなたの行動'}">${buttons(s.choices.map(([label, note, to], i) => [i, given(label, f), note, s.choices.length > 1 && unread(p, to) ? 'まだ読んでいない道' : '']))}</div>
       ${s.ask ? `<div id="ask">${button('ask', '「お先に失礼します」と言ってみる', '', 0)}</div>` : ''}
       ${past.length ? '<div class="actions"><button type="button" id="back">↩ 一つ前の場面に戻る</button></div>' : ''}</div>`;
     s.choices.forEach(([, , to, set], i) => on(i, () => {
