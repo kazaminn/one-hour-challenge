@@ -3,7 +3,7 @@
 ## スピンオフ
 
 - [煙突のない家](https://one-hour-challenge.vercel.app/no-chimney)
-- [退庁させてください。](https://one-hour-challenge.vercel.app/leave-office) — チベスナ王国の年末特別業務。全八章の本編「四番目の承認者」と、五つの業務、50種類の結末。
+- [退庁させてください。](https://one-hour-challenge.vercel.app/leave-office) — 仕事納めの日に「お先に失礼します」が言えない、チベスナ王国の物語。15分ほどで、結末は一つ。
 
 ## 開発
 
