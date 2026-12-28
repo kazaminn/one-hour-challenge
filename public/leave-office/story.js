@@ -24,6 +24,7 @@ globalThis.LeaveStory = (() => {
   const KEEPER = 8;
   const windows = (...lit) => Array.from({ length: 50 }, (_, i) => lit.includes(i));
   const ONE_LEFT = { lit: windows(KEEPER), clock: '17:15', alt: '夜の庁舎。五十ある窓のうち、五階の右から二つめだけに明かりがついている。' };
+  const TWO_LEFT = { lit: windows(KEEPER, 23), alt: '夜の庁舎。五階の右から二つめと、三階の左から四つめに、明かりがついている。' };
   const ALL_DARK = { lit: windows(), clock: '20:31', alt: '夜の庁舎。五十の窓が、すべて消えている。' };
 
   // 第一章と第四章で同じ値を使う。同じ顔が、二度めには読めるようになる。
@@ -598,7 +599,7 @@ globalThis.LeaveStory = (() => {
         '五階に戻った。やかんは、まだ温かい。',
       ],
       choices: [['明かりを消す', '消す人が、最後に帰る。', 'x6b']] },
-    x6b: { ch: 4, time: '16:41', place: '三十一年後・五階', ...ONE_LEFT, title: '三十一年たった。',
+    x6b: { ch: 4, time: '16:41', place: '三十一年後・五階', ...TWO_LEFT, title: '三十一年たった。',
       lines: () => [
         'やかんは三つめになった。芋は、まだ彫っている。いまのところ、いちばん出来がよいのはキタアカリである。',
         '三階の明かりが、今年も一つだけ消えない。総務課の新人だという。',
